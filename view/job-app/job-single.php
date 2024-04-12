@@ -1,8 +1,7 @@
 <?php
-require_once '../model/OffreService.php';
-require_once '../config.php';
-require_once '../controller/OffreServiceCntrl.php';
 
+require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
 if (isset($_GET['id'])) {
   // Retrieve the job ID from the URL
   $jobId = $_GET['id'];
@@ -21,16 +20,16 @@ if (isset($_GET['id'])) {
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     
     
-    <link rel="stylesheet" href="css/custom-bs.css">
-    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="fonts/icomoon/style.css">
-    <link rel="stylesheet" href="fonts/line-icons/style.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="../css/custom-bs.css">
+    <link rel="stylesheet" href="../css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="../css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="../fonts/icomoon/style.css">
+    <link rel="stylesheet" href="../fonts/line-icons/style.css">
+    <link rel="stylesheet" href="../css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../css/animate.min.css">
 
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="css/style.css">    
+    <link rel="stylesheet" href="../css/style.css">    
   </head>
   <body id="top">
 
@@ -105,7 +104,7 @@ if (isset($_GET['id'])) {
 
     <!-- HOME -->
    <!-- HOME -->
-<section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+<section class="section-hero overlay inner-page bg-image" style="background-image: url('../images/hero_1.jpg');" id="home-section">
   <div class="container">
     <div class="row">
       <div class="col-md-7">
@@ -127,7 +126,7 @@ if (isset($_GET['id'])) {
       <div class="col-lg-8 mb-4 mb-lg-0">
         <div class="d-flex align-items-center">
           <div class="border p-2 d-inline-block mr-3 rounded">
-            <img src="images/<?php echo $job->getFIMG(); ?>" alt="Job Image">
+            <img src="../images/<?php echo $job->getFIMG(); ?>" alt="Job Image">
           </div>
           <div>
             <h2><?php echo $job->getTitle(); ?></h2>
@@ -153,7 +152,7 @@ if (isset($_GET['id'])) {
     <div class="row">
       <div class="col-lg-8">
         <div class="mb-5">
-          <figure class="mb-5"><img src="images/<?php echo $job->getFIMG(); ?>" alt="Job Image" class="img-fluid rounded"></figure>
+          <figure class="mb-5"><img src="../images/<?php echo $job->getFIMG(); ?>" alt="Job Image" class="img-fluid rounded"></figure>
           <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Job Description</h3>
           <p><?php echo $job->getDescription(); ?></p>
         </div>
@@ -175,8 +174,8 @@ if (isset($_GET['id'])) {
           <ul class="list-unstyled pl-3 mb-0">
             <li class="mb-2"><strong class="text-black">Published on: </strong><?php echo $job->getPublish(); ?> </li>
             <li class="mb-2"><strong class="text-black">Domain:</strong> <?php echo $job->getDomaine(); ?></li>
-            <li class="mb-2"><strong class="text-black">Type:</strong> <?php echo $job->getStatus(); ?></li>
-            <li class="mb-2"><strong class="text-black">Email:</strong> <?php echo $job->getEmail(); ?></li>
+            <li class="mb-2"><strong class="text-black">Type:</strong> <?php echo $job->getType(); ?></li>
+            <li class="mb-2"><strong class="text-black">Salary (per hour):</strong> <?php echo $job->getSalary(); ?>$</li>
             <li class="mb-2"><strong class="text-black">Deadline :</strong> <?php echo $job->getDeadline(); ?></li>
             <!-- Add other job details as needed -->
           </ul>
@@ -210,7 +209,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_1.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_1.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -230,7 +229,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_2.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_2.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -250,7 +249,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_3.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_3.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -270,7 +269,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_4.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_4.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -290,7 +289,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_5.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_5.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -309,7 +308,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_1.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_1.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -329,7 +328,7 @@ if (isset($_GET['id'])) {
           <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
             <a href="job-single.php"></a>
             <div class="job-listing-logo">
-              <img src="images/job_logo_2.jpg" alt="Image" class="img-fluid">
+              <img src="../images/job_logo_2.jpg" alt="Image" class="img-fluid">
             </div>
 
             <div class="job-listing-about d-sm-flex custom-width w-100 justify-content-between mx-4">
@@ -387,7 +386,7 @@ if (isset($_GET['id'])) {
                 </blockquote>
               </div>
               <div class="col-lg-6 align-self-end text-center text-lg-right">
-                <img src="images/person_transparent_2.png" alt="Image" class="img-fluid mb-0">
+                <img src="../images/person_transparent_2.png" alt="Image" class="img-fluid mb-0">
               </div>
             </div>
           </div>
@@ -401,7 +400,7 @@ if (isset($_GET['id'])) {
                 </blockquote>
               </div>
               <div class="col-lg-6 align-self-end text-center text-lg-right">
-                <img src="images/person_transparent.png" alt="Image" class="img-fluid mb-0">
+                <img src="../images/person_transparent.png" alt="Image" class="img-fluid mb-0">
               </div>
             </div>
           </div>
@@ -410,7 +409,7 @@ if (isset($_GET['id'])) {
 
     </section>
 
-    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('images/hero_1.jpg');">
+    <section class="pt-5 bg-image overlay-primary fixed overlay" style="background-image: url('../images/hero_1.jpg');">
       <div class="container">
         <div class="row">
           <div class="col-md-6 align-self-center text-center text-md-left mb-5 mb-md-0">
@@ -422,7 +421,7 @@ if (isset($_GET['id'])) {
             </p>
           </div>
           <div class="col-md-6 ml-auto align-self-end">
-            <img src="images/apps.png" alt="Image" class="img-fluid">
+            <img src="../images/apps.png" alt="Image" class="img-fluid">
           </div>
         </div>
       </div>
@@ -489,20 +488,20 @@ if (isset($_GET['id'])) {
   </div>
 
     <!-- SCRIPTS -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/isotope.pkgd.min.js"></script>
-    <script src="js/stickyfill.min.js"></script>
-    <script src="js/jquery.fancybox.min.js"></script>
-    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/isotope.pkgd.min.js"></script>
+    <script src="../js/stickyfill.min.js"></script>
+    <script src="../js/jquery.fancybox.min.js"></script>
+    <script src="../js/jquery.easing.1.3.js"></script>
     
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.animateNumber.min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
+    <script src="../js/jquery.waypoints.min.js"></script>
+    <script src="../js/jquery.animateNumber.min.js"></script>
+    <script src="../js/owl.carousel.min.js"></script>
     
-    <script src="js/bootstrap-select.min.js"></script>
+    <script src="../js/bootstrap-select.min.js"></script>
     
-    <script src="js/custom.js"></script>
+    <script src="../js/custom.js"></script>
 
      
   </body>
