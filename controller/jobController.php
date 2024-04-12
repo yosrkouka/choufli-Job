@@ -1,6 +1,6 @@
 <?php
-require_once '../model/OffreService.php';
-require_once '../config.php';
+require_once  'C:\xampp\htdocs\projet web\groupeUn\model\Job.php';
+require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
 
 class JobController
 {

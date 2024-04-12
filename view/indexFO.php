@@ -1,8 +1,7 @@
 <?php
-
-require_once '../model/OffreService.php';
-require_once '../config.php';
-require_once '../controller/OffreServiceCntrl.php';
+require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+require_once '../controller/jobController.php';
 
  $jobController = new JobController();
  $jobs = $jobController->listJobs();
@@ -62,10 +61,10 @@ require_once '../controller/OffreServiceCntrl.php';
               <li><a href="indexFO.php" class="nav-link active">Home</a></li>
               <li><a href="about.html">About</a></li>
               <li class="has-children">
-                <a href="job-listings.php">Job Listings</a>
+                <a href="jop-app/job-listings.php">Job Listings</a>
                 <ul class="dropdown">
-                  <li><a href="job-single.php">Job Single</a></li>
-                  <li><a href="post-job.php">Post a Job</a></li>
+                  <li><a href="jop-app/job-single.php">Job Single</a></li>
+                  <li><a href="job-app/post-job.php">Post a Job</a></li>
                 </ul>
               </li>
               <li class="has-children">
@@ -83,14 +82,14 @@ require_once '../controller/OffreServiceCntrl.php';
               </li>
               <li><a href="blog.html">Blog</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li class="d-lg-none"><a href="post-job.php"><span class="mr-2">+</span> Post a Job</a></li>
+              <li class="d-lg-none"><a href="job-app/post-job.php"><span class="mr-2">+</span> Post a Job</a></li>
               <li class="d-lg-none"><a href="login.html">Log In</a></li>
             </ul>
           </nav>
           
           <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
             <div class="ml-auto">
-              <a href="post-job.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Post a Job</a>
+              <a href="job-app/post-job.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Post a Job</a>
               <a href="login.html" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
             </div>
             <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
@@ -209,8 +208,9 @@ require_once '../controller/OffreServiceCntrl.php';
         
               <ul class="job-listings mb-5">
     <?php foreach ($jobs as $job): ?>
+      <?php if ($job->getStatus() == 'accepted'): ?>
         <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <a href="job-single.php?id=<?php echo $job->getIdJob(); ?>"></a>
+        <a href="jop-app/jop-app/job-single.php?id=<?php echo $job->getIdJob(); ?>"></a>
             <div class="job-listing-logo">
                 <img src="images/<?php echo $job->getFIMG(); ?>" alt="Image" class="img-fluid">
             </div>
@@ -228,6 +228,7 @@ require_once '../controller/OffreServiceCntrl.php';
                 </div>
             </div>
         </li>
+        <?php endif; ?>
     <?php endforeach; ?>
 </ul>
 
