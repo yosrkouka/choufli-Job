@@ -5,14 +5,14 @@ class ComplaintController
 {
     public function addComplaint(Complaint $complaint): void
     {
-        $sql = "INSERT INTO complaint (id ,userId, subject, description, status, date) 
-                VALUES (:id,:userId, :subject, :description, :status, :date)";
+        $sql = "INSERT INTO complaint (idRec ,userid, subject, description, status, date) 
+                VALUES (:idRec,:userd, :subject, :description, :status, :date)";
         $db = config::getConnexion();
         try {
             $query = $db->prepare($sql);
             $query->execute([
-                'Id' => $complaint->getId(),
-                'userId' => $complaint->getUserId(),
+                'idRec' => $complaint->getId(),
+                'userid' => $complaint->getUserId(),
                 'subject' => $complaint->getSubject(),
                 'description' => $complaint->getDescription(),
                 'status' => $complaint->getStatus(),
@@ -36,8 +36,8 @@ class ComplaintController
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 // Create a new Complaint object for each row of data retrieved from the database
                 $complaint = new Complaint(
-                    $row['id'],
-                    $row['userId'],
+                    $row['idRec'],
+                    $row['userid'],
                     $row['subject'],
                     $row['description'],
                     $row['status'],
