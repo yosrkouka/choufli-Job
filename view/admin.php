@@ -1,8 +1,8 @@
 <?php
 
-require_once '../model/OffreService.php';
+require_once '../model/Job.php';
 require_once '../config.php';
-require_once '../controller/OffreServiceCntrl.php';
+require_once '../controller/jobController.php';
 
  $jobController = new JobController();
  $jobs = $jobController->listJobs();
@@ -330,11 +330,12 @@ require_once '../controller/OffreServiceCntrl.php';
             
             <div class="card">
                   <div class="card-body">
+                 
                     <h4 id="job" class="card-title">Job listing</h4>
             <table class="table table-hover ">
               <thead>
                 <tr>
-                  <th></th>
+                <th>Status</th>
                   <th>Published on</th>
                   <th>Email</th>
                   <th>Title</th>
@@ -344,7 +345,8 @@ require_once '../controller/OffreServiceCntrl.php';
                   <th>Type</th>
                   <th>Deadline</th>
                   <th>Description</th>
-                  <th>Status</th>
+                  
+                  <th></th>
                   
                 </tr>
               </thead>
@@ -356,19 +358,22 @@ require_once '../controller/OffreServiceCntrl.php';
                           $statusBadge = '';
                           $jobtype='';
                           $decision ='';
+                          $url='';
                           switch ($job->getStatus()) {
                               case 'pending':
                                   $statusBadge = '<label class="badge badge-warning">Pending..</label>';
                                   $decision='<button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button>
                                   <button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button>';
+                               
                                   break;
                               case 'accepted':
                                   $statusBadge = '<label class="badge badge-success">Accepted</label>';
-                                  $decision='<button type="button" class="btn btn-inverse-info btn-rounded btn-icon">View</button>';
+                                  $decision='<button type="button" class="btn btn-inverse-info btn-rounded btn-icon">Edit</button>';
+                            
                                   break;
                               case 'rejected':
                                   $statusBadge = '<label class="badge badge-danger">Rejected</label>';
-                                  $decision='<button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >View</button>';
+                                  $decision='<a href="#"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Edit</button></a>';
                                   break;
                               default:
                                   $statusBadge = '';
@@ -389,7 +394,8 @@ require_once '../controller/OffreServiceCntrl.php';
                           
                         
                           ?>
-                          <tr><td><?php echo $decision; ?></td>
+                          <tr> 
+                          <td><?php echo $statusBadge; ?></td>
                               <td><?php echo $job->getPublish();?></td>
                               <td><?php echo $job->getEmail(); ?></td>
                               <td><?php echo $job->getTitle(); ?></td>
@@ -399,7 +405,13 @@ require_once '../controller/OffreServiceCntrl.php';
                               <td><?php echo $jobtype; ?></td>
                               <td><?php echo $job->getDeadline();?></td>
                               <td><?php echo $job->getDescription(); ?></td>
-                              <td><?php echo $statusBadge; ?></td>
+                              <?php  if($job->getStatus()!="pending"):?>
+                              <td> <a href="job-app\deleteJob.php?id=<?php $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
+                              <?php endif;?>
+                              <?php  if($job->getStatus()=="pending"):?>
+                              <td> <a href="job-app\updateJob.php?id=<?php $job->getIdJob()?>&value=accepted"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button></a></td>
+                              <td><a href="job-app\updateJob.php?id=<?php $job->getIdJob()?>&value=rejected"><button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button></a> </td>
+                              <?php endif;?>
                           </tr>
                           <?php } ?>
                   </tbody>
