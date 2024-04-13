@@ -221,21 +221,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <input type="hidden" name="description" id="job-description-input">
 </div>
 
-<!-- JavaScript to update hidden input field with editor content -->
-<script>
-    // Function to update hidden input field with editor content
-    function updateHiddenInput() {
-        var editorContent = document.getElementById("editor-content").innerText;
-        console.log("Editor Content:", editorContent); // Debugging
-        document.getElementById("job-description-input").value = editorContent;
-    }
 
-    // Call updateHiddenInput when editor content changes
-    document.getElementById("editor-1").addEventListener("input", function() {
-        console.log("Editor Content Changed"); // Debugging
-        updateHiddenInput();
-    });
-</script>
               <div class="form-group">
                 <label for="job-deadline">Deadline to apply</label>
                 <input type="date" class="form-control" id="job-deadline" name="deadline" >
