@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+je veux un controle de saisi pour sign up dans ce code :<!DOCTYPE html>
 <html lang="en">
 <head>
     <title>choufli-job &mdash; Website Template by Colorlib</title>
@@ -111,7 +111,8 @@
                         <div class="row form-group">
                             <div class="col-md-12 mb-3 mb-md-0">
                                 <label class="text-black" for="nom">Name</label>
-                                <input type="text" id="nom" name="nom" class="form-control" placeholder="foulen">
+                                <input type="text" id="nom" name="nom" class="form-control" placeholder="foulen" required>
+
                             </div>
                         </div>
                         <div class="row form-group">
@@ -126,27 +127,14 @@
                                 <input type="date" id="datenaiss" name="datenaiss" class="form-control" >
                             </div>
                         </div>
-                        <div class="row form-group">
-                            <div class="col-md-12 mb-3 mb-md-0">
-                                <label class="text-black" for="role">Role :</label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <label class="radio-inline">
-                                    <input type="radio" name="role" value="company"> Company
-                                </label>
-                            </div>
-                            <div class="col-md-6">
-                                <label class="radio-inline">
-                                    <input type="radio" name="role" value="job-seeker">Job seeker 
-                                </label>
-                            </div>
-                        </div>
+                        
+                        
                         <div class="row form-group">
                             <div class="col-md-12 mb-3 mb-md-0">
                                 <label class="text-black" for="email">Email</label>
-                                <input type="text" id="email" name="email" class="form-control" placeholder="Email address">
+                                <input type="email" id="email" name="email" class="form-control" placeholder="Adresse e-mail" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$">
+
+
                             </div>
                         </div>
                         <div class="row form-group">
@@ -164,8 +152,10 @@
 
                         <div class="row form-group">
                             <div class="col-md-12">
-                                <button type="submit" class="btn px-4 btn-primary text-white">Sign Up</button>
-                            </div>
+                            <button type="submit" formaction="profil.php" class="btn px-4 btn-primary text-white">Sign Up as a job seeker</button>
+                            <button type="submit" formaction="profilc.php" class="btn px-4 btn-primary text-white">Sign Up as a company</button>
+                            
+                        </div>
                         </div>
 
                     </form>
@@ -254,29 +244,64 @@
 
 <script src="js/custom.js"></script>
 
-</body>
-</html>
 
-<?php
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    // Vérifier si le rôle est sélectionné
-    if (isset($_POST["role"])) {
-        $role = $_POST["role"];
 
-        // Redirection en fonction du rôle
-        if ($role === "company") {
-            header("Location: credit-card.php");
-            exit; // Assurez-vous d'arrêter l'exécution du script après la redirection
-        } elseif ($role === "job-seeker") {
-            header("Location: profil.php");
-            exit;
-        } else {
-            // Gérer les cas où le rôle sélectionné est invalide
-            echo "Rôle invalide sélectionné.";
-        }
-    } else {
-        // Gérer les cas où aucun rôle n'est sélectionné
-        echo "Aucun rôle sélectionné.";
+<script>
+    document.querySelector('form').addEventListener('submit', function(event) {
+   
+    event.preventDefault();
+    
+    
+    var name = document.querySelector('#nom').value;
+    var email = document.querySelector('#email').value;
+    var password = document.querySelector('#password').value;
+    var rePassword = document.querySelector('#rpassword').value;
+    
+    
+    if (name === '' || email === '' || password === '' || rePassword === '') {
+        alert('Tous les champs sont obligatoires.');
+        return;
     }
-}
-?>
+    
+
+    if (password !== rePassword) {
+        alert('Les mots de passe ne correspondent pas.');
+        return;
+    }
+    
+    
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        alert('Veuillez entrer une adresse e-mail valide.');
+        return;
+    }
+    document.querySelector('form').addEventListener('submit', function(event) {
+    event.preventDefault();
+    
+    var dateNaiss = document.querySelector('#datenaiss').value;
+    
+    var dateNaissObj = new Date(dateNaiss);
+    
+    var today = new Date();
+    var age = today.getFullYear() - dateNaissObj.getFullYear();
+    var monthDifference = today.getMonth() - dateNaissObj.getMonth();
+    if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < dateNaissObj.getDate())) {
+        age--;
+    }
+    
+    if (age < 15) {
+        alert("Vous devez avoir 15 ans ou plus pour vous inscrire.");
+        return;
+    }
+    
+    event.target.submit();
+});
+
+    event.target.submit();
+
+});
+
+</script>
+</body>
+
+</html>

@@ -315,7 +315,7 @@
     <div class="col-lg-12 stretch-card">
       <div class="card">
         <div class="card-body">
-          <h4 class="card-title">Table of Complaints</h4>
+          <h4 class="card-title">Table of Users</h4>
        
           <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -334,15 +334,18 @@
 <body>
 
 <div class="container mt-5">
-    <h2>Complaints</h2>
+    <h2>Users</h2>
     <table class="table table-bordered">
         <thead>
             <tr>
                 <th>#</th>
                 <th>User</th>
-                <th>Subject</th>
+                <th>email</th>
+                <th>Domain</th>
                 <th>Description</th>
                 <th>Status</th>
+                <th>Role</th>
+                <th>Region</th>
                 <th>Action</th>
             </tr>
         </thead>
@@ -353,6 +356,9 @@
                 <td>Defective Product</td>
                 <td>The product I received is defective</td>
                 <td>Pending</td>
+                <td>job seeker</td>
+                <td>Tunisia</td>
+                <td>ddd</td>
                 <td>
                     <button class="btn btn-danger btn-sm delete-btn"><i class="fas fa-trash-alt"></i></button>
                     <button class="btn btn-success btn-sm add-btn"><i class="fas fa-plus"></i></button>
@@ -365,6 +371,9 @@
                 <td>Wrong Size</td>
                 <td>The size of the item is incorrect</td>
                 <td>In Progress</td>
+                <td>job seeker</td>
+                <td>Tunisia</td>
+                <td>ddd</td>
                 <td>
                     <button class="btn btn-danger btn-sm delete-btn"><i class="fas fa-trash-alt"></i></button>
                     <button class="btn btn-success btn-sm add-btn"><i class="fas fa-plus"></i></button>
@@ -376,7 +385,10 @@
                 <td>Charlie</td>
                 <td>Late Delivery</td>
                 <td>My order has not arrived on time</td>
-                <td>Resolved</td>
+                <td>dd</td>
+                <td>job seeker</td>
+                <td>Tunisia</td>
+                <td>ddd</td>
                 <td>
                     <button class="btn btn-danger btn-sm delete-btn"><i class="fas fa-trash-alt"></i></button>
                     <button class="btn btn-success btn-sm add-btn"><i class="fas fa-plus"></i></button>
