@@ -1,6 +1,6 @@
 <?php
-require_once  'C:\xampp\htdocs\projet web\groupeUn\model\Job.php';
-require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\model\Job.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 class JobController
 {
@@ -103,10 +103,43 @@ class JobController
         }
     }
     
+
+
+
+public function updateJobStatus($jobId, $newStatus): void
+{
+    $sql = "UPDATE job SET status = :status WHERE idJob = :idJob";
+    $db = config::getConnexion();
+    try {
+        $query = $db->prepare($sql);
+        $query->execute([
+            'status' => $newStatus,
+            'idJob' => $jobId
+        ]);
+        echo "Job status updated successfully!";
+    } catch (Exception $e) {
+        echo 'Error: ' . $e->getMessage();
+    }
+}
+
+public function deleteJob($jobId): void
+{
+
+        $sql = "DELETE FROM job WHERE idJob = :idJob";
+        $db = config::getConnexion();
+        try {
+            $query = $db->prepare($sql);
+            $query->execute([
+                'idJob' => $jobId
+            ]);
+            echo "Job deleted successfully!";
+        } catch (Exception $e) {
+            echo 'Error: ' . $e->getMessage();
+        }
 }
 
 
-
+}
 
 
 

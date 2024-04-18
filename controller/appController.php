@@ -1,0 +1,58 @@
+<?php
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\model\Application.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+class appController
+{
+    public function addApplication(Application $application): void
+    {
+        $sql = "INSERT INTO application (idJob, subDate, coverLetter, resume, xpLevel, appStatus, evaluation) 
+                VALUES (:idJob, :subDate, :coverLetter, :resume, :xpLevel, :appStatus, :evaluation)";
+        $db = config::getConnexion();
+        try {
+            $query = $db->prepare($sql);
+            $query->execute([
+                'idJob' => $application->getJobId(),
+                'subDate' => $application->getSubDate(),
+                'coverLetter' => $application->getCoverLetter(),
+                'resume' => $application->getResume(),
+                'xpLevel' => $application->getXpLevel(),
+                'appStatus' => $application->getAppStatus(),
+                'evaluation' => $application->getEvaluation()
+            ]);
+            echo "Application submitted successfully!";
+        } catch (Exception $e) {
+            echo 'Error: ' . $e->getMessage();
+        }
+    }
+
+    public function listApplications($jobId) 
+    {
+        $sql = "SELECT * FROM application WHERE idJob = :jobId";
+        $db = config::getConnexion();
+        try {
+            $stmt = $db->prepare($sql);
+            $stmt->execute(['jobId' => $jobId]);
+            $applications = array();
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $application = new Application(
+                $row['idApp'],
+                $row['subDate'],
+                $row['coverLetter'],
+                $row['resume'],
+                $row['xpLevel'],
+                $row['appStatus'],
+                $row['idJob'],
+                $row['evaluation']);
+                $applications[] = $application;
+            }
+            return $applications;
+        } catch (Exception $e) {
+            die('Error: '.$e->getMessage());
+        }
+    }
+
+
+}
+
+
+?>
