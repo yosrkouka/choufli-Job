@@ -1,4 +1,5 @@
 <?php
+
 class config
 {
     private static $pdo = null;
@@ -8,7 +9,7 @@ class config
         if (!isset(self::$pdo)) {
             try {
                 self::$pdo = new PDO(
-                    'mysql:host=localhost;dbname=chouflijob',
+                    'mysql:host=localhost;dbname=taha',
                     'root',
                     '',
                     [
@@ -23,4 +24,3 @@ class config
         return self::$pdo;
     }
 }
-?>

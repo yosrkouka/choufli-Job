@@ -1,15 +1,3 @@
-<?php
-
-require_once '../model/Job.php';
-require_once '../config.php';
-require_once '../controller/jobController.php';
-
- $jobController = new JobController();
- $jobs = $jobController->listJobs();
- 
-
-?>
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -33,11 +21,11 @@ require_once '../controller/jobController.php';
   </head>
   <body>
     <div class="container-scroller">
-      <!-- partial:../../partials/_navbar.html -->
+      <!-- partial:partials/_navbar.html -->
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-          <a class="navbar-brand brand-logo" href="../../index.html"><img src="assets/images/logo.svg" alt="logo" /></a>
-          <a class="navbar-brand brand-logo-mini" href="../../index.html"><img src="assets/images/logo-mini.svg" alt="logo" /></a>
+          <a class="navbar-brand brand-logo" href="index.html"><img src="assets/images/logo.svg" alt="logo" /></a>
+          <a class="navbar-brand brand-logo-mini" href="index.html"><img src="assets/images/logo-mini.svg" alt="logo" /></a>
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
           <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -112,7 +100,7 @@ require_once '../controller/jobController.php';
                   <img src="assets/images/faces/face28.png" alt="image">
                 </div>
                 <div class="nav-profile-text">
-                  <p class="mb-1 text-black">Yosr kouka</p>
+                  <p class="mb-1 text-black">Henry Klein</p>
                 </div>
               </a>
               <div class="dropdown-menu navbar-dropdown dropdown-menu-right p-0 border-0 font-size-sm" aria-labelledby="profileDropdown" data-x-placement="bottom-end">
@@ -248,14 +236,76 @@ require_once '../controller/jobController.php';
       </nav>
       <!-- partial -->
       <div class="container-fluid page-body-wrapper">
-        <!-- partial:../../partials/_sidebar.html -->
+        <!-- partial:partials/_sidebar.html -->
         <nav class="sidebar sidebar-offcanvas" id="sidebar">
           <ul class="nav">
             <li class="nav-item nav-category">Main</li>
             <li class="nav-item">
-              <a class="nav-link" href="admin.html">
+              <a class="nav-link" href="index.html">
                 <span class="icon-bg"><i class="mdi mdi-cube menu-icon"></i></span>
-                <span class="menu-title">Admin Session</span>
+                <span class="menu-title">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+                <span class="icon-bg"><i class="mdi mdi-crosshairs-gps menu-icon"></i></span>
+                <span class="menu-title">UI Elements</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="ui-basic">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/buttons.html">Buttons</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/dropdowns.html">Dropdowns</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/typography.html">Typography</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/icons/mdi.html">
+                <span class="icon-bg"><i class="mdi mdi-contacts menu-icon"></i></span>
+                <span class="menu-title">Icons</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/forms/basic_elements.html">
+                <span class="icon-bg"><i class="mdi mdi-format-list-bulleted menu-icon"></i></span>
+                <span class="menu-title">Forms</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/charts/chartjs.html">
+                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
+                <span class="menu-title">Charts</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/tables/basic-table.html">
+                <span class="icon-bg"><i class="mdi mdi-table-large menu-icon"></i></span>
+                <span class="menu-title">Tables</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
+                <span class="icon-bg"><i class="mdi mdi-lock menu-icon"></i></span>
+                <span class="menu-title">User Pages</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="auth">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/blank-page.html"> Blank Page </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/login.html"> Login </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/register.html"> Register </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/error-404.html"> 404 </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/error-500.html"> 500 </a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item documentation-link">
+              <a class="nav-link" href="http://www.bootstrapdash.com/demo/connect-plus-free/jquery/documentation/documentation.html" target="_blank">
+                <span class="icon-bg">
+                  <i class="mdi mdi-file-document-box menu-icon"></i>
+                </span>
+                <span class="menu-title">Documentation</span>
               </a>
             </li>
             <li class="nav-item sidebar-user-actions">
@@ -267,7 +317,7 @@ require_once '../controller/jobController.php';
                         <img src="assets/images/faces/face28.png" alt="image">
                       </div>
                       <div class="sidebar-profile-text">
-                        <p class="mb-1">Yosr Kouka</p>
+                        <p class="mb-1">Henry Klein</p>
                       </div>
                     </div>
                   </div>
@@ -295,134 +345,14 @@ require_once '../controller/jobController.php';
               </div>
             </li>
           </ul>
-          
         </nav>
-        
-
-          
-
         <!-- partial -->
         <div class="main-panel">
           <div class="content-wrapper">
-          <div class="d-sm-flex justify-content-between align-items-center transaparent-tab-border {">
-                  <ul class="nav nav-tabs tab-transparent" role="tablist">
-                    <li class="nav-item">
-                      <a class="nav-link" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link active" id="business-tab" data-toggle="tab" href="#business-1" role="tab" aria-selected="false">Services</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Performance</a>
-                    </li>
-                    <li class="nav-item">
-                      <a class="nav-link" id="conversion-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Conversion</a>
-                    </li>
-                  </ul>
-                  <div class="d-md-block d-none">
-                    <a href="#" class="text-light p-1"><i class="mdi mdi-view-dashboard"></i></a>
-                    <a href="#" class="text-light p-1"><i class="mdi mdi-dots-vertical"></i></a>
-                  </div>
-                </div>
-                <br><br>
-            <h1>Welcome to Dashboard</h1>
-
-            
-            <div class="card">
-                  <div class="card-body">
-                 
-                    <h4 id="job" class="card-title">Job listing</h4>
-            <table class="table table-hover ">
-              <thead>
-                <tr>
-                <th>Status</th>
-                  <th>Published on</th>
-                  <th>Email</th>
-                  <th>Title</th>
-                  <th>Salary</th>
-                  <th>Location</th>
-                  <th>Domain</th>
-                  <th>Type</th>
-                  <th>Deadline</th>
-                  <th>Description</th>
-                  
-                  <th></th>
-                  
-                </tr>
-              </thead>
-                  <tbody>
-                      <?php
-                      // Assuming $jobs is an array of Job objects retrieved from your controller
-                      foreach ($jobs as $job) {
-                          // Determine the status badge based on job status
-                          $statusBadge = '';
-                          $jobtype='';
-                          $decision ='';
-                          $url='';
-                          switch ($job->getStatus()) {
-                              case 'pending':
-                                  $statusBadge = '<label class="badge badge-warning">Pending..</label>';
-                                  $decision='<button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button>
-                                  <button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button>';
-                               
-                                  break;
-                              case 'accepted':
-                                  $statusBadge = '<label class="badge badge-success">Accepted</label>';
-                                  $decision='<button type="button" class="btn btn-inverse-info btn-rounded btn-icon">Edit</button>';
-                            
-                                  break;
-                              case 'rejected':
-                                  $statusBadge = '<label class="badge badge-danger">Rejected</label>';
-                                  $decision='<a href="#"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Edit</button></a>';
-                                  break;
-                              default:
-                                  $statusBadge = '';
-                                  $decision='';
-                                  break;
-                          }
-                          switch($job->getType()) {
-                            case 'Part Time':
-                              $jobtype = '<span class="text-danger">Part Time</span>';
-                              break;
-                            case 'Full Time':
-                              $jobtype = '<span class="text-success">Full Time</span>';
-                              break;
-                            default:
-                              $jobtype = '';
-                              break;
-                          }
-                          
-                        
-                          ?>
-                          <tr> 
-                          <td><?php echo $statusBadge; ?></td>
-                              <td><?php echo $job->getPublish();?></td>
-                              <td><?php echo $job->getEmail(); ?></td>
-                              <td><?php echo $job->getTitle(); ?></td>
-                              <td><?php echo $job->getSalary(); ?></td>
-                              <td><?php echo $job->getLocation(); ?></td>
-                              <td><?php echo $job->getDomaine(); ?></td>
-                              <td><?php echo $jobtype; ?></td>
-                              <td><?php echo $job->getDeadline();?></td>
-                              <td><?php echo $job->getDescription(); ?></td>
-                              <?php  if($job->getStatus()!="pending"):?>
-                              <td> <a href="job-app\deleteJob.php?id=<?php $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
-                              <?php endif;?>
-                              <?php  if($job->getStatus()=="pending"):?>
-                              <td> <a href="job-app\updateJob.php?id=<?php $job->getIdJob()?>&value=accepted"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button></a></td>
-                              <td><a href="job-app\updateJob.php?id=<?php $job->getIdJob()?>&value=rejected"><button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button></a> </td>
-                              <?php endif;?>
-                          </tr>
-                          <?php } ?>
-                  </tbody>
-            </table>
-                </div>
-            </div>
-
-
+            tout faire ici!! (sauf login)
           </div>
           <!-- content-wrapper ends -->
-          <!-- partial:../../partials/_footer.html -->
+          <!-- partial:partials/_footer.html -->
           <footer class="footer">
             <div class="footer-inner-wraper">
               <div class="d-sm-flex justify-content-center justify-content-sm-between">
