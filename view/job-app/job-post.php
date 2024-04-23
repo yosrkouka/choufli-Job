@@ -1,0 +1,424 @@
+<?php
+
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+  // Create a new Job object with form data
+  $job = new Job(
+    0, // Assuming idJob is auto-generated in the database
+      $_POST['fIMG'],
+      $_POST['email'],
+      $_POST['title'],
+      intval($_POST['salary']),
+      $_POST['location'],
+      $_POST['domaine'],
+      $_POST['type'],
+      $_POST['description'],
+      123456789,
+      "pending" ,
+      date("Y-m-d"),
+      $_POST['deadline']
+  );
+
+  // Create a JobController instance
+  $jobController = new JobController();
+
+  // Call the addJob method to add the job
+  $jobController->addJob($job);
+}
+?>
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>JobBoard &mdash; Website Template by Colorlib</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    
+    
+    <link rel="stylesheet" href="../css/custom-bs.css">
+    <link rel="stylesheet" href="../css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="../css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="../fonts/icomoon/style.css">
+    <link rel="stylesheet" href="../fonts/line-icons/style.css">
+    <link rel="stylesheet" href="../css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../css/animate.min.css">
+    <link rel="stylesheet" href="../css/quill.snow.css">
+    
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="../css/style.css">    
+  </head>
+  <body id="top">
+
+  <div id="overlayer"></div>
+  <div class="loader">
+    <div class="spinner-border text-primary" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+  </div>
+    
+
+<div class="site-wrap">
+
+    <div class="site-mobile-menu site-navbar-target">
+      <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close mt-3">
+          <span class="icon-close2 js-menu-toggle"></span>
+        </div>
+      </div>
+      <div class="site-mobile-menu-body"></div>
+    </div> <!-- .site-mobile-menu -->
+    
+
+    <!-- NAVBAR -->
+    <header class="site-navbar mt-3">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+          <div class="site-logo col-6"><a href="indexFO.php">JobBoard</a></div>
+
+          <nav class="mx-auto site-navigation">
+            <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
+              <li><a href="indexFO.php" class="nav-link active">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li class="has-children">
+                <a href="job-listings.php" class="active">Job Listings</a>
+                <ul class="dropdown">
+                  <li><a href="job-single.php">Job Single</a></li>
+                  <li><a href="post-job.php" class="active">Post a Job</a></li>
+                </ul>
+              </li>
+              <li class="has-children">
+                <a href="services.html">Pages</a>
+                <ul class="dropdown">
+                  <li><a href="services.html">Services</a></li>
+                  <li><a href="service-single.html">Service Single</a></li>
+                  <li><a href="blog-single.html">Blog Single</a></li>
+                  <li><a href="portfolio.html">Portfolio</a></li>
+                  <li><a href="portfolio-single.html">Portfolio Single</a></li>
+                  <li><a href="testimonials.html">Testimonials</a></li>
+                  <li><a href="faq.html">Frequently Ask Questions</a></li>
+                  <li><a href="gallery.html">Gallery</a></li>
+                </ul>
+              </li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li class="d-lg-none"><a href="job-single.php"><span class="mr-2">+</span> Post a Job</a></li>
+              <li class="d-lg-none"><a href="login.html">Log In</a></li>
+            </ul>
+          </nav>
+          
+          <div class="right-cta-menu text-right d-flex aligin-items-center col-6">
+            <div class="ml-auto">
+              <a href="job-single.php" class="btn btn-outline-white border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-add"></span>Post a Job</a>
+              <a href="login.html" class="btn btn-primary border-width-2 d-none d-lg-inline-block"><span class="mr-2 icon-lock_outline"></span>Log In</a>
+            </div>
+            <a href="#" class="site-menu-toggle js-menu-toggle d-inline-block d-xl-none mt-lg-2 ml-3"><span class="icon-menu h3 m-0 p-0 mt-2"></span></a>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('../images/hero_1.jpg');" id="home-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-7">
+            <h1 class="text-white font-weight-bold">Post A Job</h1>
+            <div class="custom-breadcrumbs">
+              <a href="#">Home</a> <span class="mx-2 slash">/</span>
+              <a href="#">Job</a> <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>Post a Job</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="site-section">
+      <div class="container">
+
+        <div class="row align-items-center mb-5">
+          <div class="col-lg-8 mb-4 mb-lg-0">
+            <div class="d-flex align-items-center">
+              <div>
+                <h2>Post A Job</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="row">
+              <div class="col-6 "style="margin-left: 50%;">
+                <a href="myjobsScript.php"  class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
+              </div>
+              <div class="col-6">
+              <form action="" method="post"> <!-- action set to empty for submitting on the same page -->
+               
+              </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-5">
+          <div class="col-lg-12">
+            <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validate()">
+              <h3 class="text-black mb-5 border-bottom pb-2">Job Details</h3>
+              
+              <div class="form-group">
+                <label for="company-website-tw d-block">Upload Featured Image *</label> <br>
+                <label class="btn btn-primary btn-md btn-file">
+                  Browse File<input type="file" name="fIMG" hidden>
+                </label>
+                <span id="file-error" class="text-danger"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="text" class="form-control" id="email" name="email" placeholder="you@yourdomain.com">
+                <br><span id="email-error" class="text-danger"></span>
+              </div>
+              <div class="form-group">
+                <label for="job-title">Job Title *</label>
+                <input type="text" class="form-control" id="job-title" name="title" placeholder="e.g Product Designer">
+                <br><span id="title-error" class="text-danger"></span>
+              </div>
+              <div class="form-group">
+                <label for="job-location">Location *</label>
+                <input type="text" class="form-control" id="job-location" name="location" placeholder="e.g. New York">
+                <br><span id="location-error" class="text-danger"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="job-region">Domaine *</label>
+                <select class="selectpicker border rounded" id="domaine" name="domaine" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Region">
+                      <option>IT</option>
+                      <option>Clinics</option>
+                      <option>Cyber security</option>
+                      <option>Other</option>
+                      
+                    </select>
+                    <br><span id="domaine-error" class="text-danger"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="job-type">Job Type *</label>
+                <select class="selectpicker border rounded" id="job-type" name="type" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Job Type">
+                  <option>Part Time</option>
+                  <option>Full Time</option>
+                </select>
+                <br><span id="type-error" class="text-danger"></span>
+              </div>
+              <div class="form-group">
+                <label for="job-type">Salary (per hour) *</label>
+                <input type="float" class="form-control" id="job-salary" name="salary" placeholder="e.g. 20$/hour">
+                <br><span id="salary-error" class="text-danger"></span>
+              </div>
+
+
+              <div class="form-group">
+    <label for="choice">Why did you choose us?</label>
+    <div class="" id="" contenteditable="true">
+    <textarea name="description" id="description" class="form-control" cols="20" rows="10"> Write here!</textarea>   
+
+        <br><span id="description-error" class="text-danger"></span>
+    </div>
+   
+    <br>
+    <span id="description-error" class="text-danger"></span>
+</div>
+
+              <div class="form-group">
+                <label for="job-deadline">Deadline to apply *</label>
+                <input type="date" class="form-control" id="job-deadline" name="deadline" >
+                <br><span id="deadline-error" class="text-danger"></span>
+              </div>
+
+
+              <!-- PHP  -->
+              
+
+
+
+             
+              <button type="submit" class="btn btn-block btn-primary btn-md" name="save_job">Save Job</button>
+            </form>
+          </div>
+
+         
+        </div>
+        <div class="row align-items-center mb-5">
+          
+          <div class="col-lg-4 ml-auto">
+            <div class="row">
+              <div class="col-6">
+                <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
+              </div>
+              <div class="col-6">
+                <a href="#" class="btn btn-block btn-primary btn-md">Save Job</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    
+    <footer class="site-footer">
+
+      <a href="#top" class="smoothscroll scroll-top">
+        <span class="icon-keyboard_arrow_up"></span>
+      </a>
+
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-6 col-md-3 mb-4 mb-md-0">
+            <h3>Search Trending</h3>
+            <ul class="list-unstyled">
+              <li><a href="#">Web Design</a></li>
+              <li><a href="#">Graphic Design</a></li>
+              <li><a href="#">Web Developers</a></li>
+              <li><a href="#">Python</a></li>
+              <li><a href="#">HTML5</a></li>
+              <li><a href="#">CSS3</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 mb-4 mb-md-0">
+            <h3>Company</h3>
+            <ul class="list-unstyled">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Career</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Resources</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 mb-4 mb-md-0">
+            <h3>Support</h3>
+            <ul class="list-unstyled">
+              <li><a href="#">Support</a></li>
+              <li><a href="#">Privacy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 mb-4 mb-md-0">
+            <h3>Contact Us</h3>
+            <div class="footer-social">
+              <a href="#"><span class="icon-facebook"></span></a>
+              <a href="#"><span class="icon-twitter"></span></a>
+              <a href="#"><span class="icon-instagram"></span></a>
+              <a href="#"><span class="icon-linkedin"></span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row text-center">
+          <div class="col-12">
+            <p class="copyright"><small>
+              <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+            Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="icon-heart text-danger" aria-hidden="true"></i> by <a href="https://colorlib.com" target="_blank" >Colorlib</a>
+            <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. --></small></p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  
+  </div>
+
+    <!-- SCRIPTS -->
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/isotope.pkgd.min.js"></script>
+    <script src="../js/stickyfill.min.js"></script>
+    <script src="../js/jquery.fancybox.min.js"></script>
+    <script src="../js/jquery.easing.1.3.js"></script>
+    
+    <script src="../js/jquery.waypoints.min.js"></script>
+    <script src="../js/jquery.animateNumber.min.js"></script>
+    <script src="../js/owl.carousel.min.js"></script>
+    <script src="../js/quill.min.js"></script>
+    
+    
+    <script src="../js/bootstrap-select.min.js"></script>
+    
+    <script src="../js/custom.js"></script>
+    <script src="../js/job-app.js"></script>
+
+    <script>
+    function validate() {
+        var isValid = true;
+
+        // Reset error messages
+        var errorMessages = document.getElementsByClassName("text-danger");
+        for (var i = 0; i < errorMessages.length; i++) {
+            errorMessages[i].innerHTML = "";
+        }
+
+        // Validate email
+        var email = document.getElementById("email").value;
+        if (email === "") {
+            document.getElementById("email-error").innerHTML = "Email is required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+        var description = document.getElementById("description").value;
+        if (description === "") {
+            document.getElementById("description-error").innerHTML = "Description is required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+
+        // Validate title
+        var title = document.getElementById("job-title").value;
+        if (title === "") {
+            document.getElementById("title-error").innerHTML = "Job title is required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+
+        // Validate location
+        var location = document.getElementById("job-location").value;
+        if (location === "") {
+            document.getElementById("location-error").innerHTML = "Location is required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+         // Validate location
+         var domaine = document.getElementById("domaine").value;
+        if (domaine==="") {
+            document.getElementById("domaine-error").innerHTML = "Required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+        var type = document.getElementById("job-type").value;
+        if (type==="") {
+            document.getElementById("type-error").innerHTML = "Required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+         var salary = document.getElementById("job-salary").value;
+        if (salary <=0) {
+            document.getElementById("salary-error").innerHTML = "Required";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+
+        // Validate deadline
+        var deadline = document.getElementById("job-deadline").value;
+        var today = new Date().toISOString().split('T')[0];
+        if (deadline < today) {
+            document.getElementById("deadline-error").innerHTML = "Deadline must be a future date";
+            isValid = false;
+            return isValid; // Return immediately if there's an error
+        }
+
+        // Validate other fields...
+
+        return isValid;
+    }
+</script>
+
+   
+     
+  </body>
+</html>

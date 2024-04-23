@@ -307,16 +307,16 @@ require_once '../controller/jobController.php';
           <div class="d-sm-flex justify-content-between align-items-center transaparent-tab-border {">
                   <ul class="nav nav-tabs tab-transparent" role="tablist">
                     <li class="nav-item">
-                      <a class="nav-link" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
+                      <a class="nav-link active" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link active" id="business-tab" data-toggle="tab" href="#business-1" role="tab" aria-selected="false">Services</a>
+                      <a class="nav-link" id="business-tab" data-toggle="tab" href="#business" role="tab" aria-selected="true">Services</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Performance</a>
+                      <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="true">Performance</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="conversion-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Conversion</a>
+                      <a class="nav-link" id="conversion-tab" data-toggle="tab" href="#" role="tab" aria-selected="true">Conversion</a>
                     </li>
                   </ul>
                   <div class="d-md-block d-none">
@@ -327,11 +327,14 @@ require_once '../controller/jobController.php';
                 <br><br>
             <h1>Welcome to Dashboard</h1>
 
-            
-            <div class="card">
-                  <div class="card-body">
+            <div class="tab-content tab-transparent-content">
+                  <div class="tab-pane fade show active" id="job" role="tabpanel" aria-labelledby="job-tab">
+                    <div class="row">
+                   
+                      <div class="card">
+                  <div class="card-body" >
                  
-                    <h4 id="job" class="card-title">Job listing</h4>
+                    <h4  class="card-title">Job listing</h4>
             <table class="table table-hover ">
               <thead>
                 <tr>
@@ -405,21 +408,60 @@ require_once '../controller/jobController.php';
                               <td><?php echo $jobtype; ?></td>
                               <td><?php echo $job->getDeadline();?></td>
                               <td><?php echo $job->getDescription(); ?></td>
-                              <?php  if($job->getStatus()!="pending"):?>
-                              <td> <a href="job-app\deleteJob.php?id=<?php $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
+                              <?php  if($job->getStatus()=="accepted"):?>
+                              <td> <a href="job-app\deleteJob.php?id=<?php echo $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
+                              <td> <a href="job-app\listApplicationsBO.php?id=<?php echo $job->getIdJob()?>"><button type="button" class="btn btn-inverse-warning btn-rounded btn-icon" >Apps</button></a></td> 
+                              <?php endif;?>
+                              <?php  if($job->getStatus()=="rejected"):?>
+                              <td> <a href="job-app\deleteJob.php?id=<?php echo $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
                               <?php endif;?>
                               <?php  if($job->getStatus()=="pending"):?>
-                              <td> <a href="job-app\updateJob.php?id=<?php $job->getIdJob()?>&value=accepted"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button></a></td>
-                              <td><a href="job-app\updateJob.php?id=<?php $job->getIdJob()?>&value=rejected"><button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button></a> </td>
+                              <td> <a href="job-app\updateJob.php?id=<?php echo $job->getIdJob()?>&value=accepted"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button></a></td>
+                              <td><a href="job-app\updateJob.php?id=<?php echo $job->getIdJob()?>&value=rejected"><button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button></a> </td>
                               <?php endif;?>
                           </tr>
                           <?php } ?>
                   </tbody>
             </table>
                 </div>
+               
+
+
             </div>
 
 
+          </div>
+          </div>
+
+          <!--end tab job-->
+          <div class="tab-pane fade active" id="business" role="tabpanel" aria-labelledby="job-tab">
+             <div class="row">
+                <div class="card">
+                  <div class="card-body" >
+                 
+                    <h4  class="card-title">App listings</h4>
+
+                  </div>
+                </div>
+             </div>
+          </div>
+          <!--end tab business-->
+          <div class="tab-pane fade active" id="hajaokhra" role="tabpanel" aria-labelledby="job-tab">
+             <div class="row">
+                <div class="card">
+                  <div class="card-body" >
+                 
+                    <h4  class="card-title">App listings</h4>
+
+                  </div>
+                </div>
+             </div>
+          </div>
+
+
+
+                  <!-- end tab -->
+            </div>
           </div>
           <!-- content-wrapper ends -->
           <!-- partial:../../partials/_footer.html -->

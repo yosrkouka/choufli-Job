@@ -1,7 +1,7 @@
 <?php
 
-require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
-require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 if (isset($_GET['id'])) {
   // Retrieve the job ID from the URL
   $jobId = $_GET['id'];
@@ -160,10 +160,10 @@ if (isset($_GET['id'])) {
 
         <div class="row mb-5">
           <div class="col-6">
-            <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>Save Job</a>
+            <a href="myAppsScript.php" class="btn btn-block btn-light btn-md"><span class="icon-heart-o mr-2 text-danger"></span>View applications</a>
           </div>
           <div class="col-6">
-            <a href="#" class="btn btn-block btn-primary btn-md">Apply Now</a>
+            <a href="apply.php?id=<?php echo $jobId;?>" class="btn btn-block btn-primary btn-md">Apply Now</a>
           </div>
         </div>
 
