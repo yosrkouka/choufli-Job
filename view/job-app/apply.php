@@ -194,7 +194,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="form-group">
     <label for="choice">Why did you choose us?</label>
     <div class="editor" id="editor-1" contenteditable="true">
-        <input type="text" id="editor-content" name="choice">Write here!
+        <input type="text" id="description" name="choice">Write here!
         <br><span id="choice-error" class="text-danger"></span>
     </div>
     
@@ -327,7 +327,34 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     <script src="../js/custom.js"></script>
     <script src="../js/job-app.js"></script>
-   
+   <script>
+
+function validateFormApply() {
+    
+alert("valideee");
+   // var choice = document.getElementById("description").value.trim();
+    //var xpLevel = parseInt(document.getElementsByName("xpLevel")[0].value);
+    var coverLetterInput = document.getElementsByName("coverLetter")[0]; 
+    var resumeInput = document.getElementsByName("resume")[0]; 
+
+
+    if (!coverLetterInput.files.length) {
+        document.getElementById("coverLetter-error").textContent = "Cover letter file is required.";
+        return false;
+    } else {
+        document.getElementById("coverLetter-error").textContent = ""; // Clear validation message if cover letter file is selected
+    }
+
+    // Validate resume file upload
+    if (!resumeInput.files.length) {
+        document.getElementById("resume-error").textContent = "Resume file is required.";
+        return false;
+    } else {
+        document.getElementById("resume-error").textContent = ""; // Clear validation message if resume file is selected
+    }
+
+    return true; 
+}</script>
      
   </body>
 </html>

@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       $_POST['fIMG'],
       $_POST['email'],
       $_POST['title'],
-      $_POST['salary'],
+      floatval($_POST['salary']),
       $_POST['location'],
       $_POST['domaine'],
       $_POST['type'],
@@ -150,7 +150,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <div class="col-lg-4">
             <div class="row">
               <div class="col-6 "style="margin-left: 50%;">
-                <a href="myjobs.php?id=<?php ?>"  class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
+                <a href="myjobsScript.php"  class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
               </div>
               <div class="col-6">
               <form action="" method="post"> <!-- action set to empty for submitting on the same page -->
@@ -191,13 +191,30 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
               <div class="form-group">
                 <label for="job-region">Domaine *</label>
-                <select class="selectpicker border rounded" id="domaine" name="domaine" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Region">
-                      <option>IT</option>
-                      <option>Clinics</option>
-                      <option>Cyber security</option>
-                      <option>Other</option>
-                      
-                    </select>
+                <select class="selectpicker border rounded" id="domaine" name="domaine" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Domaine">
+    <option>IT</option>
+    <option>Healthcare</option>
+    <option>Finance</option>
+    <option>Education</option>
+    <option>Engineering</option>
+    <option>Marketing</option>
+    <option>Human Resources</option>
+    <option>Design</option>
+    <option>Sales</option>
+    <option>Customer Service</option>
+    <option>Legal</option>
+    <option>Research</option>
+    <option>Manufacturing</option>
+    <option>Arts and Entertainment</option>
+    <option>Media and Communication</option>
+    <option>Food Services</option>
+    <option>Retail</option>
+    <option>Transportation</option>
+    <option>Construction</option>
+    <option>Government</option>
+    <option>Non-profit</option>
+    <option>Other</option>
+</select>
                     <br><span id="domaine-error" class="text-danger"></span>
               </div>
 
@@ -211,18 +228,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               </div>
               <div class="form-group">
                 <label for="job-type">Salary (per hour) *</label>
-                <input type="float" class="form-control" id="job-salary" name="salary" placeholder="e.g. 20$/hour">
+                <input type="number" class="form-control" id="job-salary" name="salary" placeholder="e.g. 20$/hour">
                 <br><span id="salary-error" class="text-danger"></span>
               </div>
 
 
-              <div class="form-group">
+      <div class="form-group">
     <label for="job-description">Job Description *</label>
-    <div class="" id="">
-      <input type="" name="description" id="">
-       
-    </div>
-   
+ 
+      <input type="" name="description" id="description">
     <br>
     <span id="description-error" class="text-danger"></span>
 </div>
@@ -342,7 +356,95 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     <script src="../js/custom.js"></script>
     <script src="../js/job-app.js"></script>
+   <script>
+    function validateForm()
+{
+    var email = document.getElementById("email").value.trim();
+    var title = document.getElementById("job-title").value.trim();
+    var location = document.getElementById("job-location").value.trim();
+    var domaine = document.getElementById("domaine").value.trim();
+    var type = document.getElementById("job-type").value.trim();
+    var salary = (document.getElementById("job-salary").value.trim()); // Parse salary as float
+    var description = document.getElementById("description").value.trim();
+    var deadline = document.getElementById("job-deadline").value.trim();
+
+    // Validate each field individually
+      // Validate email format
+      if (email === "") {
+        document.getElementById("email-error").textContent = "Email is required.";
+        return false;
+    } else {
+        document.getElementById("email-error").textContent = ""; // Clear validation message if email is valid
+    }
+
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        document.getElementById("email-error").textContent = "Please enter a valid email address.";
+        return false;
+    } else {
+        document.getElementById("email-error").textContent = ""; // Clear validation message if email format is valid
+    }
+
+    // Validate title
+    if (title === "") {
+        document.getElementById("title-error").textContent = "Job title is required.";
+        return false;
+    } else {
+        document.getElementById("title-error").textContent = ""; // Clear validation message if title is valid
+    }
+
+    // Validate location
+    if (location === "") {
+        document.getElementById("location-error").textContent = "Location is required.";
+        return false;
+    } else {
+        document.getElementById("location-error").textContent = ""; // Clear validation message if location is valid
+    }
+
+    // Validate domaine
+    if (domaine === "") {
+        document.getElementById("domaine-error").textContent = "Domaine is required.";
+        return false;
+    } else {
+        document.getElementById("domaine-error").textContent = ""; // Clear validation message if domaine is valid
+    }
+
+    // Validate type
+    if (type === "") {
+        document.getElementById("type-error").textContent = "Job type is required.";
+        return false;
+    } else {
+        document.getElementById("type-error").textContent = ""; // Clear validation message if type is valid
+    }
+    if (isNaN(salary) || salary <= 0) {
+        document.getElementById("salary-error").textContent = "Salary must be a positive number.";
+        return false;
+    } else {
+        document.getElementById("salary-error").textContent = ""; // Clear validation message if salary is valid
+    }
+    // Validate description
+    if (description === "") {
+        document.getElementById("description-error").textContent = "Job description is required.";
+        return false;
+    } else {
+        document.getElementById("description-error").textContent = ""; // Clear validation message if description is valid
+    }
+  
+    // Validate deadline
    
+    if ((deadline === "" ))  {
+        document.getElementById("deadline-error").textContent = "Deadline is required.";
+        return false;
+    } else {
+        document.getElementById("deadline-error").textContent = ""; // Clear validation message if deadline is valid
+    }
+
+    // Validate job salary
+  
+    return true; // Form will be submitted if all validations pass
+
+}
+   </script>
    
      
   </body>

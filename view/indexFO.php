@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
-require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 require_once '../controller/jobController.php';
 
  $jobController = new JobController();
@@ -61,7 +61,7 @@ require_once '../controller/jobController.php';
               <li><a href="indexFO.php" class="nav-link active">Home</a></li>
               <li><a href="about.html">About</a></li>
               <li class="has-children">
-                <a href="jop-app/job-listings.php">Job Listings</a>
+                <a href="job-app/job-listings.php">Job Listings</a>
                 <ul class="dropdown">
                   <li><a href="jop-app/job-single.php">Job Single</a></li>
                   <li><a href="job-app/post-job.php">Post a Job</a></li>
@@ -109,20 +109,40 @@ require_once '../controller/jobController.php';
               <h1 class="text-white font-weight-bold">The Easiest Way To Get Your Dream Job</h1>
               <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate est, consequuntur perferendis.</p>
             </div>
-            <form method="post" class="search-jobs-form">
+            <form method="post" class="search-jobs-form" action="job-app/job-listings.php">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <input type="text" class="form-control form-control-lg" placeholder="Job title, Company...">
+                  <input type="text" name="title" class="form-control form-control-lg" placeholder="Job title, Company...">
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Region">
-                    <option>Anywhere</option>
-                    <option>Tunisia</option>
-                    
-                  </select>
+                  <select class="selectpicker" data-style="btn-white btn-lg" name="domaine" data-width="100%" data-live-search="true" title="Select Domaine">
+
+    <option>IT</option>
+    <option>Healthcare</option>
+    <option>Finance</option>
+    <option>Education</option>
+    <option>Engineering</option>
+    <option>Marketing</option>
+    <option>Human Resources</option>
+    <option>Design</option>
+    <option>Sales</option>
+    <option>Customer Service</option>
+    <option>Legal</option>
+    <option>Research</option>
+    <option>Manufacturing</option>
+    <option>Arts and Entertainment</option>
+    <option>Media and Communication</option>
+    <option>Food Services</option>
+    <option>Retail</option>
+    <option>Transportation</option>
+    <option>Construction</option>
+    <option>Government</option>
+    <option>Non-profit</option>
+    <option>Other</option>
+</select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Job Type">
+                  <select class="selectpicker" data-style="btn-white btn-lg" name="type" data-width="100%" data-live-search="true" title="Select Job Type">
                     <option>Part Time</option>
                     <option>Full Time</option>
                   </select>

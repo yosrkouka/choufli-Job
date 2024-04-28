@@ -4,9 +4,15 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 
 
- $jobController = new JobController();
-//$jobs = $jobController->viewMyJobs($comapanyId);
-
+if (isset($_GET['id'])) {
+    // Retrieve the job ID from the URL
+    $companyId = $_GET['id'];
+    $jobController = new JobController();
+    $jobs = $jobController->viewMyJobs($companyId);
+  } else {
+    // Handle the case when no job ID is provided in the URL
+    echo "No job ID provided in the URL.";
+  }
 ?>
 
 
@@ -18,18 +24,18 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     
     
-    <link rel="stylesheet" href="css/custom-bs.css">
-    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="fonts/icomoon/style.css">
-    <link rel="stylesheet" href="fonts/line-icons/style.css">
-    <link rel="stylesheet" href="css/owl.carousel.min.css">
-    <link rel="stylesheet" href="css/animate.min.css">
-    <link rel="stylesheet" href="css/quill.snow.css">
+    <link rel="stylesheet" href="../css/custom-bs.css">
+    <link rel="stylesheet" href="../css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="../css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="../fonts/icomoon/style.css">
+    <link rel="stylesheet" href="../fonts/line-icons/style.css">
+    <link rel="stylesheet" href="../css/owl.carousel.min.css">
+    <link rel="stylesheet" href="../css/animate.min.css">
+    <link rel="stylesheet" href="../css/quill.snow.css">
     
 
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="css/style.css">    
+    <link rel="stylesheet" href="../css/style.css">    
   </head>
   <body id="top">
 
@@ -103,14 +109,16 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
     </header>
 
     <!-- HOME -->
-    <section class="section-hero overlay inner-page bg-image" style="background-image: url('images/hero_1.jpg');" id="home-section">
+    <section class="section-hero overlay inner-page bg-image" style="background-image: url('../images/hero_1.jpg');" id="home-section">
       <div class="container">
         <div class="row">
           <div class="col-md-7">
-            <h1 class="text-white font-weight-bold">Portfolio (Extra Pages)</h1>
+            <h1 class="text-white font-weight-bold">My jobs</h1>
             <div class="custom-breadcrumbs">
-              <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <span class="text-white"><strong>Portfolio</strong></span>
+              <a href="../indexFO.php">Home</a> <span class="mx-2 slash">/</span>
+              <a href="post-job.php">Post job</a></span>
+              <span class="mx-2 slash">/</span>
+              <span class="text-white"><strong>My jobs</strong></span>
             </div>
           </div>
         </div>
@@ -136,25 +144,30 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
           <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
             <a href="portfolio-single.html" class="item-wrap">
               <span class="icon-add"></span>
-              <img class="img-fluid" src="images/sq_img_1.jpg">
+              <img class="img-fluid" src="../images/sq_img_1.jpg">
             </a>
           </div>
           
-
-          <div class="item brand col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-            <a href="portfolio-single.html" class="item-wrap">
-                <h2><?php echo $job->getTitle(); ?></h2>
-              <span class="icon-search"></span>
-
-              <img class="img-fluid" src="../images/<?php echo $job->getFIMG(); ?>">
-              <p>
-              <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span><?php echo $job->getIdCompany(); ?></span>
-              <span class="m-2"><span class="icon-room mr-2"></span><?php echo $job->getLocation(); ?></span>
-              <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary"><?php echo $job->getType(); ?></span></span>
-            
-              </p>
+    
+    <?php foreach ($jobs as $job): ?>
+        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
+            <h2 class="text-center"><?php echo $job->getTitle(); ?></h2>
+            <a href="portfolio-single.php?id=<?php echo $job->getIdJob(); ?>" class="item-wrap">
+                <span class="icon-search"></span>
+                <img class="img-fluid" src="../images/<?php echo $job->getFIMG(); ?>">
+                <div>
+                    <br>
+                    <span class="icon-briefcase mr-3"></span><span class="text-black"><?php echo $job->getIdCompany(); ?></span>
+                    <span class="icon-room mr-3"></span><span class="text-black"><?php echo $job->getLocation(); ?></span>
+                    <span class="icon-clock-o mr-3"></span><span class="text-black"><?php echo $job->getType(); ?></span>
+                    <br>
+                    <p class="text-black"><?php echo $job->getDescription(); ?></p>
+                </div>
             </a>
-          </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+
 
           
         </div>
@@ -176,7 +189,7 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
                 <p>Ipsum harum assumenda in eum vel eveniet numquam cumque vero vitae enim cupiditate deserunt eligendi officia modi consectetur. Expedita tempora quos nobis earum hic ex asperiores quisquam optio nostrum sit</p>
               </blockquote>
               <div class="block__91147 d-flex align-items-center">
-                <figure class="mr-4"><img src="images/person_1.jpg" alt="Image" class="img-fluid"></figure>
+                <figure class="mr-4"><img src="../images/person_1.jpg" alt="Image" class="img-fluid"></figure>
                 <div>
                   <h3>Elisabeth Smith</h3>
                   <span class="position">Creative Director</span>
@@ -191,7 +204,7 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
                 <p>Ipsum harum assumenda in eum vel eveniet numquam, cumque vero vitae enim cupiditate deserunt eligendi officia modi consectetur. Expedita tempora quos nobis earum hic ex asperiores quisquam optio nostrum sit</p>
               </blockquote>
               <div class="block__91147 d-flex align-items-center">
-                <figure class="mr-4"><img src="images/person_2.jpg" alt="Image" class="img-fluid"></figure>
+                <figure class="mr-4"><img src="../images/person_2.jpg" alt="Image" class="img-fluid"></figure>
                 <div>
                   <h3>Chris Peter</h3>
                   <span class="position">Web Designer</span>
@@ -266,22 +279,22 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
   </div>
 
     <!-- SCRIPTS -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
-    <script src="js/isotope.pkgd.min.js"></script>
-    <script src="js/stickyfill.min.js"></script>
-    <script src="js/jquery.fancybox.min.js"></script>
-    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.bundle.min.js"></script>
+    <script src="../js/isotope.pkgd.min.js"></script>
+    <script src="../js/stickyfill.min.js"></script>
+    <script src="../js/jquery.fancybox.min.js"></script>
+    <script src="../js/jquery.easing.1.3.js"></script>
     
-    <script src="js/jquery.waypoints.min.js"></script>
-    <script src="js/jquery.animateNumber.min.js"></script>
-    <script src="js/owl.carousel.min.js"></script>
-    <script src="js/quill.min.js"></script>
+    <script src="../js/jquery.waypoints.min.js"></script>
+    <script src="../js/jquery.animateNumber.min.js"></script>
+    <script src="../js/owl.carousel.min.js"></script>
+    <script src="../js/quill.min.js"></script>
     
     
-    <script src="js/bootstrap-select.min.js"></script>
+    <script src="../js/bootstrap-select.min.js"></script>
     
-    <script src="js/custom.js"></script>
+    <script src="../js/custom.js"></script>
    
    
      

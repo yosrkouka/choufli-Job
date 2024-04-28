@@ -51,7 +51,27 @@ class appController
         }
     }
 
-
+    public function getApplicationsPerDomain() {
+        $db = config::getConnexion();
+        $sql = "SELECT j.domaine AS domain, COUNT(a.idApp) AS count 
+                FROM job j 
+                JOIN application a ON j.idJob = a.idJob 
+                GROUP BY j.domaine";
+        
+        try {
+            $stmt = $db->query($sql);
+            $applicationsPerDomain = [];
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $applicationsPerDomain[$row['domain']] = $row['count'];
+            }
+            return $applicationsPerDomain;
+        } catch (Exception $e) {
+            echo 'Error: '.$e->getMessage();
+            return [];
+        }
+    }
+    
+    
 }
 
 
