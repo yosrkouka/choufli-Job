@@ -1,9 +1,9 @@
 
 <?php
 
-require_once 'C:\xampp\htdocs\projet_git\controller\sponsorController.php'; // Nom de fichier corrigé
-require_once 'C:\xampp\htdocs\projet_git\config.php';
-require_once 'C:\xampp\htdocs\projet_git\model\sponsor.php'; // Import de la classe sponsor
+require_once 'C:\xampp\htdocs\projet\controller\sponsorController.php'; // Nom de fichier corrigé
+require_once 'C:\xampp\htdocs\projet\config.php';
+require_once 'C:\xampp\htdocs\projet\model\sponsor.php'; // Import de la classe sponsor
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Create a new sponsor object with form data
@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_POST['type'] // Assuming 'type' is the name attribute in your HTML form for sponsor type
     );
 
-    // Create a JobController instance
+    // Create a Controller instance
     $sponsorController = new sponsorController();
 
     // Call the addSpo method to add the sponsor
@@ -33,18 +33,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     
     
-    <link rel="stylesheet" href="../css/custom-bs.css">
-    <link rel="stylesheet" href="../css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="../css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="../fonts/icomoon/style.css">
-    <link rel="stylesheet" href="../fonts/line-icons/style.css">
-    <link rel="stylesheet" href="../css/owl.carousel.min.css">
-    <link rel="stylesheet" href="../css/animate.min.css">
-    <link rel="stylesheet" href="../css/quill.snow.css">
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="fonts/icomoon/style.css">
+    <link rel="stylesheet" href="fonts/line-icons/style.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/quill.snow.css">
     
 
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="../css/style.css">    
+    <link rel="stylesheet" href="css/style.css">    
   </head>
   <body id="top">
 
@@ -98,7 +98,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                   <li><a href="gallery.html">Gallery</a></li>
                 </ul>
               </li>
-              <li><a href="blog.php">Blog</a></li>
+              <li><a href="blog.php">Our sponsorship</a></li>
               <li><a href="contact.html">Contact</a></li>
               <li class="d-lg-none"><a href="search-sponsor.php"><span class="mr-2">+</span> Post a Job</a></li>
               <li class="d-lg-none"><a href="search-sponsor.php"><span class="mr-2">+</span> Search a Sponsor</a></li>
@@ -160,44 +160,79 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
         <div class="row mb-5">
           <div class="col-lg-12">
-            <form class="p-4 p-md-5 border rounded" method="post">
-              <h3 class="text-black mb-5 border-bottom pb-2">Sponsorship Details</h3>
-              
-              <div class="form-group">
-                <label for="img-sponsor">Upload Logo Sponsorship</label> <br>
-                <label class="btn btn-primary btn-md btn-file">
-                  Browse File<input name="img" type="file" hidden>
-                </label>
-              </div>
-            
-              
-                <div class="form-group">
-                <label for="nom-sponsor">Sponsorship Name</label>
-                <input type="text" class="form-control" name="nom" id="job-title" placeholder="Product Designer">
-              </div>
-              
-              
-              
-              <div class="form-group">
-                <label for="type-sponsor"> Type</label>
-                <select class="selectpicker border rounded" name="type" id="job-type" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Job Type">
-                  <option>Sport</option>
-                  <option>Projet</option>
-                  <option>Evenement</option>
-                </select>
-              </div>
+          <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateForm()">
+    <h3 class="text-black mb-5 border-bottom pb-2">Sponsorship Details</h3>
+    <div class="form-group">
+        <label for="img-sponsor">Upload Logo Sponsorship</label> <br>
+        <label class="btn btn-primary btn-md btn-file">
+            Browse File<input name="img" type="file" hidden>
+        </label>
+    </div>
+    <div class="form-group">
+        <label for="nom-sponsor">Sponsorship Name</label>
+        <input type="text" class="form-control" name="nom" id="nom" placeholder="Product Designer">
+        <span class="error" id="name-error"></span>
+    </div>
+    <div class="form-group">
+        <label for="type-sponsor"> Type</label>
+        <select class="selectpicker border rounded" name="type" id="type" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Job Type">
+            <option>Sport</option>
+            <option>Projet</option>
+            <option>Evenement</option>
+        </select>
+        <span class="error" id="type-error"></span>
+      </div>
+    <div class="form-group">
+        <label for="description-sponsor">Sponsorship Description</label>
+        <input type="text" class="form-control" name="descrp" id="descrp" placeholder="Description">
+        <span class="error" id="description-error"></span>
+    </div>
+    <button type="submit" class="btn btn-block btn-primary btn-md" name="save_sponsorship">Save Sponsorship</button>
+ 
+  </form>
+  <head>
+    <style>
+        .error {
+            color: red;
+        }
+    </style>
+</head>
 
 
-              <div class="form-group">
-                <label for="description-sponsor">Sponsorship Description</label>
-                <div class="" name="descrption" id="">
-                  <input type="text" name="descrp" id="">hh
-                </div>
-              </div>
-              
-              <button type="submit" class="btn btn-block btn-primary btn-md" name="save_sponsorship">Save Sponsorship</button>
-           
-            </form>
+            <script>
+    function validateForm() {
+    var name = document.getElementById('nom').value.trim();
+    var description = document.getElementById('descrp').value.trim();
+    var type = document.getElementById('type').value.trim();
+    var nameError = document.getElementById('name-error');
+    var descriptionError = document.getElementById('description-error');
+    var typeError = document.getElementById('type-error');
+
+    // Reset error messages
+    nameError.innerHTML = '';
+    descriptionError.innerHTML = '';
+
+    // Validate Sponsorship Name
+    if (name === '') {
+        nameError.innerHTML = 'Please enter Sponsorship Name';
+        return false;
+    }
+    if (type === '') {
+        typeError.innerHTML = 'Please enter Sponsorship type';
+        return false;
+    }
+
+
+    // Validate Sponsorship Description
+    if (description === '') {
+        descriptionError.innerHTML = 'Please enter Sponsorship Description';
+        return false;
+    }
+
+    return true;
+}
+
+</script>
           </div>
 
          
@@ -281,22 +316,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   </div>
 
     <!-- SCRIPTS -->
-    <script src="../js/jquery.min.js"></script>
-    <script src="../js/bootstrap.bundle.min.js"></script>
-    <script src="../js/isotope.pkgd.min.js"></script>
-    <script src="../js/stickyfill.min.js"></script>
-    <script src="../js/jquery.fancybox.min.js"></script>
-    <script src="../js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/stickyfill.min.js"></script>
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
     
-    <script src="../js/jquery.waypoints.min.js"></script>
-    <script src="../js/jquery.animateNumber.min.js"></script>
-    <script src="../js/owl.carousel.min.js"></script>
-    <script src="../js/quill.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/quill.min.js"></script>
     
     
-    <script src="../js/bootstrap-select.min.js"></script>
+    <script src="js/bootstrap-select.min.js"></script>
     
-    <script src="../js/custom.js"></script>
+    <script src="js/custom.js"></script>
    
    
      

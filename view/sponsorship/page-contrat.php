@@ -1,4 +1,34 @@
 
+<?php
+
+require_once 'C:\xampp\htdocs\projet\controller\sponsorController.php'; // Nom de fichier corrigé
+require_once 'C:\xampp\htdocs\projet\config.php';
+require_once 'C:\xampp\htdocs\projet\controller\contratController.php'; // Nom de fichier corrigé
+require_once 'C:\xampp\htdocs\projet\model\contrat.php'; // Import de la classe contrat
+
+if (isset($_GET['id']))
+{
+  $id=$_GET['id'];
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Create a new contrat object with form data
+    $contrat = new Contrat(
+        0, // Assuming id_contrat is auto-generated in the database// Assuming 'montant' is the name attribute in your HTML form for contrat montant
+        $_POST['date_debut'], // Assuming 'date_debut' is the name attribute in your HTML form for contrat date_debut
+        $_POST['date_fin'],
+        $_POST['montant'], // Assuming 'date_fin' is the name attribute in your HTML form for contrat date_fin
+        $_POST['desc_contrat'], // Assuming 'etat' is the name attribute in your HTML form for contrat etat
+        $id
+      );
+
+    // Create a sponsorController instance
+    $contratController = new contratController();
+
+    // Call the addContrat method to add the contrat
+    $contratController->addContrat($contrat);
+  }
+}
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -7,18 +37,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     
     
-    <link rel="stylesheet" href="../css/custom-bs.css">
-    <link rel="stylesheet" href="../css/jquery.fancybox.min.css">
-    <link rel="stylesheet" href="../css/bootstrap-select.min.css">
-    <link rel="stylesheet" href="../fonts/icomoon/style.css">
-    <link rel="stylesheet" href="../fonts/line-icons/style.css">
-    <link rel="stylesheet" href="../css/owl.carousel.min.css">
-    <link rel="stylesheet" href="../css/animate.min.css">
-    <link rel="stylesheet" href="../css/quill.snow.css">
+    <link rel="stylesheet" href="css/custom-bs.css">
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="fonts/icomoon/style.css">
+    <link rel="stylesheet" href="fonts/line-icons/style.css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <link rel="stylesheet" href="css/quill.snow.css">
     
 
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="../css/style.css">    
+    <link rel="stylesheet" href="css/style.css">    
   </head>
   <body id="top">
 
@@ -72,7 +102,7 @@
                   <li><a href="gallery.html">Gallery</a></li>
                 </ul>
               </li>
-              <li><a href="blog.php">Blog</a></li>
+              <li><a href="blog.php">Our sponsorship</a></li>
               <li><a href="contact.html">Contact</a></li>
               <li class="d-lg-none"><a href="search-sponsor.php"><span class="mr-2">+</span> Post a Job</a></li>
               <li class="d-lg-none"><a href="search-sponsor.php"><span class="mr-2">+</span> Search a Sponsor</a></li>
@@ -101,7 +131,7 @@
             <h1 class="text-white font-weight-bold">Search A sponsor</h1>
             <div class="custom-breadcrumbs">
               <a href="#">Home</a> <span class="mx-2 slash">/</span>
-              <a href="#">Blog</a> <span class="mx-2 slash">/</span>
+              <a href="blog.php">Our sponsorship</a> <span class="mx-2 slash">/</span>
               <span class="text-white"><strong>Contrat Details </strong></span>
             </div>
           </div>
@@ -134,105 +164,74 @@
         </div>
         <div class="row mb-5">
           <div class="col-lg-12">
-            <form class="p-4 p-md-5 border rounded" method="post">
-              <h3 class="text-black mb-5 border-bottom pb-2">Contrat Details</h3>
-              
-              
-            
-              
-              <!--
-              <div class="form-group">
-                <label for="job-location">Location</label>
-                <input type="text" class="form-control" id="job-location" placeholder="e.g. New York">
-              </div>
-               -->
-               <!--
-              <div class="form-group">
-                <label for="job-region">Company Region</label>
-                <select class="selectpicker border rounded" id="job-region" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Region">
-                      <option>Marsa</option>
-                      <option>Bardo</option>
-                      <option>Djerba Miboun</option>
-                      <option>New York</option>
-                      <option>Manhattan</option>
-                      <option>Ontario</option>
-                      <option>Paris</option>
-                      <option>Rome</option>
-                      <option>Mountain View</option>
-                    </select>
-              </div>
-              -->
-              <!--
-              <div class="form-group"></div>
-                <label for="job-type"> Type</label>
-                <select class="selectpicker border rounded" id="job-type" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Job Type">
-                  <option>Sport</option>
-                  <option>Projet</option>
-                  <option>Evenement</option>
-                </select>
+          <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateForm()">
+    <h3 class="text-black mb-5 border-bottom pb-2">Contrat Details</h3>
+    <div class="form-group">
+        <label for="company-name">Contract Price</label>
+        <input type="number" class="form-control" name="montant" id="company-name" placeholder="e.g. DT">
+        <span class="error" id="montant-error"></span>
+    </div> 
+    <div class="form-group">
+        <label for="date-debut">Date Début</label>
+        <input type="date" class="form-control" name="date_debut" id="date-debut" placeholder="Ex: 2024-04-01">
+        <span class="error" id="date-debut-error"></span>
+    </div>
+    <div class="form-group">
+        <label for="date-Fin">Date Fin</label>
+        <input type="date" class="form-control" name="date_fin" id="date-Fin" placeholder="Ex: 2024-04-01">
+        <span class="error" id="date-fin-error"></span>
+    </div>
+    <div class="form-group">
+        <label for="job-description">Contrat Description (Optional)</label>
+        <input type="text" class="form-control" name="desc_contrat" id="desc_contrat" placeholder="Description">
+    </div>
+    <button type="submit" class="btn btn-block btn-primary btn-md" name="save_contrat">Save contrat</button>
+</form>
+<style>
+    .error {
+        color: red;
+    }
+</style>
 
--->
+            <script>
+  function validateForm() {
+    var montant = document.getElementById('company-name').value.trim();
+    var dateDebut = document.getElementById('date-debut').value;
+    var dateFin = document.getElementById('date-Fin').value;
+    var montantError = document.getElementById('montant-error');
+    var dateDebutError = document.getElementById('date-debut-error');
+    var dateFinError = document.getElementById('date-fin-error');
 
-                <br>
-              <div class="form-group">
-                <label for="company-name">Contract Price</label>
-                <input type="int" class="form-control" id="company-name" placeholder="e.g. DT">
-              </div> 
+    // Reset error messages
+    montantError.innerHTML = '';
+    dateDebutError.innerHTML = '';
+    dateFinError.innerHTML = '';
 
-              <div class="form-group">
-             <label for="date-debut">Date Début</label>
-            <input type="date" class="form-control" id="date-debut" placeholder="Ex: 2024-04-01">
-              </div>
+    if (montant === '') {
+        montantError.innerHTML = 'Please enter Contract Price';
+        return false; 
+    }
 
+    if (dateDebut === '') {
+        dateDebutError.innerHTML = 'Please enter Start Date';
+        return false; 
+    }
 
-            <div class="form-group">
-               <label for="date-Fin">Date Fin</label>
-               <input type="date" class="form-control" id="date-Fin" placeholder="Ex: 2024-04-01">
-            </div>
+    if (dateFin === '') {
+        dateFinError.innerHTML = 'Please enter End Date';
+        return false; 
+    }
 
-              <div class="form-group">
-                <label for="job-description">Contrat Description (Optional)</label>
-                <div class="editor" id="editor-2">
-                  <p>Description</p>
-                </div>
-              </div>
-              </div>
+    if (dateDebut > dateFin) {
+        dateDebutError.innerHTML = 'Start date must be before end date';
+        dateFinError.innerHTML = 'End date must be after start date';
+        return false; 
+    }
 
+    return true;
+}
 
-              
-               
-
-
-
-             <!-- 
-              <div class="form-group">
-                <label for="company-website">Website (Optional)</label>
-                <input type="text" class="form-control" id="company-website" placeholder="https://">
-              </div>
-                -->
-<!--
-              <div class="form-group">
-                <label for="company-website-fb">Facebook Username (Optional)</label>
-                <input type="text" class="form-control" id="company-website-fb" placeholder="companyname">
-              </div>
-
-              <div class="form-group">
-                <label for="company-website-tw">Twitter Username (Optional)</label>
-                <input type="text" class="form-control" id="company-website-tw" placeholder="@companyname">
-              </div>
-              <div class="form-group">
-                <label for="company-website-tw">Linkedin Username (Optional)</label>
-                <input type="text" class="form-control" id="company-website-tw" placeholder="companyname">
-              </div>
-
-              <div class="form-group">
-                <label for="company-website-tw d-block">Upload Logo</label> <br>
-                <label class="btn btn-primary btn-md btn-file">
-                  Browse File<input type="file" hidden>
-                </label>
-              </div>
--->
-            </form>
+</script>
           </div>
 
          
@@ -316,22 +315,22 @@
   </div>
 
     <!-- SCRIPTS -->
-    <script src="../js/jquery.min.js"></script>
-    <script src="../js/bootstrap.bundle.min.js"></script>
-    <script src="../js/isotope.pkgd.min.js"></script>
-    <script src="../js/stickyfill.min.js"></script>
-    <script src="../js/jquery.fancybox.min.js"></script>
-    <script src="../js/jquery.easing.1.3.js"></script>
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/stickyfill.min.js"></script>
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
     
-    <script src="../js/jquery.waypoints.min.js"></script>
-    <script src="../js/jquery.animateNumber.min.js"></script>
-    <script src="../js/owl.carousel.min.js"></script>
-    <script src="../js/quill.min.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.animateNumber.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/quill.min.js"></script>
     
     
-    <script src="../js/bootstrap-select.min.js"></script>
+    <script src="js/bootstrap-select.min.js"></script>
     
-    <script src="../js/custom.js"></script>
+    <script src="js/custom.js"></script>
    
    
      

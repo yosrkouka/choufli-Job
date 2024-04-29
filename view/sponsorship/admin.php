@@ -1,10 +1,16 @@
 <?php
 require_once '../model/sponsor.php';
+require_once '../model/contrat.php';
 require_once '../controller/sponsorController.php';
+require_once '../controller/contratController.php';
 require_once '../config.php';
 
 $sponsorController = new sponsorController();
 $sponsors = $sponsorController->listsponsor();
+
+$contratController = new contratController();
+$contrats = $contratController->listContrats();
+
  
 ?>
 
@@ -333,7 +339,7 @@ $sponsors = $sponsorController->listsponsor();
                         <img src="assets/images/faces/face28.png" alt="image">
                       </div>
                       <div class="sidebar-profile-text">
-                        <p class="mb-1">Ayoub Bouachir</p>
+                        <p class="mb-1">Ayoub Bouashit</p>
                       </div>
                     </div>
                   </div>
@@ -364,11 +370,37 @@ $sponsors = $sponsorController->listsponsor();
         </nav>
         <!-- partial -->
         
-           
-            <div class="card">
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableaux Sponsor et Contrat</title>
+    <!-- Ajoutez vos liens vers les fichiers CSS ici -->
+    <link rel="stylesheet" href="chemin/vers/votre/style.css">
+</head>
+<body>
+<div class="row">
+<div class="card">
     <div class="card-body">
-        <h4 id="sponsor" class="card-title">Sponsor listing</h4>
-        <table class="table table-hover">
+        <h1 id="sponsor" class="card-title">Sponsor listing</h1>
+
+        <!-- Sélecteur déroulant pour le tri -->
+        <div class="mb-3">
+            <label for="sortSelect" class="form-label">Trier par :</label>
+            <select id="sortSelect" class="form-select">
+                <option value="nom">Nom</option>
+                <option value="id">ID</option>
+            </select>
+        </div>
+
+        <!-- Champ de recherche séquentielle -->
+        <div class="mb-3">
+            <label for="searchInput" class="form-label">Recherche :</label>
+            <input type="text" id="searchInput" class="form-control" placeholder="Entrez le terme de recherche">
+        </div>
+        
+        <table id="sponsorTable" class="table table-hover">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -376,27 +408,194 @@ $sponsors = $sponsorController->listsponsor();
                     <th>Description</th>
                     <th>Type</th>
                     <th>Image</th>
+                    <th>delete</th>
+                    <th>update</th>
+                    <th>contrats</th>
                 </tr>
             </thead>
             <tbody>
-                <?php
-                // Assuming $sponsors is an array of Sponsor objects retrieved from your controller
-                foreach ($sponsors as $sponsor) {
-                    ?>
+                <?php foreach ($sponsors as $sponsor) { ?>
                     <tr>
                         <td><?php echo $sponsor->getid(); ?></td>
                         <td><?php echo $sponsor->getnom(); ?></td>
                         <td><?php echo $sponsor->getdescrp(); ?></td>
                         <td><?php echo $sponsor->gettype(); ?></td>
-                        <td><img src="images/"<?php echo $sponsor->getimg(); ?> alt="<?php echo $sponsor->getnom(); ?>" style="max-width: 100px;"></td>
+                        <td><img src="/projet/view/images/<?php echo $sponsor->getimg(); ?>" alt="<?php echo $sponsor->getnom(); ?>" style="max-width: 100px;"></td>
+                        <td><a href="deleteSponsor.php?id=<?php echo $sponsor->getid()?>"><button class="btn btn-inverse-danger btn-rounded btn-icon">delete</button></a></td>
+                        <td><a href="updatesp.php?id=<?php echo $sponsor->getid();?>"><button class="btn btn-inverse-warning btn-rounded btn-icon">update</button></a></td>
+                        <td><button class="btn btn-inverse-info btn-rounded btn-icon showContrats" data-id="<?php echo $sponsor->getid(); ?>">Contrats</button></td>
                     </tr>
                 <?php } ?>
             </tbody>
         </table>
     </div>
 </div>
+<form method="POST" action="generate_pdf.php">
+                     <input type="hidden" name="type" value="pdf">
+                       <button type="submit" class="btn btn-success m-2">Generate PDF</button>
+                  </form>
 
-          </div>
+<?php foreach ($sponsors as $sponsor) { ?>
+    <div class="card contratsTable" id="contratsTable-<?php echo $sponsor->getid(); ?>" style="display: none;">
+        <div class="card-body">
+            <h1 id="contrat" class="card-title">Contrat listing</h1>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>ID Contrat</th>
+                        <th>Montant</th>
+                        <th>Date de début</th>
+                        <th>Date de fin</th>
+                        <th>Desc</th>
+                        <th>Delete</th>
+                        <th>Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($contrats as $contrat) { ?>
+                        <?php if ($contrat->getid_sponsor() == $sponsor->getid()) { ?>
+                            <tr>
+                                <td><?php echo $contrat->getid_contrat(); ?></td>
+                                <td><?php echo $contrat->getmontant(); ?></td>
+                                <td><?php echo $contrat->getdate_debut(); ?></td>
+                                <td><?php echo $contrat->getdate_fin(); ?></td>
+                                <td><?php echo $contrat->getdesc_contrat(); ?></td>
+                                <td><a href="deleteContrat.php?id=<?php echo $contrat->getid_contrat()?>"><button class="btn btn-inverse-danger btn-rounded btn-icon">delete</button></a></td>
+                                <td><a href="updatecontrat.php?id=<?php echo $contrat->getid_contrat()?>"><button class="btn btn-inverse-danger. btn-rounded btn-icon">Update</button></a></td>
+                            </tr>
+                        <?php } ?>
+                    <?php } ?>
+                </tbody>
+                
+            </table>
+        </div>
+    </div>
+<?php } ?>
+</div>
+<!-- Ajoutez vos liens vers les fichiers JavaScript ici -->
+<script>
+    document.getElementById('sortSelect').addEventListener('change', function() {
+        var sortBy = this.value;
+        var rows = document.querySelectorAll('#sponsorTable tbody tr');
+        rows.forEach(function(row) {
+            var idValue = parseInt(row.querySelector('td:nth-child(1)').textContent);
+            var nameValue = row.querySelector('td:nth-child(2)').textContent;
+            row.setAttribute('data-id', idValue);
+            row.setAttribute('data-name', nameValue);
+        });
+        rows = Array.from(rows);
+        rows.sort(function(a, b) {
+            if (sortBy === 'id') {
+                return parseInt(a.getAttribute('data-id')) - parseInt(b.getAttribute('data-id'));
+            } else {
+                return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+            }
+        });
+        var tbody = document.querySelector('#sponsorTable tbody');
+        rows.forEach(function(row) {
+            tbody.appendChild(row);
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+        var searchTerm = this.value.trim().toLowerCase();
+        var rows = document.querySelectorAll('#sponsorTable tbody tr');
+        rows.forEach(function(row) {
+            var shouldShow = false;
+            row.querySelectorAll('td').forEach(function(cell) {
+                if (cell.textContent.toLowerCase().indexOf(searchTerm) !== -1) {
+                    shouldShow = true;
+                }
+            });
+            if (shouldShow) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    var showContratsButtons = document.querySelectorAll('.showContrats');
+    showContratsButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var sponsorId = this.getAttribute('data-id');
+            var contratsTable = document.getElementById('contratsTable-' + sponsorId);
+            if (contratsTable.style.display === 'none') {
+                contratsTable.style.display = 'block';
+            } else {
+                contratsTable.style.display = 'none';
+            }
+        });
+    });
+</script>
+</body>
+
+        
+
+                        </div>
+<!-- Ajoutez vos liens vers les fichiers JavaScript ici -->
+<script>
+    var showContratsButtons = document.querySelectorAll('.showContrats');
+    showContratsButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var sponsorId = this.getAttribute('data-id');
+            var contratsTable = document.getElementById('contratsTable-' + sponsorId);
+            if (contratsTable.style.display === 'none') {
+                contratsTable.style.display = 'block';
+            } else {
+                contratsTable.style.display = 'none';
+            }
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+<!-- Ajoutez vos liens vers les fichiers JavaScript ici -->
+<script>
+    document.getElementById('sortSelect').addEventListener('change', function() {
+        var sortBy = this.value;
+        var rows = Array.from(document.querySelectorAll('#sponsorTable tbody tr'));
+        rows.sort(function(a, b) {
+            var aValue, bValue;
+            if (sortBy === 'id') {
+                aValue = parseInt(a.querySelector('td:nth-child(1)').textContent);
+                bValue = parseInt(b.querySelector('td:nth-child(1)').textContent);
+            } else {
+                aValue = a.querySelector('td:nth-child(2)').textContent;
+                bValue = b.querySelector('td:nth-child(2)').textContent;
+            }
+            return aValue.localeCompare(bValue);
+        });
+        var tbody = document.querySelector('#sponsorTable tbody');
+        rows.forEach(function(row) {
+            tbody.appendChild(row);
+        });
+    });
+
+    var showContratsButtons = document.querySelectorAll('.showContrats');
+    showContratsButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var sponsorId = this.getAttribute('data-id');
+            var contratsTable = document.getElementById('contratsTable-' + sponsorId);
+            if (contratsTable.style.display === 'none') {
+                contratsTable.style.display = 'block';
+            } else {
+                contratsTable.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>
+
+</div>
           <!-- content-wrapper ends -->
           <!-- partial:partials/_footer.html -->
           <footer class="footer">
