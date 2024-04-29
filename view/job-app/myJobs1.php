@@ -23,7 +23,9 @@ if (isset($_GET['id'])) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     
-    
+    <!-- jQuery CDN -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
     <link rel="stylesheet" href="../css/custom-bs.css">
     <link rel="stylesheet" href="../css/jquery.fancybox.min.css">
     <link rel="stylesheet" href="../css/bootstrap-select.min.css">
@@ -33,6 +35,21 @@ if (isset($_GET['id'])) {
     <link rel="stylesheet" href="../css/animate.min.css">
     <link rel="stylesheet" href="../css/quill.snow.css">
     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script>
+$(document).ready(function() {
+  $('#filterByDomain').click(function() {
+    var domain = $('#domainInput').val().trim().toLowerCase();
+    if (domain !== '') {
+      $('#posts .item').hide().filter('.' + domain).show();
+    } else {
+      $('#posts .item').show();
+    }
+  });
+});
+
+</script>
+
 
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="../css/style.css">    
@@ -130,31 +147,40 @@ if (isset($_GET['id'])) {
 
       <div class="container">
 
-        
-        <div class="row justify-content-center mb-5" data-aos="fade-up">
-          <div id="filters" class="filters text-center button-group col-md-7">
-            <button class="btn btn-primary active" data-filter="*">All</button>
-            <button class="btn btn-primary" data-filter=".web">Web</button>
-            <button class="btn btn-primary" data-filter=".design">Design</button>
-            <button class="btn btn-primary" data-filter=".brand">Brand</button>
-          </div>
-        </div>  
+      <div class="row justify-content-center mb-5" data-aos="fade-up">
+  <div id="filters" class="filters text-center button-group col-md-7">
+    <button class="btn btn-primary active" data-filter="*">All</button>
+    <button class="btn btn-primary" data-filter=".it">IT</button>
+    <button class="btn btn-primary" data-filter=".healthcare">Healthcare</button>
+    <button class="btn btn-primary" data-filter=".other">Other</button>
+    <div class="input-group">
+      <input type="text" class="form-control" id="domainInput" placeholder="Type Domaine...">
+      <div class="input-group-append">
+        <button class="btn btn-primary" id="filterByDomain" >Filter</button>
+      </div>
+    </div>
+  </div>
+</div>
         
         <div id="posts" class="row no-gutter">
           <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-            <a href="portfolio-single.html" class="item-wrap">
+          <h2 class="text-center text-primary">Add New Job</h2>
+            <a href="post-job.php" class="item-wrap">
               <span class="icon-add"></span>
-              <img class="img-fluid" src="../images/sq_img_1.jpg">
+              <img class="img-fluid" src="../images/sq_img_12.jpg">
             </a>
           </div>
+
           
     
     <?php foreach ($jobs as $job): ?>
-        <div class="item web col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
-            <h2 class="text-center"><?php echo $job->getTitle(); ?></h2>
+        <div class="item <?php echo $job->getDomaine(); ?> col-6 col-sm-6 col-md-6 col-lg-4 col-xl-4 mb-4">
+            <h2 class="text-center text-info"><?php echo $job->getTitle(); ?></h2>
             <a href="portfolio-single.php?id=<?php echo $job->getIdJob(); ?>" class="item-wrap">
-                <span class="icon-search"></span>
-                <img class="img-fluid" src="../images/<?php echo $job->getFIMG(); ?>">
+                <span ><i class="far fa-edit"></i></span>
+                <img class="img-fluid" src="../images/<?php echo $job->getDomaine(); ?>.png"><br> <span class="badge <?php echo ($job->getStatus() == 'rejected') ? 'badge-danger' : (($job->getStatus() == 'pending') ? 'badge-warning' : ''); ?>">
+    <?php echo ($job->getStatus() == 'rejected' || $job->getStatus() == 'pending') ? $job->getStatus() : ''; ?>
+</span>
                 <div>
                     <br>
                     <span class="icon-briefcase mr-3"></span><span class="text-black"><?php echo $job->getIdCompany(); ?></span>

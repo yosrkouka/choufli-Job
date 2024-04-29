@@ -161,7 +161,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
                   <select class="selectpicker" data-style="btn-white btn-lg" name="domaine" data-width="100%" data-live-search="true" title="Select Domaine">
 
-    <option>IT</option>
+                  <option>IT</option>
     <option>Healthcare</option>
     <option>Finance</option>
     <option>Education</option>
@@ -169,19 +169,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <option>Marketing</option>
     <option>Human Resources</option>
     <option>Design</option>
-    <option>Sales</option>
-    <option>Customer Service</option>
+   
+   
     <option>Legal</option>
-    <option>Research</option>
-    <option>Manufacturing</option>
-    <option>Arts and Entertainment</option>
+  
+ 
     <option>Media and Communication</option>
     <option>Food Services</option>
-    <option>Retail</option>
+  
     <option>Transportation</option>
-    <option>Construction</option>
-    <option>Government</option>
-    <option>Non-profit</option>
+    
     <option>Other</option>
 </select>
                 </div>

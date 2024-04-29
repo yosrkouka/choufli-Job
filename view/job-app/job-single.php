@@ -152,7 +152,7 @@ if (isset($_GET['id'])) {
     <div class="row">
       <div class="col-lg-8">
         <div class="mb-5">
-          <figure class="mb-5"><img src="../images/<?php echo $job->getFIMG(); ?>" alt="Job Image" class="img-fluid rounded"></figure>
+          <figure class="mb-5"><img src="../images/<?php echo $job->getDomaine(); ?>.png" alt="Job Image" class="img-fluid rounded"></figure>
           <h3 class="h5 d-flex align-items-center mb-4 text-primary"><span class="icon-align-left mr-3"></span>Job Description</h3>
           <p><?php echo $job->getDescription(); ?></p>
         </div>

@@ -46,7 +46,26 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
 
     <!-- MAIN CSS -->
-    <link rel="stylesheet" href="../css/style.css">    
+    <link rel="stylesheet" href="../css/style.css">  
+    
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script> 
+    <script src="https://www.google.com/recaptcha/enterprise.js?render=6LfrLcopAAAAAJd1pgrbafglbSEzjO3p7xW8NmBV"></script>
+
+<script src="https://www.google.com/recaptcha/enterprise.js?render=6LfrLcopAAAAAJd1pgrbafglbSEzjO3p7xW8NmBV"></script>
+<script>  function handleFormSubmission(event) {
+      event.preventDefault();
+        const recaptchaResponse = grecaptcha.getResponse();
+        if (recaptchaResponse === "") {
+            alert("You can't proceed without completing reCAPTCHA!");
+        } else {
+            // Set the reCAPTCHA response in the hidden input field
+            document.getElementById('g-recaptcha-response').value = recaptchaResponse;
+            // Submit the form programmatically
+            document.getElementById('my-form').submit();
+        }
+    }</script>
+    
+ 
   </head>
   <body id="top">
 
@@ -162,7 +181,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
         <div class="row mb-5">
           <div class="col-lg-12">
-            <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateForm()">
+            <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateForm()" id="my-form">
               <h3 class="text-black mb-5 border-bottom pb-2">Job Details</h3>
               
               <div class="form-group">
@@ -200,19 +219,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <option>Marketing</option>
     <option>Human Resources</option>
     <option>Design</option>
-    <option>Sales</option>
-    <option>Customer Service</option>
+   
+   
     <option>Legal</option>
-    <option>Research</option>
-    <option>Manufacturing</option>
-    <option>Arts and Entertainment</option>
+  
+ 
     <option>Media and Communication</option>
     <option>Food Services</option>
-    <option>Retail</option>
+  
     <option>Transportation</option>
-    <option>Construction</option>
-    <option>Government</option>
-    <option>Non-profit</option>
+    
     <option>Other</option>
 </select>
                     <br><span id="domaine-error" class="text-danger"></span>
@@ -251,10 +267,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               <!-- PHP  -->
               
 
-
-
-             
+<div class="form-group">
+              <div class="g-recaptcha " data-sitekey="6LfrLcopAAAAAJd1pgrbafglbSEzjO3p7xW8NmBV"></div>
+        <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
+       
+        </div>       
               <button type="submit" class="btn btn-block btn-primary btn-md" name="save_job">Save Job</button>
+
             </form>
           </div>
 
@@ -356,96 +375,88 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     <script src="../js/custom.js"></script>
     <script src="../js/job-app.js"></script>
-   <script>
-    function validateForm()
-{
-    var email = document.getElementById("email").value.trim();
-    var title = document.getElementById("job-title").value.trim();
-    var location = document.getElementById("job-location").value.trim();
-    var domaine = document.getElementById("domaine").value.trim();
-    var type = document.getElementById("job-type").value.trim();
-    var salary = (document.getElementById("job-salary").value.trim()); // Parse salary as float
-    var description = document.getElementById("description").value.trim();
-    var deadline = document.getElementById("job-deadline").value.trim();
+    <script>
+        $(document).ready(function() {
+            const fieldTimers = {};
+            let backspacePresses = 0;
 
-    // Validate each field individually
-      // Validate email format
-      if (email === "") {
-        document.getElementById("email-error").textContent = "Email is required.";
-        return false;
-    } else {
-        document.getElementById("email-error").textContent = ""; // Clear validation message if email is valid
-    }
+            function startTimer(event) {
+                const fieldId = event.target.id;
+                backspacePresses = 0; // Reset backspace count when a new field gains focus
+                fieldTimers[fieldId] = Date.now();
+            }
 
-    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-        document.getElementById("email-error").textContent = "Please enter a valid email address.";
-        return false;
-    } else {
-        document.getElementById("email-error").textContent = ""; // Clear validation message if email format is valid
-    }
+            function endTimer(event) {
+                const fieldId = event.target.id;
+                const startTime = fieldTimers[fieldId];
+                if (startTime) {
+                    const endTime = Date.now();
+                    const timeSpent = endTime - startTime;
+                    $('#timeSpent').text(timeSpent);
+                    // You can send this data to your server for analysis
+                    if (backspacePresses > 5 || timeSpent > 5000) {
+                        $('#error-message').css('display', 'block');
+                        $('input').prop('disabled', true);
+                        $('textarea').prop('disabled', true);
+                        $('select').prop('disabled', true);
+                        return false; // Prevent form submission
+                    }
+                }
+            }
 
-    // Validate title
-    if (title === "") {
-        document.getElementById("title-error").textContent = "Job title is required.";
-        return false;
-    } else {
-        document.getElementById("title-error").textContent = ""; // Clear validation message if title is valid
-    }
+            $('input[type="text"], input[type="number"], textarea, select').on('focus', startTimer);
+            $('input[type="text"], input[type="number"], textarea, select').on('blur', endTimer);
 
-    // Validate location
-    if (location === "") {
-        document.getElementById("location-error").textContent = "Location is required.";
-        return false;
-    } else {
-        document.getElementById("location-error").textContent = ""; // Clear validation message if location is valid
-    }
+            const forbiddenWords = ['bad', 'inappropriate', 'offensive']; // Example forbidden words
 
-    // Validate domaine
-    if (domaine === "") {
-        document.getElementById("domaine-error").textContent = "Domaine is required.";
-        return false;
-    } else {
-        document.getElementById("domaine-error").textContent = ""; // Clear validation message if domaine is valid
-    }
+            function checkForForbiddenWords(inputValue) {
+                const lowerCaseInput = inputValue.toLowerCase();
+                for (const word of forbiddenWords) {
+                    if (lowerCaseInput.includes(word)) {
+                        return true; // Forbidden word found
+                    }
+                }
+                return false; // No forbidden words
+            }
 
-    // Validate type
-    if (type === "") {
-        document.getElementById("type-error").textContent = "Job type is required.";
-        return false;
-    } else {
-        document.getElementById("type-error").textContent = ""; // Clear validation message if type is valid
-    }
-    if (isNaN(salary) || salary <= 0) {
-        document.getElementById("salary-error").textContent = "Salary must be a positive number.";
-        return false;
-    } else {
-        document.getElementById("salary-error").textContent = ""; // Clear validation message if salary is valid
-    }
-    // Validate description
-    if (description === "") {
-        document.getElementById("description-error").textContent = "Job description is required.";
-        return false;
-    } else {
-        document.getElementById("description-error").textContent = ""; // Clear validation message if description is valid
-    }
+            function validateForm() {
+                // Your existing validation logic ...
+
+                const input1Value = $('#email').val();
+                const input2Value = $('#location').val();
+                const input3Value = $('#description').val();
+                const input4Value = $('#job-title').val();
+
+                if (checkForForbiddenWords(input1Value) || checkForForbiddenWords(input2Value) ||
+                    checkForForbiddenWords(input3Value) || checkForForbiddenWords(input4Value)) {
+                    $('#error-message').css('display', 'block');
+                    $('input').prop('disabled', true);
+                    $('textarea').prop('disabled', true);
+                    $('select').prop('disabled', true);
+                    return false; // Prevent form submission
+                }
+
+                // Other form validation checks ...
+
+                return true; // Allow form submission
+            }
+
+            $('input[type="text"], textarea').on('input', function(event) {
+                const inputValue = $(this).val();
+                if (checkForForbiddenWords(inputValue)) {
+                    $(this).val(''); // Clear input
+                    $(this).prop('disabled', true); // Disable input
+                    $('#error-message').css('display', 'block');
+                }
+            });
+        });
+    </script>
+     <script>
+    // Function to handle form submission
   
-    // Validate deadline
-   
-    if ((deadline === "" ))  {
-        document.getElementById("deadline-error").textContent = "Deadline is required.";
-        return false;
-    } else {
-        document.getElementById("deadline-error").textContent = ""; // Clear validation message if deadline is valid
-    }
 
-    // Validate job salary
-  
-    return true; // Form will be submitted if all validations pass
-
-}
-   </script>
-   
-     
+    // Attach event listener for form submission
+    document.getElementById('my-form').addEventListener('submit', handleFormSubmission);
+</script> 
   </body>
 </html>

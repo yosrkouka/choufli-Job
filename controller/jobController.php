@@ -17,7 +17,7 @@ class JobController
                 'title' => $job->getTitle(),
                 'salary' => $job->getSalary(),
                 'location' => $job->getLocation(),
-                'domaine' => $job->getDomaine(),
+                'domaine' => strtolower($job->getDomaine()),
                 'type' => $job->getType(),
                 'description' => $job->getDescription(),
                 'idCompany' => $job->getIdCompany(),
