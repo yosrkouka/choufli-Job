@@ -43,10 +43,44 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link rel="stylesheet" href="../css/owl.carousel.min.css">
     <link rel="stylesheet" href="../css/animate.min.css">
     <link rel="stylesheet" href="../css/quill.snow.css">
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
     <!-- MAIN CSS -->
     <link rel="stylesheet" href="../css/style.css">  
+    <style>
+    /* Styles for the modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 50%;
+      text-align: center; /* Center the buttons */
+    }
+
+    .modal-buttons {
+      display: flex;
+      justify-content: center; /* Center the buttons horizontally */
+      margin-top: 20px;
+    }
+
+    .modal-buttons button {
+      padding: 10px 20px;
+      margin: 0 10px; /* Add margin between buttons */
+    }
+  </style>
     
     <script src="https://www.google.com/recaptcha/api.js" async defer></script> 
     <script src="https://www.google.com/recaptcha/enterprise.js?render=6LfrLcopAAAAAJd1pgrbafglbSEzjO3p7xW8NmBV"></script>
@@ -272,7 +306,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <input type="hidden" name="g-recaptcha-response" id="g-recaptcha-response">
        
         </div>       
-              <button type="submit" class="btn btn-block btn-primary btn-md" name="save_job">Save Job</button>
+              <button type="submit" class="btn btn-block btn-primary btn-md" name="save_job" onclick="return valid()">Save Job</button>
 
             </form>
           </div>
@@ -293,7 +327,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           </div>
         </div>
       </div>
+      <div id="myModal" class="modal">
+  <div class="modal-content">
+  <i class="fas fa-exclamation-triangle" style="color: red;"></i><br>
+
+    <p>Security Alert <br>
+    Suspicious Activity Detected.. Do you want to reload the page?</p>
+    <div class="modal-buttons">
+  
+      <button id="reloadBtn" class="btn btn-primary">Reload</button>
+      <button id="skipBtn" class="btn">Skip</button>
+    </div>
+  </div>
+</div>
     </section>
+    
 
     
     
@@ -396,9 +444,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     // You can send this data to your server for analysis
                     if (backspacePresses > 5 || timeSpent > 5000) {
                         $('#error-message').css('display', 'block');
-                        $('input').prop('disabled', true);
+                        $('input').prop('disabled', true); 
                         $('textarea').prop('disabled', true);
                         $('select').prop('disabled', true);
+                        $('button[type="submit"]').prop('disabled', true);
+
+                        modal.style.display = 'block';
                         return false; // Prevent form submission
                     }
                 }
@@ -421,20 +472,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             function validateForm() {
                 // Your existing validation logic ...
-
+              
                 const input1Value = $('#email').val();
                 const input2Value = $('#location').val();
                 const input3Value = $('#description').val();
                 const input4Value = $('#job-title').val();
 
                 if (checkForForbiddenWords(input1Value) || checkForForbiddenWords(input2Value) ||
-                    checkForForbiddenWords(input3Value) || checkForForbiddenWords(input4Value)) {
-                    $('#error-message').css('display', 'block');
-                    $('input').prop('disabled', true);
-                    $('textarea').prop('disabled', true);
-                    $('select').prop('disabled', true);
-                    return false; // Prevent form submission
-                }
+            checkForForbiddenWords(input3Value) || checkForForbiddenWords(input4Value)) {
+            const confirmation = confirm("Security problem detected. Do you want to reload the page?");
+            if (confirmation) {
+                window.location.reload(); // Reload the page
+            } else {
+                return false; // Stay on the same page
+            }
+        }
 
                 // Other form validation checks ...
 
@@ -445,14 +497,121 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 const inputValue = $(this).val();
                 if (checkForForbiddenWords(inputValue)) {
                     $(this).val(''); // Clear input
-                    $(this).prop('disabled', true); // Disable input
+                    $(this).prop('disabled', true); // Disable input 
+                    $('button[type="submit"]').prop('disabled', true);
+
+                    modal.style.display = 'block';
                     $('#error-message').css('display', 'block');
                 }
             });
         });
+
+        const modal = document.getElementById('myModal');
+  const reloadBtn = document.getElementById('reloadBtn');
+  const skipBtn = document.getElementById('skipBtn');
+
+
+        reloadBtn.addEventListener('click', function() {
+    location.reload();
+  });
+
+  // Close the modal and stay on the same page when skip button is clicked
+  skipBtn.addEventListener('click', function() {
+    modal.style.display = 'none';
+  });
+
+  // Close the modal if user clicks outside of it
+  window.addEventListener('click', function(event) {
+    if (event.target == modal) {
+      modal.style.display = 'none';
+    }
+  });
+    </script>
+    <script>
+      function valid() {
+      var email = document.getElementById("email").value.trim();
+var title = document.getElementById("job-title").value.trim();
+var location = document.getElementById("job-location").value.trim();
+var domaine = document.getElementById("domaine").value.trim();
+var type = document.getElementById("job-type").value.trim();
+var salary = (document.getElementById("job-salary").value.trim()); // Parse salary as float
+var description = document.getElementById("description").value.trim();
+var deadline = document.getElementById("job-deadline").value.trim();
+
+// Validate each field individually
+  // Validate email format
+  if (email === "") {
+    document.getElementById("email-error").textContent = "Email is required.";
+    return false;
+} else {
+    document.getElementById("email-error").textContent = ""; // Clear validation message if email is valid
+}
+
+var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+if (!emailRegex.test(email)) {
+    document.getElementById("email-error").textContent = "Please enter a valid email address.";
+    return false;
+} else {
+    document.getElementById("email-error").textContent = ""; // Clear validation message if email format is valid
+}
+
+// Validate title
+if (title === "") {
+    document.getElementById("title-error").textContent = "Job title is required.";
+    return false;
+} else {
+    document.getElementById("title-error").textContent = ""; // Clear validation message if title is valid
+}
+
+// Validate location
+if (location === "") {
+    document.getElementById("location-error").textContent = "Location is required.";
+    return false;
+} else {
+    document.getElementById("location-error").textContent = ""; // Clear validation message if location is valid
+}
+
+// Validate domaine
+if (domaine === "") {
+    document.getElementById("domaine-error").textContent = "Domaine is required.";
+    return false;
+} else {
+    document.getElementById("domaine-error").textContent = ""; // Clear validation message if domaine is valid
+}
+
+// Validate type
+if (type === "") {
+    document.getElementById("type-error").textContent = "Job type is required.";
+    return false;
+} else {
+    document.getElementById("type-error").textContent = ""; // Clear validation message if type is valid
+}
+if (isNaN(salary) || salary <= 0) {
+    document.getElementById("salary-error").textContent = "Salary must be a positive number.";
+    return false;
+} else {
+    document.getElementById("salary-error").textContent = ""; // Clear validation message if salary is valid
+}
+// Validate description
+if (description === "") {
+    document.getElementById("description-error").textContent = "Job description is required.";
+    return false;
+} else {
+    document.getElementById("description-error").textContent = ""; // Clear validation message if description is valid
+}
+
+// Validate deadline
+
+if ((deadline === "" ))  {
+    document.getElementById("deadline-error").textContent = "Deadline is required.";
+    return false;
+} else {
+    document.getElementById("deadline-error").textContent = ""; // Clear validation message if deadline is valid
+}
+return true;}
     </script>
      <script>
-    // Function to handle form submission
+
   
 
     // Attach event listener for form submission
