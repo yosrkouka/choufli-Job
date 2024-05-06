@@ -1,6 +1,6 @@
 <?php
-require_once  'C:\xampp\htdocs\projet_git\groupeUn\model\Job.php';
-require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once  'C:\xampp\htdocs\atelier5\groupeUn\model\Job.php';
+require_once  'C:\xampp\htdocs\atelier5\groupeUn\config.php';
 
 class JobController
 {

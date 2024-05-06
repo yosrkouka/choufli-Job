@@ -1,41 +1,41 @@
 <?php
 class Complaint
 {
-    private string $idrec;
+    private string $id;
     private string $userId;
     private string $subject;
     private string $description;
     private string $status;
     private string $date;
 
-    public function __construct(string $idrec, string $userId, string $subject, string $description, string $status , string $date)
+    public function __construct(string $id, string $userId, string $subject, string $description, string $status, string $date)
     {
-        $this->id = $idrec;
+        $this->id = $id;
         $this->userId = $userId;
         $this->subject = $subject;
         $this->description = $description;
         $this->status = $status;
-        $this->date = $date;
+        $this->date = $date ?? date('Y-m-d H:i:s');
     }
 
     // Setter and Getter for $id
-    public function setIdrec(string $idrec): void
+    public function setIdRec(string $id): void
     {
-        $this->id = $idrec;
+        $this->id = $id;
     }
 
-    public function getIdrec(): string
+    public function getIdRec(): string
     {
-        return $this->idrec;
+        return $this->id;
     }
 
     // Setter and Getter for $userId
-    public function setUserid(string $userId): void
+    public function setUserId(string $userId): void
     {
         $this->userId = $userId;
     }
 
-    public function getUserid(): string
+    public function getUserId(): string
     {
         return $this->userId;
     }
@@ -49,10 +49,6 @@ class Complaint
     public function getSubject(): string
     {
         return $this->subject;
-    }
-    public function getDate(): string
-    {
-        return $this->date;
     }
 
     // Setter and Getter for $description
@@ -76,9 +72,14 @@ class Complaint
     {
         return $this->status;
     }
-    public function setdate(string $date): void
+    public function setDate(string $date): void
     {
         $this->date = $date;
+    }
+
+    public function getDate(): string
+    {
+        return $this->date;
     }
 }
 ?>

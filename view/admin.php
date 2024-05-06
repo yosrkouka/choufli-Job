@@ -310,7 +310,7 @@ require_once '../controller/jobController.php';
                       <a class="nav-link" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link active" id="business-tab" data-toggle="tab" href="#business-1" role="tab" aria-selected="false">Services</a>
+                      <a class="nav-link active" id="business-tab"  href="adminrec.php" aria-selected="false">Services</a>
                     </li>
                     <li class="nav-item">
                       <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Performance</a>
@@ -394,6 +394,7 @@ require_once '../controller/jobController.php';
                           
                         
                           ?>
+         
                           <tr> 
                           <td><?php echo $statusBadge; ?></td>
                               <td><?php echo $job->getPublish();?></td>
@@ -421,6 +422,10 @@ require_once '../controller/jobController.php';
 
 
           </div>
+                              
+                             
+
+          
           <!-- content-wrapper ends -->
           <!-- partial:../../partials/_footer.html -->
           <footer class="footer">
