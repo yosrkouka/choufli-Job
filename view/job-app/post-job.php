@@ -2,7 +2,8 @@
 
 require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
 require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$extracted_text = "";
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
   // Create a new Job object with form data
   $job = new Job(
     0, // Assuming idJob is auto-generated in the database
@@ -19,6 +20,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       date("Y-m-d"),
       $_POST['deadline']
   );
+  
 
   // Create a JobController instance
   $jobController = new JobController();
@@ -26,7 +28,54 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
   // Call the addJob method to add the job
   $jobController->addJob($job);
 }
+ if($_SERVER["REQUEST_METHOD"] == "POST" && isset($_FILES["fIMG"])) {
+    // Define the file path of the image to be uploaded
+    $file_path = $_FILES["fIMG"]["tmp_name"];
+
+    // Imagga API credentials
+    $api_credentials = array(
+        'key' => 'acc_b072e1b5bf5f1c4',
+        'secret' => 'cb1c14051434a405d5fb4f57140a4953'
+    );
+
+    // Initialize cURL session
+    $ch = curl_init();
+
+    // Set cURL options
+    curl_setopt($ch, CURLOPT_URL, "https://api.imagga.com/v2/text");
+    curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+    curl_setopt($ch, CURLOPT_USERPWD, $api_credentials['key'].':'.$api_credentials['secret']);
+    curl_setopt($ch, CURLOPT_HEADER, FALSE);
+    curl_setopt($ch, CURLOPT_POST, 1);
+
+    // Set the POST fields (image file)
+    $fields = [
+      'image' => new \CurlFile($file_path, 'image/jpeg', 'image.jpg')
+  ];
+  curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
+
+  // Execute the cURL request
+  $response = curl_exec($ch);
+
+  // Close cURL session
+  curl_close($ch);
+
+  // Decode the JSON response
+  $json_response = json_decode($response);
+
+  // Display the text data extracted from the image
+  if (isset($json_response->result->text[0]->data)) {
+      $extracted_text= $json_response->result->text[0]->data;
+  } else {
+      echo "<p>No text found in the uploaded image.</p>";
+  }
+}
+
 ?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -98,7 +147,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             document.getElementById('my-form').submit();
         }
     }</script>
-    
+         
  
   </head>
   <body id="top">
@@ -215,16 +264,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
         <div class="row mb-5">
           <div class="col-lg-12">
+          <div class="form-group">
+              <form id="upload-form" method="post" enctype="multipart/form-data">
+        
+        <label for="company-website-tw d-block">Upload Featured Image *</label> <br>
+                <label class="">
+                  Browse File<input type="file" id="fIMG" name="fIMG" accept="image/*" > <button type="button" onclick="uploadImage()">Upload</button>
+                </label><div id="extracted-text">
+    <h3>Text Extracted from Image:</h3>
+    <p><?php echo $extracted_text; ?></p>
+</div>
+                <span id="file-error" class="text-danger"></span>
+   
+              </form>
+              </div>
             <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateForm()" id="my-form">
               <h3 class="text-black mb-5 border-bottom pb-2">Job Details</h3>
               
-              <div class="form-group">
-                <label for="company-website-tw d-block">Upload Featured Image *</label> <br>
-                <label class="btn btn-primary btn-md btn-file">
-                  Browse File<input type="file" name="fIMG" hidden>
-                </label>
-                <span id="file-error" class="text-danger"></span>
-              </div>
+            
 
               <div class="form-group">
                 <label for="email">Email *</label>
@@ -309,6 +366,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               <button type="submit" class="btn btn-block btn-primary btn-md" name="save_job" onclick="return valid()">Save Job</button>
 
             </form>
+      
           </div>
 
          
@@ -329,7 +387,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       </div>
       <div id="myModal" class="modal">
   <div class="modal-content">
-  <i class="fas fa-exclamation-triangle" style="color: red;"></i><br>
+  <i class="fas fa-warning" style="color: red;"></i><br>
 
     <p>Security Alert <br>
     Suspicious Activity Detected.. Do you want to reload the page?</p>
@@ -458,7 +516,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $('input[type="text"], input[type="number"], textarea, select').on('focus', startTimer);
             $('input[type="text"], input[type="number"], textarea, select').on('blur', endTimer);
 
-            const forbiddenWords = ['bad', 'inappropriate', 'offensive']; // Example forbidden words
+            const forbiddenWords = ['bad', 'inappropriate', 'offensive','fuck','pute','putain']; // Example forbidden words
 
             function checkForForbiddenWords(inputValue) {
                 const lowerCaseInput = inputValue.toLowerCase();
@@ -611,11 +669,64 @@ if ((deadline === "" ))  {
 return true;}
     </script>
      <script>
-
   
-
-    // Attach event listener for form submission
-    document.getElementById('my-form').addEventListener('submit', handleFormSubmission);
+document.getElementById('my-form').addEventListener('submit', handleFormSubmission);
 </script> 
+<?php
+    // Check if form is submitted
+    if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_FILES["image"])) {
+        // Define the file path of the image to be uploaded
+        $file_path = $_FILES["FIMG"]["tmp_name"];
+
+        // Imagga API credentials
+        $api_credentials = array(
+            'key' => 'acc_b072e1b5bf5f1c4',
+            'secret' => 'cb1c14051434a405d5fb4f57140a4953'
+        );
+
+        // Initialize cURL session
+        $ch = curl_init();
+
+        // Set cURL options
+        curl_setopt($ch, CURLOPT_URL, "https://api.imagga.com/v2/text");
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 60);
+        curl_setopt($ch, CURLOPT_USERPWD, $api_credentials['key'].':'.$api_credentials['secret']);
+        curl_setopt($ch, CURLOPT_HEADER, FALSE);
+        curl_setopt($ch, CURLOPT_POST, 1);
+
+        // Set the POST fields (image file)
+        $fields = [
+          'image' => new \CurlFile($file_path, 'image/jpeg', 'image.jpg')
+      ];
+      curl_setopt($ch, CURLOPT_POSTFIELDS, $fields);
+
+      // Execute the cURL request
+      $response = curl_exec($ch);
+
+      // Close cURL session
+      curl_close($ch);
+
+      // Decode the JSON response
+      $json_response = json_decode($response);
+
+      // Display the text data extracted from the image
+      if (isset($json_response->result->text[0]->data)) {
+          echo "<h3>Text Extracted from Image:</h3>";
+          echo "<p>" . $json_response->result->text[0]->data . "</p>";
+          $extracted_text= $json_response->result->text[0]->data;
+      } else {
+          echo "<p>No text found in the uploaded image.</p>";
+      }
+  }
+  ?>
+
+<script>
+        function uploadImage() {
+            document.getElementById('upload-form').submit();
+        }
+    </script>
   </body>
 </html>

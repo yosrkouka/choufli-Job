@@ -160,7 +160,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <div class="col-lg-4">
             <div class="row">
               <div class="col-6 "style="margin-left: 50%;">
-                <a href="myjobsScript.php"  class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
+                <a href="myapplications.php?id=<?php echo $jobId;?>"  class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My apps</a>
               </div>
               <div class="col-6">
               <form action="" method="post"> <!-- action set to empty for submitting on the same page -->
@@ -204,10 +204,20 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="form-group">
         <label for="job-region">Domaine *</label>
         <select class="selectpicker border rounded" id="domaine" name="domaine" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Region">
-            <option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'IT') ? 'selected' : ''; ?>>IT</option>
-            <option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Clinics') ? 'selected' : ''; ?>>Clinics</option>
-            <option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Cyber security') ? 'selected' : ''; ?>>Cyber security</option>
-            <option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Other') ? 'selected' : ''; ?>>Other</option>
+        <option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'IT') ? 'selected' : ''; ?>>IT</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Healthcare') ? 'selected' : ''; ?>>Healthcare</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Finance') ? 'selected' : ''; ?>>Finance</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Education') ? 'selected' : ''; ?>>Education</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Engineering') ? 'selected' : ''; ?>>Engineering</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Marketing') ? 'selected' : ''; ?>>Marketing</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Human Resources') ? 'selected' : ''; ?>>Human Resources</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Design') ? 'selected' : ''; ?>>Design</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Legal') ? 'selected' : ''; ?>>Legal</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Media and Communication') ? 'selected' : ''; ?>>Media and Communication</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Food Services') ? 'selected' : ''; ?>>Food Services</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Transportation') ? 'selected' : ''; ?>>Transportation</option>
+<option <?php echo (isset($jobToUpdate) && $jobToUpdate->getDomaine() === 'Other') ? 'selected' : ''; ?>>Other</option>
+
         </select>
         <br><span id="domaine-error" class="text-danger"></span>
     </div>

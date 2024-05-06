@@ -262,11 +262,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <strong><?php echo $job->getIdCompany(); ?></strong>
                 </div>
                 <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                    <span class="icon-room"></span> <?php echo $job->getLocation(); ?>
+                    <span class="icon-room"></span> <?php echo $job->getLocation(); ?><span class=""></span><br> <?php echo $job->getSalary(); ?>$
                 </div>
                 <div class="job-listing-meta">
                     <span class="badge <?php echo ($job->getType() == 'Part Time') ? 'badge-danger' : 'badge-success'; ?>"><?php echo $job->getType(); ?></span>
-                </div>
+                    <br><span >Deadline: <?php echo $job->getDeadline(); ?></span>
+
+                  </div>
             </div>
         </li>
         <?php endif; ?>

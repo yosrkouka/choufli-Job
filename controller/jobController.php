@@ -189,7 +189,6 @@ public function updateJob(Job $job , $idJob): void
                 idJob = :idJob";
     
     $db = config::getConnexion();
-    
     try {
         $query = $db->prepare($sql);
         $query->execute([

@@ -50,6 +50,31 @@ class appController
             die('Error: '.$e->getMessage());
         }
     }
+    public function listMyApplications($userId) 
+    {
+        $sql = "SELECT * FROM application WHERE userId = :userId";
+        $db = config::getConnexion();
+        try {
+            $stmt = $db->prepare($sql);
+            $stmt->execute(['userId' => $userId]);
+            $applications = array();
+            while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                $application = new Application(
+                $row['idApp'],
+                $row['subDate'],
+                $row['coverLetter'],
+                $row['resume'],
+                $row['xpLevel'],
+                $row['appStatus'],
+                $row['idJob'],
+                $row['evaluation']);
+                $applications[] = $application;
+            }
+            return $applications;
+        } catch (Exception $e) {
+            die('Error: '.$e->getMessage());
+        }
+    }
 
     public function getApplicationsPerDomain() {
         $db = config::getConnexion();
@@ -70,6 +95,37 @@ class appController
             return [];
         }
     }
+    public function updateApplicationStatus($appId, $newStatus): void
+{
+    $sql = "UPDATE application SET appStatus = :status WHERE idApp = :idApp";
+    $db = config::getConnexion();
+    try {
+        $query = $db->prepare($sql);
+        $query->execute([
+            'status' => $newStatus,
+            'idApp' => $appId
+        ]);
+        echo "Application status updated successfully!";
+    } catch (Exception $e) {
+        echo 'Error: ' . $e->getMessage();
+    }
+}
+
+public function deleteApplication($appId): void
+{
+    $sql = "DELETE FROM application WHERE idApp = :idApp";
+    $db = config::getConnexion();
+    try {
+        $query = $db->prepare($sql);
+        $query->execute([
+            'idApp' => $appId
+        ]);
+        echo "Application deleted successfully!";
+    } catch (Exception $e) {
+        echo 'Error: ' . $e->getMessage();
+    }
+}
+
     
     
 }
