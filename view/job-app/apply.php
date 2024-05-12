@@ -24,6 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       "pending",
       $jobId,
       "evaluation",
+      1
       
   );
 
