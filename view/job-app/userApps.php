@@ -128,13 +128,13 @@ if (isset($_GET['id'])) {
       <div class="container">
 
         <div class="row mb-5 justify-content-center">
-          <h1>Applications for: <span class="text-info"><?php echo $job->getTitle()?></span></h1>
+          <h1>Applications </span></h1>
         </div>
    
 
 <table class="table ">
     <thead>
-        <tr>
+        <tr> 
             <th></th>
             <th>Status</th>
             <th>Submitted on</th>
@@ -144,6 +144,7 @@ if (isset($_GET['id'])) {
             <th>Job ID</th>
             <th>Evaluation</th>
             <th></th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -151,6 +152,7 @@ if (isset($_GET['id'])) {
         // Assuming $apps is an array of Application objects retrieved from your controller
         foreach ($apps as $app) {
             // Determine the status badge based on application status
+            
             $statusBadge = '';
             $decision ='';
             switch ($app->getAppStatus()) {
@@ -171,8 +173,9 @@ if (isset($_GET['id'])) {
                     break;
             }
             ?>
+            
             <tr>
-                <td py-1><img src="pic-2.png" alt=""></td>
+                <td py-1><a href="../indexFO.php"><img src="pic-2.png" alt=""></a></td>
                 <td><?php echo $statusBadge; ?></td>
                 <td><?php echo $app->getSubDate(); ?></td>
                 <td><?php echo $app->getCoverLetter(); ?></td>
@@ -180,17 +183,12 @@ if (isset($_GET['id'])) {
                 <td><?php echo $app->getXpLevel(); ?></td>
                 <td><?php echo $app->getJobId(); ?></td>
                 <td><?php echo $app->getEvaluation(); ?></td>
-                <?php  if($app->getAppStatus()=="accepted"):?>
-                              <td> <a href="deleteApp.php?id=<?php echo $app->getIdApp()?>&job=<?php echo $app->getJobId(); ?>"><button type="button" class="btn btn-danger btn-rounded btn-icon" >Delete</button></a></td> 
+            
+                              <td> <a href="deleteUserApp.php?id=<?php echo $app->getSubDate();?>&user=<?php echo $userId?>"><button type="button" class="btn btn-danger btn-rounded btn-icon" >Delete</button></a></td> 
+                             <td><a href="updateUserApp.php?id=<?php echo $app->getIdApp() ?>"><span><span ><i class="far fa-edit"></i></span></span></a></td>
+                              
+                           
                              
-                              <?php endif;?>
-                              <?php  if($app->getAppStatus()=="rejected"):?>
-                              <td> <a href="deleteApp.php?id=<?php echo $app->getIdApp()?>&job=<?php echo $app->getJobId(); ?>"><button type="button" class="btn btn-info btn-rounded btn-icon" >Delete</button></a></td> 
-                              <?php endif;?>
-                              <?php  if($app->getAppStatus()=="pending"):?>
-                              <td> <a href="updateApp.php?id=<?php echo $app->getIdApp()?>&value=accepted&job=<?php echo $app->getJobId(); ?>"><button type="button" class="btn btn-success btn-rounded btn-icon">Accept</button></a></td>
-                              <td><a href="updateApp.php?id=<?php echo $app->getIdApp()?>&value=rejected&job=<?php echo $app->getJobId(); ?>"><button type="button" class="btn btn-danger btn-rounded btn-icon">Deny</button></a> </td>
-                              <?php endif;?>
              
             </tr>
         <?php } ?>
