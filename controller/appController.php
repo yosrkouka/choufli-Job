@@ -42,7 +42,7 @@ class appController
                 $row['xpLevel'],
                 $row['appStatus'],
                 $row['idJob'],
-                $row['evaluation']);
+                $row['evaluation'],1);
                 $applications[] = $application;
             }
             return $applications;
@@ -67,7 +67,8 @@ class appController
                 $row['xpLevel'],
                 $row['appStatus'],
                 $row['idJob'],
-                $row['evaluation']);
+                $row['evaluation'],
+            1);
                 $applications[] = $application;
             }
             return $applications;
@@ -125,10 +126,73 @@ public function deleteApplication($appId): void
         echo 'Error: ' . $e->getMessage();
     }
 }
+public function updateUserApp(Application $application, $idApp): void
+{
+    $sql = "UPDATE application 
+            SET 
+                subDate = :subDate,
+                coverLetter = :coverLetter,
+                resume = :resume,
+                xpLevel = :xpLevel,
+                appStatus = :appStatus,
+                evaluation = :evaluation
+            WHERE 
+                idApp = :idApp";
+    
+    $db = config::getConnexion();
+    try {
+        $query = $db->prepare($sql);
+        $query->execute([
+            'subDate' => $application->getSubDate(),
+            'coverLetter' => $application->getCoverLetter(),
+            'resume' => $application->getResume(),
+            'xpLevel' => $application->getXpLevel(),
+            'appStatus' => $application->getAppStatus(),
+            'evaluation' => $application->getEvaluation(),
+            'idApp' => $idApp
+        ]);
+        echo "Application updated successfully!";
+    } catch (Exception $e) {
+        echo 'Error: ' . $e->getMessage();
+    }
+}
+public function getApplicationById($id)
+{
+    $sql = "SELECT * FROM application WHERE idApp = :id";
+    $db = config::getConnexion();
+    try {
+        $query = $db->prepare($sql);
+        $query->execute(['id' => $id]); // Pass parameter as associative array
+        $applicationData = $query->fetch(PDO::FETCH_ASSOC); // Fetch as associative array
+        
+        // Check if an application with the given ID exists
+        if (!$applicationData) {
+            return null; // Or handle the case accordingly
+        }
+
+        // Create an Application object with the retrieved data
+        $application = new Application(
+            $applicationData['idApp'],
+            $applicationData['subDate'],
+            $applicationData['coverLetter'],
+            $applicationData['resume'],
+            (int) $applicationData['xpLevel'], // Convert xpLevel to integer
+            $applicationData['appStatus'],
+            (int) $applicationData['idJob'], // Convert jobId to integer
+            $applicationData['evaluation'],1
+        );
+
+        return $application;
+    } catch (Exception $e) {
+        // Handle exceptions (e.g., database errors)
+        die('Error: ' . $e->getMessage());
+    }
+}
 
     
     
 }
+
 
 
 ?>
