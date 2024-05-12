@@ -6,23 +6,25 @@ class Complaint
     private string $subject;
     private string $description;
     private string $status;
+    private string $date;
 
-    public function __construct(string $id, string $userId, string $subject, string $description, string $status)
+    public function __construct(string $id, string $userId, string $subject, string $description, string $status, string $date)
     {
         $this->id = $id;
         $this->userId = $userId;
         $this->subject = $subject;
         $this->description = $description;
         $this->status = $status;
+        $this->date = $date ?? date('Y-m-d H:i:s');
     }
 
     // Setter and Getter for $id
-    public function setId(string $id): void
+    public function setIdRec(string $id): void
     {
         $this->id = $id;
     }
 
-    public function getId(): string
+    public function getIdRec(): string
     {
         return $this->id;
     }
@@ -69,6 +71,15 @@ class Complaint
     public function getStatus(): string
     {
         return $this->status;
+    }
+    public function setDate(string $date): void
+    {
+        $this->date = $date;
+    }
+
+    public function getDate(): string
+    {
+        return $this->date;
     }
 }
 ?>

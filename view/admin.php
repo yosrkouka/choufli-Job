@@ -320,7 +320,9 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                       <a class="nav-link active" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="business-tab" data-toggle="tab" href="#business" role="tab" aria-selected="true">Services</a>
+
+                      <a class="nav-link active" id="business-tab"  href="adminrec.php" aria-selected="false">Services</a>
+
                     </li>
                     <li class="nav-item">
                       <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="true">Performance</a>
@@ -408,6 +410,7 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                           
                         
                           ?>
+         
                           <tr> 
                           <td><?php echo $statusBadge; ?></td>
                               <td><?php echo $job->getPublish();?></td>
@@ -460,8 +463,6 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                 </div>
               </div></div>
           </div>
-          
-
           <!--end tab job-->
           <div class="tab-pane fade active" id="business" role="tabpanel" aria-labelledby="job-tab">
              <div class="row">
@@ -493,6 +494,7 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                   <!-- end tab -->
             </div>
           </div>
+
           
           <!-- content-wrapper ends -->
           <!-- partial:../../partials/_footer.html -->

@@ -1,55 +1,108 @@
 <?php
-require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\reclamation.php';
-require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\atelier5\groupeUn\model\reclamation.php';
+require_once 'C:\xampp\htdocs\atelier5\groupeUn\config.php';
+
 class ComplaintController
 {
+    // Add complaint to the database
     public function addComplaint(Complaint $complaint): void
     {
-        $sql = "INSERT INTO complaint (id ,userId, subject, description, status, date) 
-                VALUES (:id,:userId, :subject, :description, :status, :date)";
+        $sql = "INSERT INTO complaint (userId, subject, description, status, date) 
+                VALUES (:userId, :subject, :description, :status, :date)";
         $db = config::getConnexion();
         try {
             $query = $db->prepare($sql);
             $query->execute([
-                'Id' => $complaint->getId(),
                 'userId' => $complaint->getUserId(),
                 'subject' => $complaint->getSubject(),
                 'description' => $complaint->getDescription(),
                 'status' => $complaint->getStatus(),
-                'date' => $complaint->getDate() // Include the date in the query
+                'date' => $complaint->getDate()
             ]);
             echo "Complaint added successfully!";
         } catch (Exception $e) {
             echo 'Error: ' . $e->getMessage();
         }
     }
+    
 
-    // Other methods...
-
+    // Delete complaint from the database
+    public function deleteComplaint($idRec): void
+    {
+        $sql = "DELETE FROM complaint WHERE idRec = :idRec";
+        $db = config::getConnexion();
+        try {
+            $query = $db->prepare($sql);
+            $query->execute(['idRec' => $idRec]);
+            echo "Complaint deleted successfully!";
+        } catch (Exception $e) {
+            echo 'Error: ' . $e->getMessage();
+        }
+    }
+    public function updateComplaint($recId): void
+    {
+        $sql = "UPDATE complaint SET Status = 'open' WHERE idRec = :idRec";
+        $db = config::getConnexion();
+        try {
+            $query = $db->prepare($sql);
+            $query->execute([
+              
+                'idRec' => $recId
+            ]);
+            echo "Job status updated successfully!";
+        } catch (Exception $e) {
+            echo 'Error: ' . $e->getMessage();
+        }
+    }
+    // List all complaints from the database
     public function listComplaints() 
     {
-        $sql = "SELECT * FROM complaint"; // Assuming "complaints" is the table name where complaint information is stored
+        $sql = "SELECT * FROM complaint";
         $db = config::getConnexion();
         try {
             $stmt = $db->query($sql);
             $complaints = array();
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                // Create a new Complaint object for each row of data retrieved from the database
                 $complaint = new Complaint(
-                    $row['id'],
-                    $row['userId'],
+                    $row['idRec'],
+                    $row['userid'],
                     $row['subject'],
                     $row['description'],
                     $row['status'],
-                    $row['date'] // Include the date property
+                    $row['date']
                 );
-                // Add the Complaint object to the array
                 $complaints[] = $complaint;
             }
             return $complaints;
         } catch (Exception $e) {
-            die('Error: '.$e->getMessage());
+            die('Error: ' . $e->getMessage());
         }
     }
+    public function getComplaintById($idRec)
+    {
+        $sql = "SELECT * FROM complaint WHERE idRec = :idRec";
+        $db = Config::getConnexion();
+        try {
+            $stmt = $db->prepare($sql);
+            $stmt->execute(['idRec' => $idRec]);
+            $complaint = $stmt->fetch(PDO::FETCH_ASSOC);
+            if ($complaint) {
+                return new Complaint(
+                    $complaint['idRec'],
+                    $complaint['userid'],
+                    $complaint['subject'],
+                    $complaint['description'],
+                    $complaint['status'],
+                    $complaint['date']
+                );
+            } else {
+                return null; // Return null if complaint not found
+            }
+        } catch (PDOException $e) {
+            echo 'Error: ' . $e->getMessage();
+        }
+    }
+
+    // Other methods...
 }
 ?>
