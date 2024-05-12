@@ -11,7 +11,7 @@
         var id = prompt("Please enter your ID:");
         
         // Redirect the user to another page with the ID in the URL
-        window.location.href = "myJobsO.php?id=" + id;
+        window.location.href = "myJobs1.php?id=" + id;
     </script>
 </body>
 </html>
