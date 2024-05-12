@@ -1,9 +1,15 @@
 <?php return array(
     'root' => array(
         'name' => '__root__',
+
         'pretty_version' => 'dev-master',
         'version' => 'dev-master',
         'reference' => '1ba139c014459c853837df9b2bd0381b162f1c68',
+
+        'pretty_version' => 'dev-reclamation',
+        'version' => 'dev-reclamation',
+        'reference' => '7729aefc9b38582ffe9eab4d8ab25b7c83518212',
+
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,14 +17,21 @@
     ),
     'versions' => array(
         '__root__' => array(
+
             'pretty_version' => 'dev-master',
             'version' => 'dev-master',
             'reference' => '1ba139c014459c853837df9b2bd0381b162f1c68',
+
+            'pretty_version' => 'dev-reclamation',
+            'version' => 'dev-reclamation',
+            'reference' => '7729aefc9b38582ffe9eab4d8ab25b7c83518212',
+
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+
         'guzzlehttp/psr7' => array(
             'pretty_version' => '2.5.0',
             'version' => '2.5.0.0',
@@ -82,6 +95,32 @@
             'reference' => 'db64f7b5555b1bb4b5ea1511917cadf064342c0e',
             'type' => 'library',
             'install_path' => __DIR__ . '/../twilio/sdk',
+
+        'mpdf/mpdf' => array(
+            'pretty_version' => 'v6.1.3',
+            'version' => '6.1.3.0',
+            'reference' => '7f138bf7508eac895ac2c13d2509b056ac7e7e97',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../mpdf/mpdf',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'setasign/fpdi' => array(
+            'pretty_version' => '1.6.2',
+            'version' => '1.6.2.0',
+            'reference' => 'a6ad58897a6d97cc2d2cd2adaeda343b25a368ea',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../setasign/fpdi',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'tecnickcom/tcpdf' => array(
+            'pretty_version' => '6.7.5',
+            'version' => '6.7.5.0',
+            'reference' => '951eabf0338ec2522bd0d5d9c79b08a3a3d36b36',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../tecnickcom/tcpdf',
+
             'aliases' => array(),
             'dev_requirement' => false,
         ),

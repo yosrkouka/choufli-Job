@@ -1,7 +1,10 @@
 <?php
-
-require_once '../model/Job.php';
+require_once '../model/sponsor.php';
+require_once '../model/contrat.php';
+require_once '../controller/sponsorController.php';
+require_once '../controller/contratController.php';
 require_once '../config.php';
+
 require_once '../controller/jobController.php';
 require_once '../controller/appController.php';
  $jobController = new JobController();
@@ -18,6 +21,15 @@ $appController = new AppController();
 // Retrieve the count of applications per domain
 $applicationsPerDomain = $appController->getApplicationsPerDomain();
 
+
+
+$sponsorController = new sponsorController();
+$sponsors = $sponsorController->listsponsor();
+
+$contratController = new contratController();
+$contrats = $contratController->listContrats();
+
+ 
 ?>
 
 <!DOCTYPE html>
@@ -43,11 +55,11 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
   </head>
   <body>
     <div class="container-scroller">
-      <!-- partial:../../partials/_navbar.html -->
+      <!-- partial:partials/_navbar.html -->
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-          <a class="navbar-brand brand-logo" href="../../index.html"><img src="assets/images/logo.svg" alt="logo" /></a>
-          <a class="navbar-brand brand-logo-mini" href="../../index.html"><img src="assets/images/logo-mini.svg" alt="logo" /></a>
+          <a class="navbar-brand brand-logo" href="index.html"><img src="assets/images/logo.svg" alt="logo" /></a>
+          <a class="navbar-brand brand-logo-mini" href="index.html"><img src="assets/images/logo-mini.svg" alt="logo" /></a>
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
           <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -122,7 +134,7 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                   <img src="assets/images/faces/face28.png" alt="image">
                 </div>
                 <div class="nav-profile-text">
-                  <p class="mb-1 text-black">Yosr kouka</p>
+                  <p class="mb-1 text-black">Ayoub Bouachir</p>
                 </div>
               </a>
               <div class="dropdown-menu navbar-dropdown dropdown-menu-right p-0 border-0 font-size-sm" aria-labelledby="profileDropdown" data-x-placement="bottom-end">
@@ -258,16 +270,84 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
       </nav>
       <!-- partial -->
       <div class="container-fluid page-body-wrapper">
-        <!-- partial:../../partials/_sidebar.html -->
+        <!-- partial:partials/_sidebar.html -->
         <nav class="sidebar sidebar-offcanvas" id="sidebar">
           <ul class="nav">
             <li class="nav-item nav-category">Main</li>
             <li class="nav-item">
-              <a class="nav-link" href="admin.html">
+              <a class="nav-link" href="index.html">
                 <span class="icon-bg"><i class="mdi mdi-cube menu-icon"></i></span>
-                <span class="menu-title">Admin Session</span>
+                <span class="menu-title">Dashboard</span>
               </a>
             </li>
+            <!--
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+                <span class="icon-bg"><i class="mdi mdi-crosshairs-gps menu-icon"></i></span>
+                <span class="menu-title">UI Elements</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="ui-basic">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/buttons.html">Buttons</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/dropdowns.html">Dropdowns</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/typography.html">Typography</a></li>
+                </ul>
+              </div>
+            </li>
+            -->
+            <!--
+            <li class="nav-item">
+              <a class="nav-link" href="pages/icons/mdi.html">
+                <span class="icon-bg"><i class="mdi mdi-contacts menu-icon"></i></span>
+                <span class="menu-title">Icons</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/forms/basic_elements.html">
+                <span class="icon-bg"><i class="mdi mdi-format-list-bulleted menu-icon"></i></span>
+                <span class="menu-title">Forms</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/charts/chartjs.html">
+                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
+                <span class="menu-title">Charts</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/tables/basic-table.html">
+                <span class="icon-bg"><i class="mdi mdi-table-large menu-icon"></i></span>
+                <span class="menu-title">Tables</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
+                <span class="icon-bg"><i class="mdi mdi-lock menu-icon"></i></span>
+                <span class="menu-title">User Pages</span>
+                <i class="menu-arrow"></i>
+              </a>
+            -->
+              <div class="collapse" id="auth">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/blank-page.html"> Blank Page </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/login.html"> Login </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/register.html"> Register </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/error-404.html"> 404 </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/error-500.html"> 500 </a></li>
+                </ul>
+              </div>
+              <!--
+            </li>
+            <li class="nav-item documentation-link">
+              <a class="nav-link" href="http://www.bootstrapdash.com/demo/connect-plus-free/jquery/documentation/documentation.html" target="_blank">
+                <span class="icon-bg">
+                  <i class="mdi mdi-file-document-box menu-icon"></i>
+                </span>
+                <span class="menu-title">Documentation</span>
+              </a>
+            </li>
+             -->
             <li class="nav-item sidebar-user-actions">
               <div class="user-details">
                 <div class="d-flex justify-content-between align-items-center">
@@ -277,7 +357,7 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                         <img src="assets/images/faces/face28.png" alt="image">
                       </div>
                       <div class="sidebar-profile-text">
-                        <p class="mb-1">Yosr Kouka</p>
+                        <p class="mb-1">Ayoub Bouashit</p>
                       </div>
                     </div>
                   </div>
@@ -305,13 +385,9 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
               </div>
             </li>
           </ul>
-          
         </nav>
-        
-
-          
-
         <!-- partial -->
+
         <div class="main-panel">
           <div class="content-wrapper">
           <div class="d-sm-flex justify-content-between align-items-center transaparent-tab-border {">
@@ -350,21 +426,52 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                     <h4  class="card-title">Job listing</h4>
             <table class="table table-hover ">
               <thead>
+
+        
+        <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableaux Sponsor et Contrat</title>
+    <!-- Ajoutez vos liens vers les fichiers CSS ici -->
+    <link rel="stylesheet" href="chemin/vers/votre/style.css">
+</head>
+<body>
+<div class="row">
+<div class="card">
+    <div class="card-body">
+        <h1 id="sponsor" class="card-title">Sponsor listing</h1>
+
+        <!-- Sélecteur déroulant pour le tri -->
+        <div class="mb-3">
+            <label for="sortSelect" class="form-label">Trier par :</label>
+            <select id="sortSelect" class="form-select">
+                <option value="nom">Nom</option>
+                <option value="id">ID</option>
+            </select>
+        </div>
+
+        <!-- Champ de recherche séquentielle -->
+        <div class="mb-3">
+            <label for="searchInput" class="form-label">Recherche :</label>
+            <input type="text" id="searchInput" class="form-control" placeholder="Entrez le terme de recherche">
+        </div>
+        
+        <table id="sponsorTable" class="table table-hover">
+            <thead>
+
                 <tr>
-                <th>Status</th>
-                  <th>Published on</th>
-                  <th>Email</th>
-                  <th>Title</th>
-                  <th>Salary</th>
-                  <th>Location</th>
-                  <th>Domain</th>
-                  <th>Type</th>
-                  <th>Deadline</th>
-                  <th>Description</th>
-                  
-                  <th></th>
-                  
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Description</th>
+                    <th>Type</th>
+                    <th>Image</th>
+                    <th>delete</th>
+                    <th>update</th>
+                    <th>contrats</th>
                 </tr>
+
               </thead>
                   <tbody>
                       <?php
@@ -437,11 +544,83 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
                           <?php } ?>
                   </tbody>
             </table>
+
+            </thead>
+            <tbody>
+                <?php foreach ($sponsors as $sponsor) { ?>
+                    <tr>
+                        <td><?php echo $sponsor->getid(); ?></td>
+                        <td><?php echo $sponsor->getnom(); ?></td>
+                        <td><?php echo $sponsor->getdescrp(); ?></td>
+                        <td><?php echo $sponsor->gettype(); ?></td>
+                        <td><img src="/projet/view/images/<?php echo $sponsor->getimg(); ?>" alt="<?php echo $sponsor->getnom(); ?>" style="max-width: 100px;"></td>
+                        <td><a href="deleteSponsor.php?id=<?php echo $sponsor->getid()?>"><button class="btn btn-inverse-danger btn-rounded btn-icon">delete</button></a></td>
+                        <td><a href="updatesp.php?id=<?php echo $sponsor->getid();?>"><button class="btn btn-inverse-warning btn-rounded btn-icon">update</button></a></td>
+                        <td><button class="btn btn-inverse-info btn-rounded btn-icon showContrats" data-id="<?php echo $sponsor->getid(); ?>">Contrats</button></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+<form method="POST" action="generate_pdf.php">
+                     <input type="hidden" name="type" value="pdf">
+                       <button type="submit" class="btn btn-success m-2">Generate PDF</button>
+                  </form>
+
+                  <<?php foreach ($sponsors as $sponsor): ?>
+    <?php $hasContrats = false; ?>
+    <?php foreach ($contrats as $contrat): ?>
+        <?php if ($contrat->getid_sponsor() == $sponsor->getid()): ?>
+            <?php $hasContrats = true; ?>
+            <?php break; ?>
+        <?php endif; ?>
+    <?php endforeach; ?>
+    <?php if ($hasContrats): ?>
+        <div class="card contratsTable" id="contratsTable-<?php echo $sponsor->getid(); ?>" style="display: none;">
+            <div class="card-body">
+                <h1 id="contrat" class="card-title">Contrat listing</h1>
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>ID Contrat</th>
+                                <th>Montant</th>
+                                <th>Date de début</th>
+                                <th>Date de fin</th>
+                                <th>Description</th>
+                                <th>Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($contrats as $contrat): ?>
+                                <?php if ($contrat->getid_sponsor() == $sponsor->getid()): ?>
+                                    <tr>
+                                        <td><?= $contrat->getid_contrat(); ?></td>
+                                        <td><?= $contrat->getmontant(); ?></td>
+                                        <td><?= $contrat->getdate_debut(); ?></td>
+                                        <td><?= $contrat->getdate_fin(); ?></td>
+                                        <td><?= $contrat->getdesc_contrat(); ?></td>
+                                        <td>
+                                            <a href="deleteContrat.php?id=<?= $contrat->getid_contrat()?>">
+                                                <button class="btn btn-danger btn-sm">Delete</button>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+
                 </div>
                
 
 
             </div>
+        </div>
+    <?php endif; ?>
+<?php endforeach; ?>
+
 
 
           </div><br>
@@ -496,8 +675,140 @@ $applicationsPerDomain = $appController->getApplicationsPerDomain();
           </div>
 
           
+
+
+
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Ajoutez vos liens vers les fichiers JavaScript ici -->
+<script>
+    document.getElementById('sortSelect').addEventListener('change', function() {
+        var sortBy = this.value;
+        var rows = document.querySelectorAll('#sponsorTable tbody tr');
+        rows.forEach(function(row) {
+            var idValue = parseInt(row.querySelector('td:nth-child(1)').textContent);
+            var nameValue = row.querySelector('td:nth-child(2)').textContent;
+            row.setAttribute('data-id', idValue);
+            row.setAttribute('data-name', nameValue);
+        });
+        rows = Array.from(rows);
+        rows.sort(function(a, b) {
+            if (sortBy === 'id') {
+                return parseInt(a.getAttribute('data-id')) - parseInt(b.getAttribute('data-id'));
+            } else {
+                return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'));
+            }
+        });
+        var tbody = document.querySelector('#sponsorTable tbody');
+        rows.forEach(function(row) {
+            tbody.appendChild(row);
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', function() {
+        var searchTerm = this.value.trim().toLowerCase();
+        var rows = document.querySelectorAll('#sponsorTable tbody tr');
+        rows.forEach(function(row) {
+            var shouldShow = false;
+            row.querySelectorAll('td').forEach(function(cell) {
+                if (cell.textContent.toLowerCase().indexOf(searchTerm) !== -1) {
+                    shouldShow = true;
+                }
+            });
+            if (shouldShow) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+
+    var showContratsButtons = document.querySelectorAll('.showContrats');
+    showContratsButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var sponsorId = this.getAttribute('data-id');
+            var contratsTable = document.getElementById('contratsTable-' + sponsorId);
+            if (contratsTable.style.display === 'none') {
+                contratsTable.style.display = 'block';
+            } else {
+                contratsTable.style.display = 'none';
+            }
+        });
+    });
+</script>
+</body>
+
+        
+
+                        </div>
+<!-- Ajoutez vos liens vers les fichiers JavaScript ici -->
+<script>
+    var showContratsButtons = document.querySelectorAll('.showContrats');
+    showContratsButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var sponsorId = this.getAttribute('data-id');
+            var contratsTable = document.getElementById('contratsTable-' + sponsorId);
+            if (contratsTable.style.display === 'none') {
+                contratsTable.style.display = 'block';
+            } else {
+                contratsTable.style.display = 'none';
+            }
+        });
+    });
+</script>
+</body>
+</html>
+
+
+
+
+
+<!-- Ajoutez vos liens vers les fichiers JavaScript ici -->
+<script>
+    document.getElementById('sortSelect').addEventListener('change', function() {
+        var sortBy = this.value;
+        var rows = Array.from(document.querySelectorAll('#sponsorTable tbody tr'));
+        rows.sort(function(a, b) {
+            var aValue, bValue;
+            if (sortBy === 'id') {
+                aValue = parseInt(a.querySelector('td:nth-child(1)').textContent);
+                bValue = parseInt(b.querySelector('td:nth-child(1)').textContent);
+            } else {
+                aValue = a.querySelector('td:nth-child(2)').textContent;
+                bValue = b.querySelector('td:nth-child(2)').textContent;
+            }
+            return aValue.localeCompare(bValue);
+        });
+        var tbody = document.querySelector('#sponsorTable tbody');
+        rows.forEach(function(row) {
+            tbody.appendChild(row);
+        });
+    });
+
+    var showContratsButtons = document.querySelectorAll('.showContrats');
+    showContratsButtons.forEach(function(button) {
+        button.addEventListener('click', function() {
+            var sponsorId = this.getAttribute('data-id');
+            var contratsTable = document.getElementById('contratsTable-' + sponsorId);
+            if (contratsTable.style.display === 'none') {
+                contratsTable.style.display = 'block';
+            } else {
+                contratsTable.style.display = 'none';
+            }
+        });
+    });
+</script>
+
+
+</body>
+</html>
+
+</div>
+
           <!-- content-wrapper ends -->
-          <!-- partial:../../partials/_footer.html -->
+          <!-- partial:partials/_footer.html -->
           <footer class="footer">
             <div class="footer-inner-wraper">
               <div class="d-sm-flex justify-content-center justify-content-sm-between">
