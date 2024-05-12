@@ -1,13 +1,52 @@
 <?php
 require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
-require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
+$jobController = new JobController();
 
+// Default behavior: list all jobs
+$jobs = $jobController->listJobs();
 
- $jobController = new JobController();
- $jobs = $jobController->listJobs();
-
+// Check if the request is a POST request
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Check if search parameters are provided
+    if (isset($_POST['title'], $_POST['domaine'], $_POST['type'])) {
+        $title = $_POST['title'] ?? '';
+        $domaine = $_POST['domaine'] ?? '';
+        $type = $_POST['type'] ?? '';
+        
+        // Search for jobs matching the provided criteria
+        $jobs = $jobController->searchJobs($title, $domaine, $type);
+    }
+    
+    // Check if sorting is requested
+    if(isset($_POST['sort_by'])) {
+        $sort_by = $_POST['sort_by'];
+        switch ($sort_by) {
+            case 'deadline':
+                // Sort by deadline
+                usort($jobs, function($a, $b) {
+                    return strtotime($a->getDeadline()) - strtotime($b->getDeadline());
+                });
+                break;
+            case 'salary':
+                // Sort by salary
+                usort($jobs, function($a, $b) {
+                    return $a->getSalary() - $b->getSalary();
+                });
+                break;
+            case 'publish':
+                // Sort by publish date
+                usort($jobs, function($a, $b) {
+                    return strtotime($a->getPublish()) - strtotime($b->getPublish());
+                });
+                break;
+        }
+    }
+}
 ?>
+
+<!-- Your HTML code for displaying jobs goes here -->
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -24,6 +63,8 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
     <link rel="stylesheet" href="../css/owl.carousel.min.css">
     <link rel="stylesheet" href="../css/animate.min.css">
     <link rel="stylesheet" href="../css/quill.snow.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
     
 
     <!-- MAIN CSS -->
@@ -110,26 +151,39 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
               <h1 class="text-white font-weight-bold">The Easiest Way To Get Your Dream Job</h1>
               <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate, quas fugit ex!</p>
             </div>
-            <form method="post" class="search-jobs-form">
+           
+
+            <form method="post" class="search-jobs-form" action="#">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <input type="text" class="form-control form-control-lg" placeholder="Job title, Company...">
+                  <input type="text" name="title" class="form-control form-control-lg" placeholder="Job title, Company...">
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Region">
-                    <option>Anywhere</option>
-                    <option>San Francisco</option>
-                    <option>Palo Alto</option>
-                    <option>New York</option>
-                    <option>Manhattan</option>
-                    <option>Ontario</option>
-                    <option>Toronto</option>
-                    <option>Kansas</option>
-                    <option>Mountain View</option>
-                  </select>
+                  <select class="selectpicker" data-style="btn-white btn-lg" name="domaine" data-width="100%" data-live-search="true" title="Select Domaine">
+
+                  <option>IT</option>
+    <option>Healthcare</option>
+    <option>Finance</option>
+    <option>Education</option>
+    <option>Engineering</option>
+    <option>Marketing</option>
+    <option>Human Resources</option>
+    <option>Design</option>
+   
+   
+    <option>Legal</option>
+  
+ 
+    <option>Media and Communication</option>
+    <option>Food Services</option>
+  
+    <option>Transportation</option>
+    
+    <option>Other</option>
+</select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Job Type">
+                  <select class="selectpicker" data-style="btn-white btn-lg" name="type" data-width="100%" data-live-search="true" title="Select Job Type">
                     <option>Part Time</option>
                     <option>Full Time</option>
                   </select>
@@ -167,7 +221,32 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
             <h2 class="section-title mb-2">43,167 Job Listed</h2>
           </div>
         </div>
-        
+        <div style="margin-left: 90%;">
+    <form method="post">
+        <div class="input-group">
+            <div class="input-group-prepend">
+                <span class="input-group-text"><i class="fas fa-stream"></i></span>
+            </div>
+            <div class="input-group-prepend">
+                <label class="input-group-text" for="sort_by">Sort by:</label>
+            </div>
+            <select class="form-control" id="sort_by" name="sort_by">
+              <option value="default" selected>Default</option>
+                <option value="deadline">Deadline</option>
+                <option value="salary">Salary</option>
+                <option value="publish">Most Recent</option>
+            </select>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('sort_by').addEventListener('change', function() {
+        this.form.submit(); // Submit the form whenever the selection changes
+    });
+</script>
+
+       
         <ul class="job-listings mb-5">
     <?php foreach ($jobs as $job):?>
       <?php if ($job->getStatus() == 'accepted'): ?>
@@ -183,11 +262,13 @@ require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
                     <strong><?php echo $job->getIdCompany(); ?></strong>
                 </div>
                 <div class="job-listing-location mb-3 mb-sm-0 custom-width w-25">
-                    <span class="icon-room"></span> <?php echo $job->getLocation(); ?>
+                    <span class="icon-room"></span> <?php echo $job->getLocation(); ?><span class=""></span><br> <?php echo $job->getSalary(); ?>$
                 </div>
                 <div class="job-listing-meta">
                     <span class="badge <?php echo ($job->getType() == 'Part Time') ? 'badge-danger' : 'badge-success'; ?>"><?php echo $job->getType(); ?></span>
-                </div>
+                    <br><span >Deadline: <?php echo $job->getDeadline(); ?></span>
+
+                  </div>
             </div>
         </li>
         <?php endif; ?>

@@ -1,11 +1,12 @@
 <?php
-require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
-require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 require_once '../controller/jobController.php';
 
  $jobController = new JobController();
  $jobs = $jobController->listJobs();
 ?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -61,7 +62,7 @@ require_once '../controller/jobController.php';
               <li><a href="indexFO.php" class="nav-link active">Home</a></li>
               <li><a href="about.html">About</a></li>
               <li class="has-children">
-                <a href="jop-app/job-listings.php">Job Listings</a>
+                <a href="job-app/job-listings.php">Job Listings</a>
                 <ul class="dropdown">
                   <li><a href="jop-app/job-single.php">Job Single</a></li>
                   <li><a href="job-app/post-job.php">Post a Job</a></li>
@@ -70,7 +71,7 @@ require_once '../controller/jobController.php';
               <li class="has-children">
                 <a href="services.html">Pages</a>
                 <ul class="dropdown">
-                  <li><a href="services.html">Services</a></li>
+                  <li><a href="job-app/userAppsScript.php">Applications</a></li>
                   <li><a href="service-single.html">Service Single</a></li>
                   <li><a href="blog-single.html">Blog Single</a></li>
                   <li><a href="portfolio.html">Portfolio</a></li>
@@ -109,20 +110,38 @@ require_once '../controller/jobController.php';
               <h1 class="text-white font-weight-bold">The Easiest Way To Get Your Dream Job</h1>
               <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Cupiditate est, consequuntur perferendis.</p>
             </div>
-            <form method="post" class="search-jobs-form">
+            <form method="post" class="search-jobs-form" action="job-app/job-listings.php">
               <div class="row mb-5">
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <input type="text" class="form-control form-control-lg" placeholder="Job title, Company...">
+                  <input type="text" name="title" class="form-control form-control-lg" placeholder="Job title, Company...">
+     <!-- Container for autocomplete suggestions --> <div id="autocompleteDropdown" class="dropdown-menu" aria-labelledby="dropdownMenuButton"></div>
+                </div>             
+                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
+                  <select class="selectpicker" data-style="btn-white btn-lg" name="domaine" data-width="100%" data-live-search="true" title="Select Domaine">
+
+                  <option>IT</option>
+    <option>Healthcare</option>
+    <option>Finance</option>
+    <option>Education</option>
+    <option>Engineering</option>
+    <option>Marketing</option>
+    <option>Human Resources</option>
+    <option>Design</option>
+   
+   
+    <option>Legal</option>
+  
+ 
+    <option>Media and Communication</option>
+    <option>Food Services</option>
+  
+    <option>Transportation</option>
+    
+    <option>Other</option>
+</select>
                 </div>
                 <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Region">
-                    <option>Anywhere</option>
-                    <option>Tunisia</option>
-                    
-                  </select>
-                </div>
-                <div class="col-12 col-sm-6 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                  <select class="selectpicker" data-style="btn-white btn-lg" data-width="100%" data-live-search="true" title="Select Job Type">
+                  <select class="selectpicker" data-style="btn-white btn-lg" name="type" data-width="100%" data-live-search="true" title="Select Job Type">
                     <option>Part Time</option>
                     <option>Full Time</option>
                   </select>
@@ -210,7 +229,7 @@ require_once '../controller/jobController.php';
     <?php foreach ($jobs as $job): ?>
       <?php if ($job->getStatus() == 'accepted'): ?>
         <li class="job-listing d-block d-sm-flex pb-3 pb-sm-0 align-items-center">
-        <a href="jop-app/jop-app/job-single.php?id=<?php echo $job->getIdJob(); ?>"></a>
+        <a href="job-app/job-single.php?id=<?php echo $job->getIdJob(); ?>"></a>
             <div class="job-listing-logo">
                 <img src="images/<?php echo $job->getFIMG(); ?>" alt="Image" class="img-fluid">
             </div>
@@ -441,7 +460,35 @@ require_once '../controller/jobController.php';
     <script src="js/bootstrap-select.min.js"></script>
     
     <script src="js/custom.js"></script>
-
+    <script>
+    $(document).ready(function() {
+        $('#searchInput').on('input', function() {
+            var searchTerm = $(this).val().trim();
+            if (searchTerm.length > 0) {
+                // Make an AJAX request to the RapidAPI autocomplete endpoint
+                $.ajax({
+                    url: "https://omrivolk-autocomplete-v1.p.rapidapi.com/complete?s=" + searchTerm,
+                    type: 'GET',
+                    headers: {
+                        'X-RapidAPI-Key': '8fff7553d1msh897f3a38703447cp1ab4a3jsn547f23417f01',
+                        'X-RapidAPI-Host': 'omrivolk-autocomplete-v1.p.rapidapi.com'
+                    },
+                    success: function(response) {
+                        // Update the autocomplete dropdown with the received suggestions
+                        $('#autocompleteDropdown').html(response);
+                        $('#autocompleteDropdown').show();
+                    },
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching autocomplete suggestions:', error);
+                    }
+                });
+            } else {
+                $('#autocompleteDropdown').html(''); // Clear autocomplete dropdown if search input is empty
+                $('#autocompleteDropdown').hide();
+            }
+        });
+    });
+</script>
      
   </body>
 </html>

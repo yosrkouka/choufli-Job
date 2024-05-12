@@ -24,6 +24,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
       "pending",
       $jobId,
       "evaluation",
+      1
       
   );
 
@@ -193,10 +194,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             
             <div class="form-group">
     <label for="choice">Why did you choose us?</label>
+
     <div class="" id="" contenteditable="true">
     <textarea name="description" id="description" class="form-control" cols="20" rows="10"> Write here!</textarea>   
 
         <br><span id="description-error" class="text-danger"></span>
+
+    <div class="editor" id="editor-1" contenteditable="true">
+        <input type="text" id="description" name="choice">Write here!
+        <br><span id="choice-error" class="text-danger"></span>
+
     </div>
     
 </div>
@@ -327,6 +334,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="../js/bootstrap-select.min.js"></script>
     
     <script src="../js/custom.js"></script>
+
   <script>
 function validateFormApply() {
     
@@ -344,6 +352,18 @@ function validateFormApply() {
         document.getElementById("coverLetter-error").textContent = ""; // Clear validation message if cover letter file is selected
     }
 
+    <script src="../js/job-app.js"></script>
+   <script>
+
+function validateFormApply() {
+    
+alert("valideee");
+   // var choice = document.getElementById("description").value.trim();
+    //var xpLevel = parseInt(document.getElementsByName("xpLevel")[0].value);
+    var coverLetterInput = document.getElementsByName("coverLetter")[0]; 
+    var resumeInput = document.getElementsByName("resume")[0]; 
+
+
     if (!coverLetterInput.files.length) {
         document.getElementById("coverLetter-error").textContent = "Cover letter file is required.";
         return false;
@@ -358,12 +378,18 @@ function validateFormApply() {
     } else {
         document.getElementById("resume-error").textContent = ""; // Clear validation message if resume file is selected
     }
+
  
 
     return true; 
 }
 
 </script>   
+
+
+    return true; 
+}</script>
+
      
   </body>
 </html>
