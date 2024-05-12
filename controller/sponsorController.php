@@ -113,6 +113,29 @@ public function updateSponsor($sponsorId, $newNom, $newDescription,$newtype, $ne
     } catch (Exception $e) {
         echo 'Error: ' . $e->getMessage();
     }
+    header("Location: http://localhost/projet/view/admin.php");
+  exit();
+}
+
+public function updateSponsorFo($sponsorId, $newNom, $newDescription,$newtype, $newImg): void
+{
+    $sql = "UPDATE sponsor SET nom = :nom, type = :type, descrp = :descrp, img = :img WHERE id = :id";
+    $db = config::getConnexion(); // Assurez-vous que cette méthode est correctement définie pour obtenir la connexion à votre base de données
+    try {
+        $query = $db->prepare($sql);
+        $query->execute([
+            'nom' => $newNom,
+            'descrp' => $newDescription,
+            'type'=>$newtype,
+            'img' => $newImg,
+            'id' => $sponsorId
+        ]);
+        echo "Sponsor updated successfully!";
+    } catch (Exception $e) {
+        echo 'Error: ' . $e->getMessage();
+    }
+    header("Location: http://localhost/projet/view/blog.php");
+  exit();
 }
 }
 

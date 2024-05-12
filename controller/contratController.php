@@ -32,7 +32,7 @@ class contratController
         $db = config::getConnexion();
         try {
             $stmt = $db->query($sql);
-         //   $stmt->execute(['id' => $id_sponsor]);
+           // $stmt->execute(['id' => $id_sponsor]);
 
             $contrats = array();
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
