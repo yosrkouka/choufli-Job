@@ -598,6 +598,16 @@ var deadline = document.getElementById("job-deadline").value.trim();
 
 // Validate each field individually
   // Validate email format
+  var imgInput = document.getElementsByName("fIMG")[0]; 
+
+
+if (!imhInput.files.length) {
+    document.getElementById("file-error").textContent = " file is required.";
+    return false;
+} else {
+    document.getElementById("file-error").textContent = ""; // Clear validation message if cover letter file is selected
+}
+
   if (email === "") {
     document.getElementById("email-error").textContent = "Email is required.";
     return false;
@@ -660,12 +670,20 @@ if (description === "") {
 
 // Validate deadline
 
-if ((deadline === "" ))  {
-    document.getElementById("deadline-error").textContent = "Deadline is required.";
-    return false;
-} else {
-    document.getElementById("deadline-error").textContent = ""; // Clear validation message if deadline is valid
-}
+var deadline = document.getElementById("job-deadline").value;
+    var today = new Date().toISOString().slice(0, 10); // Get today's date in yyyy-mm-dd format
+
+    if (deadline === "") {
+        document.getElementById("deadline-error").textContent = "Deadline is required.";
+        return false;
+    } else if (deadline <= today) {
+        document.getElementById("deadline-error").textContent = "Deadline must be greater than today's date.";
+        return false;
+    } else {
+        document.getElementById("deadline-error").textContent = ""; // Clear validation message if deadline is valid
+        
+    }
+
 return true;}
     </script>
      <script>
