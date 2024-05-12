@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\controller\ReturnController.php';
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\ReturnController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 // Check if the 'id' parameter is set in the URL
 if (isset($_GET['id'])) {
@@ -14,7 +14,7 @@ if (isset($_GET['id'])) {
     $ReturnsController->updateReturns($returnId);
 
     // Redirect back to the admin page after updating
-    header("Location: http://localhost/atelier5/groupeUn/view/adminrec.php");
+    header("Location: http://localhost/projet_git/groupeUn/view/adminrec.php");
     exit();
 } else {
     // Handle the case when no return ID is provided in the URL

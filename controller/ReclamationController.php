@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\model\reclamation.php';
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\reclamation.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 class ComplaintController
 {

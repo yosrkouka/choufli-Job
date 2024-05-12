@@ -1,9 +1,9 @@
 <?php
 
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\controller\ReturnController.php';
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\controller\ReclamationController.php';
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\config.php';
-require_once "C:\\xampp\\htdocs\\atelier5\\groupeUn\\view\\sms.php";
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\ReturnController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\ReclamationController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once "C:\\xampp\\htdocs\\projet_git\\groupeUn\\view\\sms.php";
 if (isset($_GET['idRec'])) {
     $returnId = $_GET['idRec'];
     $complaintController = new ComplaintController(); // Corrected variable name
@@ -44,7 +44,7 @@ if (isset($_GET['idRec'])) {
                 dump($attempt);
                 
               }
-            header("Location: http://localhost/atelier5/groupeUn/view/adminrec.php");
+            header("Location: http://localhost/projet_git/groupeUn/view/adminrec.php");
             exit();
         } else {
             echo "Please submit the form to add a new return.";

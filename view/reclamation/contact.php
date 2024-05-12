@@ -1,7 +1,7 @@
 <?php
 
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\controller\ReclamationController.php';
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\ReclamationController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 
 $ComplaintController = new ComplaintController();

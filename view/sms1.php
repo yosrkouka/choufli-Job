@@ -1,6 +1,6 @@
 <?php
 //custom functions and configurations for twilio
-require_once "C:\\xampp\\htdocs\\atelier5\\groupeUn\\view\\sms.php";
+require_once "C:\\xampp\\htdocs\\projet_git\\groupeUn\\view\\sms.php";
 
 if(!empty($_POST['phone']) && !empty($_POST['message'])){
 

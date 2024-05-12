@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\model\returns.php'; // Update the path to match your file structure
-require_once 'C:\xampp\htdocs\atelier5\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\returns.php'; // Update the path to match your file structure
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 class ReturnsController // Update the class name to match the file name and convention
 {

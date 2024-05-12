@@ -5,7 +5,7 @@ require_once '../config.php';
 require_once '../controller/jobController.php';
 require_once '../controller/ReclamationController.php';
 require_once '../controller/ReturnController.php'; // Include the ReturnController file
-require_once "C:\\xampp\\htdocs\\atelier5\\groupeUn\\view\\sms.php";
+require_once "C:\\xampp\\htdocs\\projet_git\\groupeUn\\view\\sms.php";
 
 
 $jobController = new JobController();
@@ -41,8 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
     $message = $_POST['rep'];
     $attempt = sendSMS($message, $phone);
     dump($attempt);
-    alert('soumis');
-  }else{alert('moush soumis');}
+    }
 }
 
 
