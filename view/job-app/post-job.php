@@ -181,12 +181,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
               <li><a href="indexFO.php" class="nav-link active">Home</a></li>
-              <li><a href="about.html">About</a></li>
+              <li><a href="post-job.php">About</a></li>
               <li class="has-children">
                 <a href="job-listings.php" class="active">Job Listings</a>
                 <ul class="dropdown">
                   <li><a href="job-single.php">Job Single</a></li>
-                  <li><a href="post-job.php" class="active">Post a Job</a></li>
+                  <li><a href="../search-sponsor.php" class="active">Post a Job</a></li>
                 </ul>
               </li>
               <li class="has-children">
@@ -202,8 +202,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['email'])) {
                   <li><a href="gallery.html">Gallery</a></li>
                 </ul>
               </li>
-              <li><a href="blog.html">Blog</a></li>
-              <li><a href="contact.html">Contact</a></li>
+              <li><a href="../blog.php">Our Sponsorship</a></li>
+              <li><a href="../reclamation/contact.php">Contact</a></li>
               <li class="d-lg-none"><a href="job-single.php"><span class="mr-2">+</span> Post a Job</a></li>
               <li class="d-lg-none"><a href="login.html">Log In</a></li>
             </ul>

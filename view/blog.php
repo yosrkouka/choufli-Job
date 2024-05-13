@@ -63,7 +63,7 @@ $contrats=$contratController->listContrats();
           <nav class="mx-auto site-navigation">
             <ul class="site-menu js-clone-nav d-none d-xl-block ml-0 pl-0">
               <li><a href="index.html" class="nav-link">Home</a></li>
-              <li><a href="about.html">About</a></li>
+              <li><a href="job-app/post-job.php">About</a></li>
               <li class="has-children">
                 <a href="job-listings.html">Job Listings</a>
                 <ul class="dropdown">
@@ -86,8 +86,8 @@ $contrats=$contratController->listContrats();
                 </ul>
               </li>
               <li><a href="blog.php" class="active">Our Sponsorship</a></li>
-              <li><a href="contact.html">Contact</a></li>
-              <li class="d-lg-none"><a href="search-sponsor.php"><span class="mr-2">+</span> Search Sponsor</a></li>
+              <li><a href="reclamation/contact.php">Contact</a></li>
+                        <li class="d-lg-none"><a href="../search-sponsor.php"><span class="mr-2">+</span> Post Job</a></li>
               <li class="d-lg-none"><a href="login.html">Log In</a></li>
             </ul>
           </nav>

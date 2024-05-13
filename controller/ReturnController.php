@@ -43,7 +43,7 @@ class ReturnsController // Update the class name to match the file name and conv
     // Update return entry in the database
     public function updateReturns($idRep): void
 {
-    $status = 'open'; // Set the status to 'open'
+    $status = 'Declined'; // Set the status to 'open'
 
     $sql = "UPDATE `returns` SET statusR = :status WHERE idRep = :idRep";
     $db = Config::getConnexion();

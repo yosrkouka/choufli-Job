@@ -65,7 +65,7 @@ class ComplaintController
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 $complaint = new Complaint(
                     $row['idRec'],
-                    $row['userid'],
+                    $row['userId'],
                     $row['subject'],
                     $row['description'],
                     $row['status'],
@@ -89,7 +89,7 @@ class ComplaintController
             if ($complaint) {
                 return new Complaint(
                     $complaint['idRec'],
-                    $complaint['userid'],
+                    $complaint['userId'],
                     $complaint['subject'],
                     $complaint['description'],
                     $complaint['status'],

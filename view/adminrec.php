@@ -347,13 +347,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
           <div class="d-sm-flex justify-content-between align-items-center transaparent-tab-border {">
                   <ul class="nav nav-tabs tab-transparent" role="tablist">
                     <li class="nav-item">
-                      <a class="nav-link" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
+                      <a class="nav-link" id="home-tab" href="admin.php" role="tab" aria-selected="true">Jobs</a>
                     </li>
                     <li class="nav-item">
                       <a class="nav-link active" id="business-tab" data-toggle="tab" href="#adminrec.php" role="tab" aria-selected="false">Services</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Performance</a>
+                      <a class="nav-link" id="performance-tab"  href="adminsp.php" role="tab" aria-selected="true">Sponsor</a>
                     </li>
                     <li class="nav-item">
                       <a class="nav-link" id="conversion-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Conversion</a>
@@ -419,11 +419,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
                                     <thead>
                                         <tr>
                                             <th>Return ID</th>
-                                            <th>User ID</th>
                                             <th>Status</th>
-                                            <th>Description</th>
                                             <th>Date</th>
-                                            <th>Actions</th>
+                                            <th>Rep</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -434,10 +432,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['submit'])) {
                                                 ?>
                                                 <tr>
                                                     <td><?php echo $return->getIdRep(); ?></td>
-                                                    <td><?php echo $return->getUserId(); ?></td>
                                                     <td><?php echo $return->getStatusR(); ?></td>
-                                                    <td><?php echo $return->getDescriptionR(); ?></td>
                                                     <td><?php echo $return->getDateR(); ?></td>
+                                                    <td><?php echo $return->getrep(); ?></td>
+
                                                     <td>
                                                         <a href="reclamation/deleterep.php?id=<?php echo $return->getIdRep()?>"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Delete</button></a>
                                                         <a href="reclamation/updaterep.php?id=<?php echo $return->getIdRep()?>"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Update</button></a>
