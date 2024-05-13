@@ -1,4 +1,5 @@
-<?php return array(
+<?php 
+return array(
     'root' => array(
         'name' => '__root__',
 
@@ -125,4 +126,6 @@
             'dev_requirement' => false,
         ),
     ),
+)
 );
+?>

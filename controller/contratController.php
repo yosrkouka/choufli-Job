@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\projet\model\contrat.php'; // Include the contrat entity
-require_once 'C:\xampp\htdocs\projet\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\contrat.php'; // Include the contrat entity
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 class contratController
 {
@@ -76,7 +76,8 @@ class contratController
                 $contratData['montant'],
                 $contratData['date_debut'],
                 $contratData['date_fin'],
-                $contratData['desc_contrat']
+                $contratData['desc_contrat'],
+                $contratData['idSponsor']
             );
 
             return $contrat;

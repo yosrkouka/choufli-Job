@@ -9,7 +9,7 @@ if (isset($_GET['id'])) {
   // Update the job status in the database
   $contratController = new contratController();
   $contratController->deleteContrat($contratid);
-  header("Location: http://localhost/projet/view/admin.php");
+  header("Location: http://localhost/projet_git/groupeUn/view/admin.php");
   exit();
 } else {
   // Handle the case when no job ID is provided in the URL

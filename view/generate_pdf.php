@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\projet\controller\sponsorController.php';
-require_once 'C:\xampp\htdocs\projet\model\sponsor.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\sponsorController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\sponsor.php';
 
 $sponsor = new sponsorController();
 $list = $sponsor->listsponsor();

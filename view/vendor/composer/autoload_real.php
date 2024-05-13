@@ -55,7 +55,7 @@ function composerRequireb8641b5e06071e0c4678dfe26e716c93($fileIdentifier, $file)
 
         require $file;
     }
-}
+
 
         spl_autoload_register(array('ComposerAutoloaderInitb4931f846ed5348acc57bf6b862adbda', 'loadClassLoader'), true, true);
         self::$loader = $loader = new \Composer\Autoload\ClassLoader(\dirname(__DIR__));
@@ -68,5 +68,4 @@ function composerRequireb8641b5e06071e0c4678dfe26e716c93($fileIdentifier, $file)
 
         return $loader;
     }
-}
 

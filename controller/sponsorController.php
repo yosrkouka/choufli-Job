@@ -1,6 +1,6 @@
 <?php
-require_once 'C:\xampp\htdocs\projet\model\sponsor.php';
-require_once 'C:\xampp\htdocs\projet\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\sponsor.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
 class sponsorController
 {
@@ -113,7 +113,7 @@ public function updateSponsor($sponsorId, $newNom, $newDescription,$newtype, $ne
     } catch (Exception $e) {
         echo 'Error: ' . $e->getMessage();
     }
-    header("Location: http://localhost/projet/view/admin.php");
+    header("Location: http://localhost/projet_git/groupeUn/view/admin.php");
   exit();
 }
 
@@ -134,7 +134,7 @@ public function updateSponsorFo($sponsorId, $newNom, $newDescription,$newtype, $
     } catch (Exception $e) {
         echo 'Error: ' . $e->getMessage();
     }
-    header("Location: http://localhost/projet/view/blog.php");
+    header("Location: http://localhost/projet_git/groupeUn/view/blog.php");
   exit();
 }
 }

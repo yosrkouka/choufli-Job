@@ -1,9 +1,9 @@
 
 <?php
 
-require_once 'C:\xampp\htdocs\projet\controller\sponsorController.php'; // Nom de fichier corrigé
-require_once 'C:\xampp\htdocs\projet\config.php';
-require_once 'C:\xampp\htdocs\projet\model\sponsor.php'; // Import de la classe sponsor
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\Uncontroller\sponsorController.php'; // Nom de fichier corrigé
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\Unconfig.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\Unmodel\sponsor.php'; // Import de la classe sponsor
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Create a new sponsor object with form data

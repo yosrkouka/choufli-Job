@@ -9,7 +9,7 @@ if (isset($_GET['id'])) {
   // Update the job status in the database
   $sponsorController = new sponsorController();
   $sponsorController->deleteSponsor($sponsorid);
-  header("Location: http://localhost/projet/view/blog.php");
+  header("Location: http://localhost/projet_git/groupeUn/view/blog.php");
   exit();
 } else {
   // Handle the case when no job ID is provided in the URL

@@ -1,8 +1,8 @@
 <?php
 
-require_once 'C:\xampp\htdocs\projet\controller\contratController.php'; // Nom de fichier corrigé
-require_once 'C:\xampp\htdocs\projet\config.php';
-require_once 'C:\xampp\htdocs\projet\model\contrat.php'; // Import de la classe contrat
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\contratController.php'; // Nom de fichier corrigé
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\contrat.php'; // Import de la classe contrat
 
 if (isset($_GET['id_contrat'])) {
     // Retrieve the contrat ID from the URL
@@ -13,7 +13,7 @@ if (isset($_GET['id_contrat'])) {
         // Create a new contrat object with form data
         $contratController = new contratController();
         $contratController->updatecontr($contratId,$_POST['date_debut'],$_POST['date_fin'],$_POST['montant'],$_POST['desc_contrat']);
-        header("Location: http://localhost/projet/view/admin.php");
+        header("Location: http://localhost/projet_git/groupeUn/view/admin.php");
   exit();
     }
 }

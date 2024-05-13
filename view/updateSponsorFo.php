@@ -1,8 +1,8 @@
 
 <?php
-require_once 'C:\xampp\htdocs\projet\controller\sponsorController.php';
-require_once 'C:\xampp\htdocs\projet\config.php';
-require_once 'C:\xampp\htdocs\projet\model\sponsor.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\sponsorController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\sponsor.php';
 
 // Vérifier si l'ID du sponsor est présent dans l'URL
 if (isset($_GET['id'])) {
@@ -35,7 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sponsorController->updateSponsor($sponsor);
     
     // Rediriger vers la page d'administration après la mise à jour
-    header("Location: http://localhost/projet/view/blog.php");
+    header("Location: http://localhost/projet_git/groupeUn/view/blog.php");
     exit();
 }
 ?>
@@ -193,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <label for="type-sponsor"> Type</label>
         <select class="selectpicker border rounded" name="type"  id="type-error" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Job Type">
                 <option <?php if ($sponsor->getType() == "Sport") echo "selected"; ?>>Sport</option>
-                <option <?php if ($sponsor->getType() == "Projet") echo "selected"; ?>>Projet</option>
+                <option <?php if ($sponsor->getType() == "projet_git\groupeUn") echo "selected"; ?>>projet_git\groupeUn</option>
                 <option <?php if ($sponsor->getType() == "Evenement") echo "selected"; ?>>Evenement</option>
             </select>
         <span class="error" id="type-error"></span>
