@@ -1,7 +1,7 @@
 <?php
-include_once "C:/xampp/htdocs/PROJET/config.php";
-include_once "C:/xampp/htdocs/PROJET/model/evenement.php";
-include_once "C:/xampp/htdocs/PROJET/controlle/evenementC(crud).php";
+include_once "C:/xampp/htdocs/projet_git/groupeUn/config.php";
+include_once "C:/xampp/htdocs/projet_git/groupeUn/model/evenement.php";
+include_once "C:/xampp/htdocs/projet_git/groupeUn/evenementC(crud).php";
 $page = isset($_GET['page']) ? $_GET['page'] : 1;
 $perPage = 5; // Nombre d'éléments par page
 $evenement1 = new evenementC();

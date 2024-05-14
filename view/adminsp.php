@@ -451,7 +451,7 @@ $contrats = $contratController->listContrats();
             </tbody>
         </table>
     </div>
-    <form method="POST" action="generate_pdf.php">
+    <form method="POST" action="generatee_pdf.php">
                      <input type="hidden" name="type" value="pdf">
                        <button type="submit" class="btn btn-success m-2">Generate PDF</button>
                   </form>

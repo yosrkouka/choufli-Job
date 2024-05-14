@@ -2,10 +2,10 @@
 <?php
 
 require_once('tcpdf/tcpdf.php'); // Include TCPDF library
-require_once 'C:/xampp/htdocs/PROJET/model/evenement.php';
+require_once 'C:/xampp/htdocs/projet_git/groupeUn/model/evenement.php';
 
 // Inclure la classe VoyageC depuis le contrôleur
-include_once "C:/xampp/htdocs/PROJET/controlle/evenementC(crud).php";
+include_once "C:/xampp/htdocs/projet_git/groupeUn/controller/evenementC(crud).php";
 
 ob_end_clean();
 
