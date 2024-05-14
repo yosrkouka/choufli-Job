@@ -1,10 +1,11 @@
 
 <?php
 
-require_once '../model/Job.php';
-require_once '../config.php';
-require_once '../controller/jobController.php';
-require_once '../controller/appController.php';
+
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\Job.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\appController.php';
  $jobController = new JobController();
  $jobs = $jobController->listJobs();
  $jobController1 = new JobController();

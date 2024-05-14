@@ -1,54 +1,75 @@
+
 <?php
-require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\sponsorController.php';
-require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\sponsor.php';
 
-$sponsor = new sponsorController();
-$list = $sponsor->listsponsor();
+require_once('tcpdf/tcpdf.php'); // Include TCPDF library
+require_once 'C:/xampp/htdocs/PROJET/model/evenement.php';
 
-if (isset($_POST["type"]) && $_POST["type"] === "pdf") {
-    require 'vendor/autoload.php';
-    require 'vendor/tecnickcom/tcpdf/tcpdf.php';
-    error_reporting(0);
-    ob_start();
+// Inclure la classe VoyageC depuis le contrôleur
+include_once "C:/xampp/htdocs/PROJET/controlle/evenementC(crud).php";
 
-    // Create new PDF instance
-    $pdf = new TCPDF();
+ob_end_clean();
 
-    // Set document information
-    $pdf->SetCreator(PDF_CREATOR);
-    $pdf->SetTitle('Sponsor Table PDF');
-    $pdf->SetSubject('Sponsor Table');
+// Afficher la liste des voyages en utilisant la méthode listeVoyages() de VoyageC
+$voyageController = new evenementC();
+$list = $voyageController->listerevenement();
+// Create PDF instance
+$pdf = new TCPDF();
 
-    // Add a page
-    $pdf->AddPage();
+// Set document information
+$pdf->SetCreator(PDF_CREATOR);
+$pdf->SetAuthor('Your Name');
+$pdf->SetTitle('Voyage Table PDF');
+$pdf->SetSubject('Voyage Table');
+$pdf->SetKeywords('Voyage, Table, PDF');
 
-    // Set font
-    $pdf->SetFont('dejavusans', '', 12);
+// Add a page
+$pdf->AddPage();
 
-    // Output the HTML content with custom design
-    $html = '<h1 style="text-align: center; color: #333;">Sponsor Table</h1>';
-    $html .= '<table border="1" cellpadding="5" style="width: 100%; border-collapse: collapse;">';
-    $html .= '<thead><tr style="background-color: #f2f2f2; font-weight: bold; text-align: center;"><th>ID</th><th>Nom</th><th>Image</th><th>Description</th><th>Type</th></tr></thead>';
-    $html .= '<tbody>';
+// Set font
+$pdf->SetFont('helvetica', '', 10);
 
-    foreach ($list as $sponsor) {
-        $html .= '<tr>';
-        $html .= '<td style="text-align: center;">' . $sponsor->getId() . '</td>';
-        $html .= '<td style="padding: 10px;">' . $sponsor->getNom() . '</td>';
-        // Add image using correct relative path
-        $html .= '<td style="text-align: center;">' . $sponsor->getimg() . '</td>';
-        $html .= '<td>' . $sponsor->getDescrp() . '</td>';       
-        $html .= '<td style="text-align: center;">' . $sponsor->getType() . '</td>';       
-        $html .= '</tr>';
-    }
+// Table content
+$html = '
+<h2>liste des evenement</h2>
+<br>
+<div style="max-height: 500px; overflow-y: auto;">
+    <table border="1" align="center" width="70%">
+        <tr>
+        <th scope="col">id</th>
+        <th scope="col">Nom</th>
+        <th scope="col">Pays</th>
+        <th scope="col">date</th>
+        <th scope="col">nbr_perso</th>
+        
+        <th scope="col">description</th>
+
+
+        </tr>';
+
+foreach($list as $voyage) { 
+    // Assuming $voyage contains the data for each row
+    $html .= '<tr>';
+    $html .= '<td>'.$voyage['id'].'</td>';
+    $html .= '<td>'.$voyage['nom'].'</td>';
+    $html .= '<td>'.$voyage['pays'].'</td>';
+    $html .= '<td>'.$voyage['date'].'</td>';
+    $html .= '<td>'.$voyage['nbrs'].'</td>';
+    $html .= '<td>'.$voyage['description'].'</td>';
     
-    $html .= '</tbody></table>';
+ // You need to calculate average note here
 
-    $pdf->writeHTML($html, true, false, true, false, '');
-
-    // Output the PDF for download
-    ob_end_clean(); // Clean the buffer
-    $pdf->Output('sponsor_table.pdf', 'D'); // Send the PDF
-    exit;
+    $html .= '</tr>';
 }
+
+$html .= '</table></div>';
+
+// Output the HTML content
+$pdf->writeHTML($html, true, false, true, false, '');
+
+// Close and output PDF
+$pdf->Output('example.pdf', 'D');
+
+// Redirect back to listevoyages.php
+header('Location: listevoyages.php');
+exit;
 ?>
