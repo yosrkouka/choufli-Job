@@ -56,11 +56,69 @@ class ComposerStaticInitb4931f846ed5348acc57bf6b862adbda
         'wmf' => __DIR__ . '/..' . '/mpdf/mpdf/classes/wmf.php',
     );
 
+
+class ComposerStaticInitb8641b5e06071e0c4678dfe26e716c93
+{
+    public static $files = array (
+        '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
+    );
+
+    public static $prefixLengthsPsr4 = array (
+        'T' => 
+        array (
+            'Twilio\\' => 7,
+        ),
+        'P' => 
+        array (
+            'Psr\\Http\\Message\\' => 17,
+        ),
+        'I' => 
+        array (
+            'Intervention\\Image\\' => 19,
+        ),
+        'G' => 
+        array (
+            'GuzzleHttp\\Psr7\\' => 16,
+        ),
+    );
+
+    public static $prefixDirsPsr4 = array (
+        'Twilio\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/twilio/sdk/src/Twilio',
+        ),
+        'Psr\\Http\\Message\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/psr/http-factory/src',
+            1 => __DIR__ . '/..' . '/psr/http-message/src',
+        ),
+        'Intervention\\Image\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/intervention/image/src/Intervention/Image',
+        ),
+        'GuzzleHttp\\Psr7\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
+        ),
+    );
+
+    public static $classMap = array (
+        'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',);
+
+
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInitb4931f846ed5348acc57bf6b862adbda::$classMap;
+
+
+
+           $loader->refixLengthsPsr4 = ComposerStaticInitb8641b5e06071e0c4678dfe26e716c93::$prefixLengthsPsr4;
+           $loader->prefixDirsPsr4 = ComposerStaticInitb8641b5e06071e0c4678dfe26e716c93::$prefixDirsPsr4;
+           $loader->classMap = ComposerStaticInitb8641b5e06071e0c4678dfe26e716c93::$classMap;
+          // $loader->classMap = ComposerStaticInitb4931f846ed5348acc57bf6b862adbda::$classMap;
+
 
         }, null, ClassLoader::class);
     }
+
 }

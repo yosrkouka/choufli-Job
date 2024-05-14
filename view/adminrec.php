@@ -8,8 +8,7 @@ require_once '../controller/ReturnController.php'; // Include the ReturnControll
 require_once "C:\\xampp\\htdocs\\projet_git\\groupeUn\\view\\sms.php";
 
 
-$jobController = new JobController();
-$jobs = $jobController->listJobs();
+
 $ComplaintController = new ComplaintController();
 $Complaints = $ComplaintController->listComplaints();
 
