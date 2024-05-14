@@ -1,7 +1,7 @@
 <?php
 
-require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
-require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   // Create a new Job object with form data
   $job = new Job(
@@ -149,8 +149,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           </div>
           <div class="col-lg-4">
             <div class="row">
-              <div class="col-6">
-                <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>Preview</a>
+              <div class="col-6 "style="margin-left: 50%;">
+                <a href="myjobs.php?id=<?php ?>"  class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
               </div>
               <div class="col-6">
               <form action="" method="post"> <!-- action set to empty for submitting on the same page -->
@@ -162,83 +162,75 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
         <div class="row mb-5">
           <div class="col-lg-12">
-            <form class="p-4 p-md-5 border rounded" method="post">
+            <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateForm()">
               <h3 class="text-black mb-5 border-bottom pb-2">Job Details</h3>
               
               <div class="form-group">
-                <label for="company-website-tw d-block">Upload Featured Image</label> <br>
+                <label for="company-website-tw d-block">Upload Featured Image *</label> <br>
                 <label class="btn btn-primary btn-md btn-file">
                   Browse File<input type="file" name="fIMG" hidden>
                 </label>
+                <span id="file-error" class="text-danger"></span>
               </div>
 
               <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email">Email *</label>
                 <input type="text" class="form-control" id="email" name="email" placeholder="you@yourdomain.com">
+                <br><span id="email-error" class="text-danger"></span>
               </div>
               <div class="form-group">
-                <label for="job-title">Job Title</label>
-                <input type="text" class="form-control" id="job-title" name="title" placeholder="Product Designer">
+                <label for="job-title">Job Title *</label>
+                <input type="text" class="form-control" id="job-title" name="title" placeholder="e.g Product Designer">
+                <br><span id="title-error" class="text-danger"></span>
               </div>
               <div class="form-group">
-                <label for="job-location">Location</label>
+                <label for="job-location">Location *</label>
                 <input type="text" class="form-control" id="job-location" name="location" placeholder="e.g. New York">
+                <br><span id="location-error" class="text-danger"></span>
               </div>
 
               <div class="form-group">
-                <label for="job-region">Domaine</label>
+                <label for="job-region">Domaine *</label>
                 <select class="selectpicker border rounded" id="domaine" name="domaine" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Region">
-                      <option>Anywhere</option>
-                      <option>San Francisco</option>
-                      <option>Palo Alto</option>
-                      <option>New York</option>
-                      <option>Manhattan</option>
-                      <option>Ontario</option>
-                      <option>Toronto</option>
-                      <option>Kansas</option>
-                      <option>Mountain View</option>
+                      <option>IT</option>
+                      <option>Clinics</option>
+                      <option>Cyber security</option>
+                      <option>Other</option>
+                      
                     </select>
+                    <br><span id="domaine-error" class="text-danger"></span>
               </div>
 
               <div class="form-group">
-                <label for="job-type">Job Type</label>
+                <label for="job-type">Job Type *</label>
                 <select class="selectpicker border rounded" id="job-type" name="type" data-style="btn-black" data-width="100%" data-live-search="true" title="Select Job Type">
                   <option>Part Time</option>
                   <option>Full Time</option>
                 </select>
+                <br><span id="type-error" class="text-danger"></span>
               </div>
               <div class="form-group">
-                <label for="job-type">Salary (per hour)</label>
+                <label for="job-type">Salary (per hour) *</label>
                 <input type="float" class="form-control" id="job-salary" name="salary" placeholder="e.g. 20$/hour">
+                <br><span id="salary-error" class="text-danger"></span>
               </div>
 
 
               <div class="form-group">
-    <label for="job-description">Job Description</label>
-    <div class="editor" id="editor-1" contenteditable="true">
-        <p id="editor-content">Write Job Description!</p>
+    <label for="job-description">Job Description *</label>
+    <div class="" id="">
+      <input type="" name="description" id="">
+       
     </div>
-    <input type="hidden" name="description" id="job-description-input">
+   
+    <br>
+    <span id="description-error" class="text-danger"></span>
 </div>
 
-<!-- JavaScript to update hidden input field with editor content -->
-<script>
-    // Function to update hidden input field with editor content
-    function updateHiddenInput() {
-        var editorContent = document.getElementById("editor-content").innerText;
-        console.log("Editor Content:", editorContent); // Debugging
-        document.getElementById("job-description-input").value = editorContent;
-    }
-
-    // Call updateHiddenInput when editor content changes
-    document.getElementById("editor-1").addEventListener("input", function() {
-        console.log("Editor Content Changed"); // Debugging
-        updateHiddenInput();
-    });
-</script>
               <div class="form-group">
-                <label for="job-deadline">Deadline to apply</label>
+                <label for="job-deadline">Deadline to apply *</label>
                 <input type="date" class="form-control" id="job-deadline" name="deadline" >
+                <br><span id="deadline-error" class="text-danger"></span>
               </div>
 
 
@@ -246,11 +238,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
               
 
 
-              <h3 class="text-black my-5 border-bottom pb-2">Company Details</h3>
-              <div class="form-group">
-                <label for="company-name">Company Name</label>
-                <input type="text" class="form-control" id="company-name" placeholder="e.g. New York">
-              </div>
 
              
               <button type="submit" class="btn btn-block btn-primary btn-md" name="save_job">Save Job</button>
@@ -264,7 +251,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <div class="col-lg-4 ml-auto">
             <div class="row">
               <div class="col-6">
-                <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>Preview</a>
+                <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>My jobs</a>
               </div>
               <div class="col-6">
                 <a href="#" class="btn btn-block btn-primary btn-md">Save Job</a>
@@ -354,6 +341,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="../js/bootstrap-select.min.js"></script>
     
     <script src="../js/custom.js"></script>
+    <script src="../js/job-app.js"></script>
    
    
      

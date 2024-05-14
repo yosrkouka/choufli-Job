@@ -5,6 +5,57 @@ require_once 'C:/xampp/htdocs/projet_git/groupeUn/model/user.php';
 
 // Initialize error messages
 $currentPasswordError = $newPasswordError = $confirmPasswordError = '';
+session_start();
+$user_id = $_SESSION['user_id'];
+$db = config::getConnexion();
+$sql = "SELECT * FROM user WHERE id = :id";
+    
+    // Prepare and execute the query
+    $query = $db->prepare($sql);
+    $query->execute([':id' => $user_id]);
+    
+    // Fetch user data
+    $user_row = $query->fetch(PDO::FETCH_ASSOC);
+
+if ($user_row) {
+    // Explode the domain and skills strings into arrays
+   $domain = isset($user_row['domain']) ? explode(', ', $user_row['domain']) : array();
+   $skills = isset($user_row['skills']) ? explode(', ', $user_row['skills']) : array();
+
+        
+        // If domain and skills are not arrays after unserialization, set them to empty arrays
+     
+
+        // Create the user object
+        $admin = new user(
+            $user_row['id'],
+            $user_row['nom'],
+            $user_row['prenom'],
+            $user_row['email'],
+            $user_row['dateN'],
+            $user_row['mdp'],
+            $user_row['role'],
+            $user_row['domain'],
+            $user_row['region'],
+            $user_row['skills'],
+            $user_row['job_type'],
+            $user_row['experience'],
+            $user_row['about'],
+            $user_row['adresse'],
+            $user_row['company_name'],
+            $user_row['description'],
+            $user_row['site'],
+            $user_row['facebook'],
+            $user_row['twitter'],
+            $user_row['linkedin'],
+            '',
+            $user_row['logo'],
+            $user_row['status']
+        );
+        
+  } else {
+      die('User not found');
+  }
 
 // Check if form is submitted
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
@@ -15,7 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Retrieve the current password from the database for the logged-in user
     $db = config::getConnexion();
-    $email = 'majd.ayedi@esprit.tn'; // Assuming this is the logged-in user's email
+    $email = $admin->getEmail(); // Assuming this is the logged-in user's email
     $sql = "SELECT mdp FROM user WHERE email = :email";
     $stmt = $db->prepare($sql);
     $stmt->bindParam(':email', $email);

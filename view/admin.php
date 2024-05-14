@@ -4,6 +4,57 @@ require_once '../controller/userc.php';
 require_once '../config.php';
 require_once '../model/user.php';
 
+session_start();
+$user_id = $_SESSION['user_id'];
+$db = config::getConnexion();
+$sql = "SELECT * FROM user WHERE id = :id";
+    
+    // Prepare and execute the query
+    $query = $db->prepare($sql);
+    $query->execute([':id' => $user_id]);
+    
+    // Fetch user data
+    $user_row = $query->fetch(PDO::FETCH_ASSOC);
+
+if ($user_row) {
+    // Explode the domain and skills strings into arrays
+   $domain = isset($user_row['domain']) ? explode(', ', $user_row['domain']) : array();
+   $skills = isset($user_row['skills']) ? explode(', ', $user_row['skills']) : array();
+
+        
+        // If domain and skills are not arrays after unserialization, set them to empty arrays
+     
+
+        // Create the user object
+        $admin = new user(
+            $user_row['id'],
+            $user_row['nom'],
+            $user_row['prenom'],
+            $user_row['email'],
+            $user_row['dateN'],
+            $user_row['mdp'],
+            $user_row['role'],
+            $user_row['domain'],
+            $user_row['region'],
+            $user_row['skills'],
+            $user_row['job_type'],
+            $user_row['experience'],
+            $user_row['about'],
+            $user_row['adresse'],
+            $user_row['company_name'],
+            $user_row['description'],
+            $user_row['site'],
+            $user_row['facebook'],
+            $user_row['twitter'],
+            $user_row['linkedin'],
+            '',
+            $user_row['logo'],
+            $user_row['status']
+        );
+        
+  } else {
+      die('User not found');
+  }
 $userC = new userC();
 $userC->reload();
 $list = $userC->userlist();
@@ -62,7 +113,7 @@ if(isset($_POST['sort'])) {
 
 
 // Handle searching
-
+ $_SESSION['user_id']=$user_id;
 ?>
 
 <!DOCTYPE html>
@@ -196,7 +247,7 @@ tr.admin {
                   <img src="assets/images/faces/face28.png" alt="image">
                 </div>
                 <div class="nav-profile-text">
-                  <p class="mb-1 text-black">Majd Ayedi</p>
+                  <p class="mb-1 text-black"><?php echo $admin->getName()." ".$admin->getSurname(); ?></p>
                 </div>
               </a>
               <div class="dropdown-menu navbar-dropdown dropdown-menu-right p-0 border-0 ../font/-size-sm" aria-labelledby="profileDropdown" data-x-placement="bottom-end">
