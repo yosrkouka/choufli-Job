@@ -9,8 +9,8 @@ class Application
     private string $appStatus;
     private int  $jobId;
     private string $evaluation;
-
-    public function __construct(string $idApp, string $subDate, string $coverLetter, string $resume, int $xpLevel, string $appStatus, int $jobId, string $evaluation)
+private int $userId;
+    public function __construct(string $idApp, string $subDate, string $coverLetter, string $resume, int $xpLevel, string $appStatus, int $jobId, string $evaluation,int $userId)
     {
         $this->idApp = $idApp;
         $this->subDate = $subDate;
@@ -20,6 +20,8 @@ class Application
         $this->appStatus = $appStatus;
         $this->jobId = $jobId;
         $this->evaluation = $evaluation;
+        $this->userId=$userId;
+
     }
     public function setIdApp(string $idApp): void
     {

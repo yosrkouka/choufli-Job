@@ -1,0 +1,22 @@
+<?php
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\ReclamationController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+
+if (isset($_GET['id'])) {
+    // Retrieve the complaint ID from the URL
+    $complaintId = $_GET['id'];
+
+    // Create an instance of ComplaintController
+    $complaintController = new ComplaintController();
+
+    // Delete the complaint with the specified ID
+    $complaintController->updateComplaint($complaintId);
+
+    // Redirect back to the admin page after deletion
+    header("Location: http://localhost/projet_git/groupeUn/view/adminrec.php");
+    exit();
+} else {
+    // Handle the case when no complaint ID is provided in the URL
+    echo "No complaint ID provided in the URL.";
+}
+?>

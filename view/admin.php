@@ -1,3 +1,4 @@
+
 <?php
 // Include necessary files and initialize userC object
 require_once '../controller/userc.php';
@@ -60,10 +61,29 @@ if(isset($_POST['sort'])) {
   $list = $userC->sortUsers($sortby);
 }
 
+?>
+<?php
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\model\Job.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\config.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\appController.php';
+ $jobController = new JobController();
+ $jobs = $jobController->listJobs();
+ $jobController1 = new JobController();
 
-// Handle searching
+// Get the job count per domain
+$jobsPerDomain = $jobController1->getJobsPerDomain();
+
+// Convert the associative array to JSON format for use in JavaScript
+$jobsPerDomainJSON = json_encode($jobsPerDomain);
+$appController = new AppController();
+
+// Retrieve the count of applications per domain
+$applicationsPerDomain = $appController->getApplicationsPerDomain();
+
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -117,11 +137,14 @@ tr.admin {
   </head>
   <body>
     <div class="container-scroller">
-      <!-- partial:../../partials/_navbar.html -->
+      <!-- partial:partials/_navbar.html -->
       <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
         <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+
           <a class="navbar-brand brand-logo" href="user/deconnexionadmin.php"><img src="assets/images/logo.svg" alt="logo" /></a>
           <a class="navbar-brand brand-logo-mini" href="../../index.html"><img src="assets/images/logo-mini.svg" alt="logo" /></a>
+
+
         </div>
         <div class="navbar-menu-wrapper d-flex align-items-stretch">
           <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
@@ -196,7 +219,9 @@ tr.admin {
                   <img src="assets/images/faces/face28.png" alt="image">
                 </div>
                 <div class="nav-profile-text">
+
                   <p class="mb-1 text-black">Majd Ayedi</p>
+
                 </div>
               </a>
               <div class="dropdown-menu navbar-dropdown dropdown-menu-right p-0 border-0 ../font/-size-sm" aria-labelledby="profileDropdown" data-x-placement="bottom-end">
@@ -312,14 +337,76 @@ tr.admin {
       </nav>
       <!-- partial -->
       <div class="container-fluid page-body-wrapper">
-        <!-- partial:../../partials/_sidebar.html -->
+        <!-- partial:partials/_sidebar.html -->
         <nav class="sidebar sidebar-offcanvas" id="sidebar">
           <ul class="nav">
             <li class="nav-item nav-category">Main</li>
             <li class="nav-item">
-              <a class="nav-link" href="admin.html">
+              <a class="nav-link" href="index.html">
                 <span class="icon-bg"><i class="mdi mdi-cube menu-icon"></i></span>
-                <span class="menu-title">Admin Session</span>
+                <span class="menu-title">Dashboard</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#ui-basic" aria-expanded="false" aria-controls="ui-basic">
+                <span class="icon-bg"><i class="mdi mdi-crosshairs-gps menu-icon"></i></span>
+                <span class="menu-title">UI Elements</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="ui-basic">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/buttons.html">Buttons</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/dropdowns.html">Dropdowns</a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/ui-features/typography.html">Typography</a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/icons/mdi.html">
+                <span class="icon-bg"><i class="mdi mdi-contacts menu-icon"></i></span>
+                <span class="menu-title">Icons</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/forms/basic_elements.html">
+                <span class="icon-bg"><i class="mdi mdi-format-list-bulleted menu-icon"></i></span>
+                <span class="menu-title">Forms</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/charts/chartjs.html">
+                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
+                <span class="menu-title">Charts</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/tables/basic-table.html">
+                <span class="icon-bg"><i class="mdi mdi-table-large menu-icon"></i></span>
+                <span class="menu-title">Tables</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="collapse" href="#auth" aria-expanded="false" aria-controls="auth">
+                <span class="icon-bg"><i class="mdi mdi-lock menu-icon"></i></span>
+                <span class="menu-title">User Pages</span>
+                <i class="menu-arrow"></i>
+              </a>
+              <div class="collapse" id="auth">
+                <ul class="nav flex-column sub-menu">
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/blank-page.html"> Blank Page </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/login.html"> Login </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/register.html"> Register </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/error-404.html"> 404 </a></li>
+                  <li class="nav-item"> <a class="nav-link" href="pages/samples/error-500.html"> 500 </a></li>
+                </ul>
+              </div>
+            </li>
+            <li class="nav-item documentation-link">
+              <a class="nav-link" href="http://www.bootstrapdash.com/demo/connect-plus-free/jquery/documentation/documentation.html" target="_blank">
+                <span class="icon-bg">
+                  <i class="mdi mdi-file-document-box menu-icon"></i>
+                </span>
+                <span class="menu-title">Documentation</span>
               </a>
             </li>
             <li class="nav-item sidebar-user-actions">
@@ -331,7 +418,9 @@ tr.admin {
                         <img src="assets/images/faces/face28.png" alt="image">
                       </div>
                       <div class="sidebar-profile-text">
+
                         <p class="mb-1">Majd Ayedi</p>
+
                       </div>
                     </div>
                   </div>
@@ -359,33 +448,31 @@ tr.admin {
               </div>
             </li>
           </ul>
+
           <li class="d-lg-none"><a href="deconnexion.php">Log out</a></li>
 
           
         </nav>
-        
-
-          
-
         <!-- partial -->
         <div class="main-panel">
           <div class="content-wrapper">
+
           <div class="d-sm-flex justify-content-between align-items-center transaparent-tab-border {">
                   <ul class="nav nav-tabs tab-transparent" role="tablist">
                   <li class="nav-item">
                       <a class="nav-link" id="home-tab" data-toggle="tab" href="#user" role="tab" aria-selected="true">user</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="home-tab" data-toggle="tab" href="#job" role="tab" aria-selected="true">Jobs</a>
+                      <a class="nav-link active" id="home-tab" d href="admin.php" role="tab" aria-selected="true">Jobs</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link active" id="business-tab" data-toggle="tab" href="#business-1" role="tab" aria-selected="false">Services</a>
+                      <a class="nav-link" id="business-tab"  href="adminrec.php" role="tab" aria-selected="true">Services</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="performance-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Performance</a>
+                      <a class="nav-link" id="performance-tab"  href="adminsp.php" role="tab" aria-selected="true">Performance</a>
                     </li>
                     <li class="nav-item">
-                      <a class="nav-link" id="conversion-tab" data-toggle="tab" href="#" role="tab" aria-selected="false">Conversion</a>
+                      <a class="nav-link" id="conversion-tab" data-toggle="tab" href="#" role="tab" aria-selected="true">Conversion</a>
                     </li>
                   </ul>
                   <div class="d-md-block d-none">
@@ -395,6 +482,7 @@ tr.admin {
                 </div>
                 <br><br>
             <h1>Welcome to Dashboard</h1>
+
 
             
             <form method="POST">
@@ -534,8 +622,134 @@ foreach ($list as $user) {
     </div>
 </div>
 
+            <div class="tab-content tab-transparent-content">
+              
+                  <div class="tab-pane fade show active" id="job" role="tabpanel" aria-labelledby="job-tab">
+                    <div class="row">
+                   
+                      <div class="card">
+                  <div class="card-body" >
+                 
+                    <h4  class="card-title">Job listing</h4>
+            <table class="table table-hover ">
+              <thead>
+                <tr>
+                <th>Status</th>
+                  <th>Published on</th>
+                  <th>Email</th>
+                  <th>Title</th>
+                  <th>Salary</th>
+                  <th>Location</th>
+                  <th>Domain</th>
+                  <th>Type</th>
+                  <th>Deadline</th>
+                  <th>Description</th>
+                  
+                  <th></th>
+                  
+                </tr>
+              </thead>
+                  <tbody>
+                      <?php
+                      // Assuming $jobs is an array of Job objects retrieved from your controller
+                      foreach ($jobs as $job) {
+                          // Determine the status badge based on job status
+                          $statusBadge = '';
+                          $jobtype='';
+                          $decision ='';
+                          $url='';
+                          switch ($job->getStatus()) {
+                              case 'pending':
+                                  $statusBadge = '<label class="badge badge-warning">Pending..</label>';
+                                  $decision='<button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button>
+                                  <button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button>';
+                               
+                                  break;
+                              case 'accepted':
+                                  $statusBadge = '<label class="badge badge-success">Accepted</label>';
+                                  $decision='<button type="button" class="btn btn-inverse-info btn-rounded btn-icon">Edit</button>';
+                            
+                                  break;
+                              case 'rejected':
+                                  $statusBadge = '<label class="badge badge-danger">Rejected</label>';
+                                  $decision='<a href="#"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Edit</button></a>';
+                                  break;
+                              default:
+                                  $statusBadge = '';
+                                  $decision='';
+                                  break;
+                          }
+                          switch($job->getType()) {
+                            case 'Part Time':
+                              $jobtype = '<span class="text-danger">Part Time</span>';
+                              break;
+                            case 'Full Time':
+                              $jobtype = '<span class="text-success">Full Time</span>';
+                              break;
+                            default:
+                              $jobtype = '';
+                              break;
+                          }
+                          
+                        
+                          ?>
+                          <tr> 
+                          <td><?php echo $statusBadge; ?></td>
+                              <td><?php echo $job->getPublish();?></td>
+                              <td><?php echo $job->getEmail(); ?></td>
+                              <td><?php echo $job->getTitle(); ?></td>
+                              <td><?php echo $job->getSalary(); ?></td>
+                              <td><?php echo $job->getLocation(); ?></td>
+                              <td><?php echo $job->getDomaine(); ?></td>
+                              <td><?php echo $jobtype; ?></td>
+                              <td><?php echo $job->getDeadline();?></td>
+                              <td><?php echo $job->getDescription(); ?></td>
+                              <?php  if($job->getStatus()=="accepted"):?>
+                              <td> <a href="job-app\deleteJob.php?id=<?php echo $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
+                              <td> <a href="job-app\listApplicationsBO.php?id=<?php echo $job->getIdJob()?>"><button type="button" class="btn btn-inverse-warning btn-rounded btn-icon" >Apps</button></a></td> 
+                              <?php endif;?>
+                              <?php  if($job->getStatus()=="rejected"):?>
+                              <td> <a href="job-app\deleteJob.php?id=<?php echo $job->getIdJob()?>"><button type="button" class="btn btn-inverse-info btn-rounded btn-icon" >Delete</button></a></td> 
+                              <?php endif;?>
+                              <?php  if($job->getStatus()=="pending"):?>
+                              <td> <a href="job-app\updateJob.php?id=<?php echo $job->getIdJob()?>&value=accepted"><button type="button" class="btn btn-inverse-success btn-rounded btn-icon">Accept</button></a></td>
+                              <td><a href="job-app\updateJob.php?id=<?php echo $job->getIdJob()?>&value=rejected"><button type="button" class="btn btn-inverse-danger btn-rounded btn-icon">Deny</button></a> </td>
+                              <?php endif;?>
+                          </tr>
+                          <?php } ?>
+                  </tbody>
+            </table>
+                </div>
+               
+
+
+            </div>
+
+
+
+          </div><br>
+          <div class="row">
+          <div class="col-lg-6 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Applications Per Domain</h4>
+                    <canvas id="doughnutChart" style="height:250px"></canvas>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-6 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Jobs Per Domain</h4>
+                    <canvas id="barChart" style="height:230px"></canvas>
+                  </div>
+                </div>
+              </div></div>
+
+            tout faire ici!! (sauf login)
 
           </div>
+
           <div class="chart-container">
     <canvas id="userChart"></canvas>
     <canvas id="pieChart" width="100" height="100"></canvas>
@@ -620,8 +834,43 @@ foreach ($list as $user) {
 </script>
 
 
+          
+
+          <!--end tab job-->
+          <div class="tab-pane fade active" id="business" role="tabpanel" aria-labelledby="job-tab">
+             <div class="row">
+                <div class="card">
+                  <div class="card-body" >
+                 
+                    <h4  class="card-title">App listings</h4>
+
+                  </div>
+                </div>
+             </div>
+          </div>
+          <!--end tab business-->
+          <div class="tab-pane fade active" id="hajaokhra" role="tabpanel" aria-labelledby="job-tab">
+             <div class="row">
+                <div class="card">
+                  <div class="card-body" >
+                 
+                    <h4  class="card-title">App listings</h4>
+
+                  </div>
+                </div>
+             </div>
+          </div>
+        
+             
+
+
+                  <!-- end tab -->
+            </div>
+          </div>
+          
+
           <!-- content-wrapper ends -->
-          <!-- partial:../../partials/_footer.html -->
+          <!-- partial:partials/_footer.html -->
           <footer class="footer">
             <div class="footer-inner-wraper">
               <div class="d-sm-flex justify-content-center justify-content-sm-between">
@@ -652,6 +901,164 @@ foreach ($list as $user) {
 </script>
     <!-- endinject -->
     <!-- Custom js for this page -->
+    <!-- End custom js for this page -->
+     
+    <script src="assets/vendors/chart.js/Chart.min.js"></script>
+    <!-- End plugin js for this page -->
+   <script >
+
+$(function() {
+  /* ChartJS
+   * -------
+   * Data and config for chartjs
+   */
+  var jobsPerDomainData = <?php echo $jobsPerDomainJSON; ?>;
+
+  // Extract domain names and job counts from the data
+  var jobDomains = Object.keys(jobsPerDomainData);
+  var jobCounts = Object.values(jobsPerDomainData);
+  var applicationsPerDomainData = <?php echo json_encode($applicationsPerDomain); ?>;
+
+// Extract domain names and application counts from the data
+var appDomains = Object.keys(applicationsPerDomainData);
+var applicationCounts = Object.values(applicationsPerDomainData);
+  'use strict';
+  var data = {
+    labels:jobDomains,
+    datasets: [{
+      label:' Number of Applications',
+      data: jobCounts,
+      backgroundColor: [
+        'rgba(255, 99, 132, 0.2)',
+        'rgba(54, 162, 235, 0.2)',
+        'rgba(255, 206, 86, 0.2)',
+        'rgba(75, 192, 192, 0.2)',
+        'rgba(153, 102, 255, 0.2)',
+        'rgba(255, 159, 64, 0.2)'
+      ],
+      borderColor: [
+        'rgba(255,99,132,1)',
+        'rgba(54, 162, 235, 1)',
+        'rgba(255, 206, 86, 1)',
+        'rgba(75, 192, 192, 1)',
+        'rgba(153, 102, 255, 1)',
+        'rgba(255, 159, 64, 1)'
+      ],
+      borderWidth: 1,
+      fill: false
+    }]
+  };
+  var multiLineData = {
+    labels: ["Red", "Blue", "Yellow", "Green", "Connect Plus", "Orange"],
+    datasets: [{
+        label: 'Dataset 1',
+        data: [12, 19, 3, 5, 2, 3],
+        borderColor: [
+          '#587ce4'
+        ],
+        borderWidth: 2,
+        fill: false
+      },
+      {
+        label: 'Dataset 2',
+        data: [5, 23, 7, 12, 42, 23],
+        borderColor: [
+          '#ede190'
+        ],
+        borderWidth: 2,
+        fill: false
+      },
+      {
+        label: 'Dataset 3',
+        data: [15, 10, 21, 32, 12, 33],
+        borderColor: [
+          '#f44252'
+        ],
+        borderWidth: 2,
+        fill: false
+      }
+    ]
+  };
+  var options = {
+    scales: {
+      yAxes: [{
+        ticks: {
+          beginAtZero: true
+        }
+      }]
+    },
+    legend: {
+      display: false
+    },
+    elements: {
+      point: {
+        radius: 0
+      }
+    }
+
+  };
+  var doughnutPieData = {
+    datasets: [{
+      data: applicationCounts,
+      backgroundColor: [
+        'rgba(255, 99, 132, 0.5)',
+        'rgba(54, 162, 235, 0.5)',
+        'rgba(255, 206, 86, 0.5)',
+        'rgba(75, 192, 192, 0.5)',
+        'rgba(153, 102, 255, 0.5)',
+        'rgba(255, 159, 64, 0.5)'
+      ],
+      borderColor: [
+        'rgba(255,99,132,1)',
+        'rgba(54, 162, 235, 1)',
+        'rgba(255, 206, 86, 1)',
+        'rgba(75, 192, 192, 1)',
+        'rgba(153, 102, 255, 1)',
+        'rgba(255, 159, 64, 1)'
+      ],
+    }],
+
+    // These labels appear in the legend and in the tooltips when hovering different arcs
+    labels:appDomains
+    
+  };
+  var doughnutPieOptions = {
+    responsive: true,
+    animation: {
+      animateScale: true,
+      animateRotate: true
+    }
+  };
+  
+
+ 
+  // Get context with jQuery - using jQuery's .get() method.
+  if ($("#barChart").length) {
+    var barChartCanvas = $("#barChart").get(0).getContext("2d");
+    // This will get the first returned node in the jQuery collection.
+    var barChart = new Chart(barChartCanvas, {
+      type: 'bar',
+      data: data,
+      options: options
+    });
+  }
+
+
+
+  if ($("#doughnutChart").length) {
+    var doughnutChartCanvas = $("#doughnutChart").get(0).getContext("2d");
+    var doughnutChart = new Chart(doughnutChartCanvas, {
+      type: 'doughnut',
+      data: doughnutPieData,
+      options: doughnutPieOptions
+    });
+  }
+
+
+});
+   </script>
+    <!-- Custom js for this page -->
+  
     <!-- End custom js for this page -->
   </body>
 </html>

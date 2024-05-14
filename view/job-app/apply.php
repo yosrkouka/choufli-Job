@@ -1,31 +1,38 @@
 
 <?php
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\appController.php';
+require_once 'C:\xampp\htdocs\projet_git\groupeUn\controller\jobController.php';
+require_once  'C:\xampp\htdocs\projet_git\groupeUn\config.php';
 
-require_once 'C:\xampp\htdocs\projet web\groupeUn\controller\jobController.php';
-require_once  'C:\xampp\htdocs\projet web\groupeUn\config.php';
+if (isset($_GET['id'])) {
+  // Retrieve the job ID from the URL
+  $jobId = $_GET['id'];
+  $jobController = new JobController();
+  $job = $jobController->getJobById($jobId);
+} else {
+  // Handle the case when no job ID is provided in the URL
+  echo "No job ID provided in the URL.";
+}
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
   // Create a new Job object with form data
-  $job = new Job(
-    0, // Assuming idJob is auto-generated in the database
-      $_POST['fIMG'],
-      $_POST['email'],
-      $_POST['title'],
-      $_POST['salary'],
-      $_POST['location'],
-      $_POST['domaine'],
-      $_POST['type'],
-      $_POST['description'],
-      123456789,
-      "pending" ,
-      date("Y-m-d"),
-      $_POST['deadline']
+  $app = new Application(
+    0, // Assuming idApp is auto-generated in the database
+    date("Y-m-d"),
+      $_POST['coverLetter'],
+      $_POST['resume'],
+      $_POST['xpLevel'],
+      "pending",
+      $jobId,
+      "evaluation",
+      1
+      
   );
 
   // Create a JobController instance
-  $jobController = new JobController();
+  $appController = new appController();
 
   // Call the addJob method to add the job
-  $jobController->addJob($job);
+  $appController->addApplication($app);
 }
 ?>
 <style>
@@ -147,14 +154,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
           <div class="col-lg-8 mb-4 mb-lg-0">
             <div class="d-flex align-items-center">
             <div class="border p-2 d-inline-block mr-3 rounded">
-            <img src="../images/job_logo_3.jpg" alt="Job Image">
+            <img src="../images/<?php echo $job->getFIMG(); ?>" alt="Job Image">
           </div>
           <div>
-            <h2>Job title</h2>
+            <h2><?php echo $job->getTitle(); ?></h2>
             <div>
-              <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2">Company</span>
-              <span class="m-2"><span class="icon-room mr-2"></span>location</span>
-              <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-info">part/full time</span></span>
+            <span class="ml-0 mr-2 mb-2"><span class="icon-briefcase mr-2"></span><?php echo $job->getIdCompany(); ?></span>
+            <span class="m-2"><span class="icon-room mr-2"></span><?php echo $job->getLocation(); ?></span>
+            <span class="m-2"><span class="icon-clock-o mr-2"></span><span class="text-primary"><?php echo $job->getType(); ?></span></span>
             </div>
           </div>
             </div>
@@ -179,7 +186,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         </div>
         <div class="row mb-5">
           <div class="col-lg-12">
-            <form class="p-4 p-md-5 border rounded" method="post">
+            <form class="p-4 p-md-5 border rounded" method="post" onsubmit="return validateFormApply()">
               <h3 class="text-black mb-5 border-bottom pb-2"> Application Details</h3>
               
     
@@ -188,7 +195,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <div class="form-group">
     <label for="choice">Why did you choose us?</label>
     <div class="editor" id="editor-1" contenteditable="true">
-        <input type="text" id="editor-content" name="choice">Write here!
+        <input type="text" id="description" name="choice">Write here!
+        <br><span id="choice-error" class="text-danger"></span>
     </div>
     
 </div>
@@ -197,8 +205,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label for="job-type">Experience Level</label>
                 <div>
               1: Poorly experienced<span name="max" style="margin-left:69%;">6: Highly experienced</span></div>
-              <input type="range" class="form-control  custom-range" min="1" max="6"  steps="1">
-
+              <input type="range" class="form-control  custom-range" min="1" max="6"  steps="1" name="xpLevel">
+              <br><span id="xpLevel-error" class="text-danger"></span>
             </div>
 
             <div class="form-group">
@@ -206,12 +214,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <label class="btn btn-primary btn-md btn-file">
                   Browse File<input type="file" name="coverLetter" hidden>
                 </label>
+                <br><span id="coverLetter-error" class="text-danger"></span>
               </div>
               <div class="form-group">
                 <label for="company-website-tw d-block">Upload Resume</label> <br>
                 <label class="btn btn-primary btn-md btn-file">
                   Browse File<input type="file" name="resume" hidden>
                 </label>
+                <br><span id="resume-error" class="text-danger"></span>
               </div>
         
 
@@ -224,7 +234,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <a href="#" class="btn btn-block btn-light btn-md"><span class="icon-open_in_new mr-2"></span>Preview</a>
               </div>
               <div class="col-6">
-                <a href="#" class="btn btn-block btn-primary btn-md">Apply</a>
+                <button type="submit" class="btn btn-block btn-primary btn-md">Apply</button>
               </div>
             </div>
           </div>
@@ -317,8 +327,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="../js/bootstrap-select.min.js"></script>
     
     <script src="../js/custom.js"></script>
-   
-   
+    <script src="../js/job-app.js"></script>
+   <script>
+
+function validateFormApply() {
+    
+alert("valideee");
+   // var choice = document.getElementById("description").value.trim();
+    //var xpLevel = parseInt(document.getElementsByName("xpLevel")[0].value);
+    var coverLetterInput = document.getElementsByName("coverLetter")[0]; 
+    var resumeInput = document.getElementsByName("resume")[0]; 
+
+
+    if (!coverLetterInput.files.length) {
+        document.getElementById("coverLetter-error").textContent = "Cover letter file is required.";
+        return false;
+    } else {
+        document.getElementById("coverLetter-error").textContent = ""; // Clear validation message if cover letter file is selected
+    }
+
+    // Validate resume file upload
+    if (!resumeInput.files.length) {
+        document.getElementById("resume-error").textContent = "Resume file is required.";
+        return false;
+    } else {
+        document.getElementById("resume-error").textContent = ""; // Clear validation message if resume file is selected
+    }
+
+    return true; 
+}</script>
      
   </body>
 </html>
