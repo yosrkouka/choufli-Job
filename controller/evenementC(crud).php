@@ -1,6 +1,6 @@
 <?php
-require_once 'C:/xampp/htdocs/PROJET/config.php';
-require_once 'C:/xampp/htdocs/PROJET/model/evenement.php';
+require_once 'C:/xampp/htdocs/projet_git/groupeUn/config.php';
+require_once 'C:/xampp/htdocs/projet_git/groupeUn/model/evenement.php';
 class evenementC 
 {
     public function listerevenement()
