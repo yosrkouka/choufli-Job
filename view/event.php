@@ -2,13 +2,17 @@
 include_once "C:/xampp/htdocs/PROJET/config.php";
 include_once "C:/xampp/htdocs/PROJET/model/evenement.php";
 include_once "C:/xampp/htdocs/PROJET/controlle/evenementC(crud).php";
-
+$page = isset($_GET['page']) ? $_GET['page'] : 1;
+$perPage = 5; // Nombre d'éléments par page
 $evenement1 = new evenementC();
-$list2=$evenement1->listerevenement();
+//$list2=$evenement1->listerevenement();
+$list2 = $evenement1->listerrevenement($page, $perPage);
 ?>
 
 <!doctype html>
 <html lang="en">
+  <!-- Add a trigger for translation -->
+<div id="google_translate_element"></div>
   <head>
     <title>JobBoard &mdash; Website Template by Colorlib</title>
     <meta charset="utf-8">
@@ -64,6 +68,7 @@ $list2=$evenement1->listerevenement();
                 <a href="job-listings.html">Job Listings</a>
                 <ul class="dropdown">
                   <li><a href="job-single.html">Job Single</a></li>
+                  
                   <li><a href="post-job.html">Post a Job</a></li>
                 </ul>
               </li>
@@ -115,40 +120,61 @@ $list2=$evenement1->listerevenement();
     </section>
 
     <center>
+    <input type="text" id="filterInput" placeholder="Search by Nom...">
+    <button onclick="generatePDF()">generate pdf</button>
+    <script>
+      function generatePDF() {
+        window.location.href='generate_PDF.php';
+      }
+    </script>
+
+
         <div class="response_marge">
             <h1 class="some_text">our<span style="color: #CCCCCC;">  event</span></h1>
-            <table class="response_table">
-                <thead>
-                    <tr>
-                        <th scope="col">id</th>
-                        <th scope="col">Nom</th>
-                        <th scope="col">Pays</th>
-                        <th scope="col">date</th>
-                        <th scope="col">nbr_perso</th>
-                        <th scope="col">description</th>
-                    </tr>
-                    <?php
-foreach($list2  as $row2){
+            <table id="eventTable" class="response_table">
+            <thead>
+    <tr>
+        <th scope="col">id</th>
+        <th scope="col">Nom</th>
+        <th scope="col">Pays</th>
+        <th scope="col">date</th>
+        <th scope="col">nbr_perso</th>
+        <th scope="col">description</th>
+    </tr>
+</thead>
+    <tbody>
+        <?php
+        foreach($list2 as $row2){
         ?>
-                </thead>
-                <tbody>
-                    <!-- You can populate this table dynamically with response data -->
-                    
-                    <tr>
-                    <td><?=$row2["id"];?></td>
-                        <td><?=$row2["nom"];?></td>
-                        <td><?=$row2["pays"];?></td>
-                        <td><?=$row2["date"];?></td>
-                        <td><?=$row2["nbrs"];?></td>
-                        <td><?=$row2["description"];?></td>
-                        <td><a href="supprec.php?id=<?= $row2["id"]; ?>">Supprimer</a></td>
-                        <td><a href="modif3.php?id=<?= $row2["id"]; ?>">modifier</a></td>
-                    </tr>
-                    <?php
+        <tr class="filterable">
+    <td><?=$row2["id"];?></td>
+    <td><?=$row2["nom"];?></td> <!-- This is the "Nom" column -->
+    <td><?=$row2["pays"];?></td>
+    <td><?=$row2["date"];?></td>
+    <td><?=$row2["nbrs"];?></td>
+    <td><?=$row2["description"];?></td>
+    <td><a href="supprec.php?id=<?= $row2["id"]; ?>">Supprimer</a></td>
+    <td><a href="modif3.php?id=<?= $row2["id"]; ?>">modifier</a></td>
+</tr>
+        <?php
+        }
+        ?>
+    </tbody>
+</table>
+<?php
+// Nombre total d'enregistrements dans la table
+$totalRecords = 25;// Vous devez obtenir le nombre total d'enregistrements (peut-être via une autre requête SQL)
+
+// Calculer le nombre total de pages
+$totalPages = ceil($totalRecords / $perPage);
+
+// Afficher les liens de pagination
+echo '<ul class="pagination">';
+for ($i = 1; $i <= $totalPages; $i++) {
+    echo '<li class="page-item '.($page == $i ? 'active' : '').'"><a class="page-link" href="?page='.$i.'">'.$i.'</a></li>';
 }
-        ?>
-                </tbody>
-            </table>
+echo '</ul>';
+?>
 </center>
         </div>
 
@@ -261,6 +287,7 @@ body {
     </footer>
   
   </div>
+  
 
     <!-- SCRIPTS -->
     <script src="js/jquery.min.js"></script>
@@ -280,7 +307,32 @@ body {
     
     <script src="js/custom.js"></script>
    
-   
+    <script>
+$(document).ready(function(){
+    $("#filterInput").on("input", function() {
+        var value = $(this).val().toLowerCase().trim();
+        $("#eventTable tbody tr").each(function() {
+            var $row = $(this);
+            var nom = $row.find('td:eq(1)').text().toLowerCase().trim();
+            if (nom.includes(value)) {
+                $row.show();
+            } else {
+                $row.hide();
+            }
+        });
+    });
+});
+</script>
+<!-- Add the Google Translate API script -->
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script>
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+            { pageLanguage: 'en', autoDisplay: false },
+            'google_translate_element'
+        );
+    }
+</script>
      
   </body>
 </html>

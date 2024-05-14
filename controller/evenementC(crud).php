@@ -103,7 +103,48 @@ function supprimerevent($id)
            }
         }
 
+        public function getAgeStatistics()
+        {
+            $sql = "SELECT nbrs FROM evenement";
+            $db = config::getConnexion();
+            $stmt = $db->query($sql);
+            $nbrs = $stmt->fetchAll(PDO::FETCH_COLUMN);
+    
+            $nbrRanges = [
+                '0-100' => 0,
+                '101-300' => 0,
+                '301-500' => 0,
+            ];
+    
+            foreach ($nbrs as $nbr) {
+                if ($nbr >= 0 && $nbr <= 100) {
+                    $nbrRanges['0-100']++;
+                } elseif ($nbr >= 101 && $nbr <= 300) {
+                    $nbrRanges['101-300']++;
+                } elseif ($nbr >= 301 && $nbr <= 500) {
+                    $nbrRanges['301-500']++;
+                }
+            }
+    
+            return $nbrRanges;
+        }
 
+        public function listerrevenement($page = 1, $perPage = 10)
+{      
+    $offset = ($page - 1) * $perPage;
+    $sql = "SELECT * FROM evenement LIMIT :perPage OFFSET :offset";
+    $db = config::getConnexion();
+    try {
+        $query = $db->prepare($sql);
+        $query->bindParam(':perPage', $perPage, PDO::PARAM_INT);
+        $query->bindParam(':offset', $offset, PDO::PARAM_INT);
+        $query->execute();
+        $liste = $query->fetchAll();
+        return $liste;
+    } catch(Exception $e) {
+        die('error:'.$e->getMessage());
+    }
+}
 
 
 }

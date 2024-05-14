@@ -4,7 +4,9 @@ include_once "C:/xampp/htdocs/PROJET/model/evenement.php";
 include_once "C:/xampp/htdocs/PROJET/controlle/evenementC(crud).php";
 
 $evenement1 = new evenementC();
+$c = new evenementC();
 $list2=$evenement1->listerevenement();
+$ageStatistics = $c->getAgeStatistics();
 ?>
 
 <!DOCTYPE html>
@@ -356,6 +358,7 @@ $list2=$evenement1->listerevenement();
           </ul>
         </nav>
         <!-- partial -->
+        
         <center>
         <div class="response_marge">
             <h1 class="some_text">our<span style="color: #CCCCCC;">  event</span></h1>
@@ -391,9 +394,94 @@ foreach($list2  as $row2){
         ?>
                 </tbody>
             </table>
+            <button onclick="sortTableByName()">Sort by Name</button>
 </center>
         </div>
 
+        
+        <script>
+        // Calculate age statistics
+        const ageData = <?php echo json_encode($ageStatistics); ?>;
+
+        // Get canvas element
+        const ctx = document.getElementById('agePieChart').getContext('2d');
+
+        // Generate data for the pie chart
+        const data = {
+            labels: ['Age 0-100', 'Age 101-300', 'Age 301-500'],
+            datasets: [{
+                label: 'Age Distribution',
+                data: [ageData['0-100'], ageData['101-300'], ageData['301-500']],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.7)',
+                    'rgba(54, 162, 235, 0.7)',
+                    'rgba(255, 206, 86, 0.7)',
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // Pie chart configuration
+        const config = {
+            type: 'pie',
+            data: data,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Age Distribution'
+                    }
+                }
+            }
+        };
+
+        // Create pie chart
+        const agePieChart = new Chart(ctx, config);
+    </script>
+
+<script>
+    function sortTableByName() {
+    var table, rows, switching, i, x, y, shouldSwitch;
+    table = document.querySelector(".response_table");
+    switching = true;
+    /* Make a loop that will continue until no switching has been done: */
+    while (switching) {
+        // Start by saying: no switching is done:
+        switching = false;
+        rows = table.rows;
+        /* Loop through all table rows (except the first, which contains table headers): */
+        for (i = 1; i < (rows.length - 1); i++) {
+            // Start by saying there should be no switching:
+            shouldSwitch = false;
+            /* Get the two elements you want to compare, one from current row and one from the next: */
+            x = rows[i].getElementsByTagName("td")[1]; // Change index to the appropriate column for name
+            y = rows[i + 1].getElementsByTagName("td")[1]; // Change index to the appropriate column for name
+            /* Check if the two rows should switch place, based on the direction, asc or desc: */
+            if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
+                // If so, mark as a switch and break the loop:
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            /* If a switch has been marked, make the switch and mark that a switch has been done: */
+            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+            switching = true;
+        }
+    }
+}
+
+
+</script>
         <style>
 
         /* General Styles */
@@ -444,6 +532,31 @@ h1 {
 
 .response_table a:hover {
     text-decoration: underline;
+}
+.statistics-section {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    border: 2px solid #007bff; /* Add a border for better visibility */
+    max-width: 400px; /* Set a maximum width to control the size */
+}
+
+.statistics-section h2 {
+    text-align: center;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+#agePieChart {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
 }
 
 </style>
